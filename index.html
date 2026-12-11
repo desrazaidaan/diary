@@ -662,7 +662,7 @@ function wireRich(ed){if(!ed)return;const tb=$('#ntools');placeTools();setTimeou
     const ev=new Event('input');ev.__fmt=true;ed.dispatchEvent(ev);sync()}})}
 // Reminders: checklist. Enter = bulet baru di bawahnya, Esc = lepas mode ngetik, Backspace di baris kosong = hapus baris.
 function pRem(){
-  const R=S.reminders;
+  S.reminders=S.reminders.filter(x=>x.text.trim());const R=S.reminders;
   let remFocus=null;
   const shown=srch.q.notes?R.filter(x=>hit(x.text)):R;
   M.innerHTML=`<div class="nhead">`+head('','Notes')+`<div class="row" style="margin-bottom:18px;flex-wrap:nowrap">
@@ -683,7 +683,7 @@ function pRem(){
     inp.onkeydown=e=>{
       if(e.isComposing)return;
       if(e.key==='Enter'){e.preventDefault();if(inp.value.trim())add(d);return}
-      if(e.key==='Escape'){e.preventDefault();inp.blur();return}
+      if(e.key==='Escape'){e.preventDefault();inp.blur();const x=it();if(x&&!x.text.trim()){S.reminders=S.reminders.filter(y=>y!==x);d.remove();save()}return}
       if(e.key==='Backspace'&&!inp.value){const prev=d.previousElementSibling;if(prev){e.preventDefault();const pi=prev.querySelector('.rin');pi.focus();pi.setSelectionRange(pi.value.length,pi.value.length)}}
       if(e.key==='ArrowUp'){const pr=d.previousElementSibling;if(pr){e.preventDefault();pr.querySelector('.rin').focus()}}
       if(e.key==='ArrowDown'){const nx=d.nextElementSibling;if(nx){e.preventDefault();nx.querySelector('.rin').focus()}}}}
