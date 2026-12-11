@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="diary">
+<meta name="apple-mobile-web-app-title" content="persona">
 <meta name="theme-color" content="#f4efe4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#15120e" media="(prefers-color-scheme: dark)">
-<title>diary</title>
+<title>persona</title>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -421,7 +421,7 @@ body.sidecol .wsbg{width:0}.wsbg{transition:opacity .8s,width .22s ease}
 </head>
 <body>
 <aside>
-  <div class="shead"><div class="logo"><span class="star">✳</span><span class="brand">diary</span><button class="sidetg" onclick="toggleSide()" title="Tutup sidebar (Cmd/Ctrl + \)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16M5.5 8h1.5M5.5 11h1.5"/></svg></button></div>
+  <div class="shead"><div class="logo"><span class="star">✳</span><span class="brand">persona</span><button class="sidetg" onclick="toggleSide()" title="Close sidebar (Cmd/Ctrl + \)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16M5.5 8h1.5M5.5 11h1.5"/></svg></button></div>
   <div class="who" id="who"></div></div>
   <ul id="nav"></ul>
   <div class="navsep"></div>
@@ -430,7 +430,7 @@ body.sidecol .wsbg{width:0}.wsbg{transition:opacity .8s,width .22s ease}
   <div class="nav" data-id="motor"><span><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M8.5 16.5h6l2.5-6h-4"/><path d="M14 5h2.5l2 11.5"/><path d="M5.5 16.5L8 11h5"/></svg></span><span class="lbl">Motor</span></div>
   <div class="navfoot"><div class="nav" data-id="settings"><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="lbl">Settings</span></div></div>
 </aside>
-<button class="sidetg sideopen" onclick="toggleSide()" title="Buka sidebar (Cmd/Ctrl + \)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16M5.5 8h1.5M5.5 11h1.5"/></svg></button>
+<button class="sidetg sideopen" onclick="toggleSide()" title="Open sidebar (Cmd/Ctrl + \)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16M5.5 8h1.5M5.5 11h1.5"/></svg></button>
 <main id="main"></main>
 <nav id="tabbar">
   <button class="tb" data-tab="diary"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6M9 11h4"/></svg>Diary</button>
@@ -476,10 +476,12 @@ Object.assign(IC,{
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24">${IC[n]||IC.nut}</svg>`;
 const ENT=['movies','series','books','songs'];
 const groups=()=>[['',S.order.filter(k=>!ENT.includes(k))],['Entertainment',S.order.filter(k=>ENT.includes(k))]];
-const PAGES={quick:['quick','Quick Notes'],notes:['notes','Notes'],courses:['grad','Mata Kuliah'],movies:['film','Movies'],series:['tv','Series'],books:['book','Books'],songs:['music','Songs']};
-const MEDIA={movies:{one:'movie',sq:false},series:{one:'series',sq:false},books:{one:'buku',sq:false},songs:{one:'lagu',sq:true}};
+const PAGES={quick:['quick','Quick Notes'],notes:['notes','Notes'],courses:['grad','Courses'],movies:['film','Movies'],series:['tv','Series'],books:['book','Books'],songs:['music','Songs']};
+const MEDIA={movies:{one:'movie',sq:false},series:{one:'series',sq:false},books:{one:'book',sq:false},songs:{one:'song',sq:true}};
 const blank={order:Object.keys(PAGES),quick:[],notes:[],courses:[],movies:[],series:[],books:[],songs:[],income:[],expense:[],motor:null,playlists:[],reminders:[],sholat:null,me:{name:'',kelas:''},theme:'system',page:'quick'};
 let S;try{S=Object.assign({},blank,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S={...blank}}
+// nama kategori Finance dan komponen motor lama (bahasa Indonesia) diganti ke bahasa Inggris sekali jalan
+{const EN={"Gaji": "Salary", "Uang saku": "Allowance", "Beasiswa": "Scholarship", "Jualan": "Sales", "Investasi": "Investment", "Bunga bank": "Bank interest", "Pinjaman diterima": "Loan received", "Hadiah": "Gift", "THR": "Holiday bonus", "Lainnya": "Other", "Makan": "Food", "Jajan & kopi": "Snacks & coffee", "Belanja harian": "Groceries", "Bensin": "Fuel", "Ojol & transport": "Ride hailing & transport", "Parkir & tol": "Parking & tolls", "Servis motor": "Motor service", "Kos & sewa": "Rent", "Listrik & air": "Electricity & water", "Pulsa & kuota": "Phone & data", "Langganan": "Subscription", "Kuliah & UKT": "Tuition", "Buku & alat tulis": "Books & stationery", "Print & fotokopi": "Printing & copies", "Pakaian": "Clothing", "Skincare & perawatan": "Skincare & care", "Kesehatan": "Health", "Hiburan": "Entertainment", "Liburan": "Travel", "Hadiah orang": "Gifts for others", "Donasi": "Donations", "Bayar utang": "Debt payment", "Pajak & admin": "Taxes & fees", "Cicilan": "Installments", "Hewan peliharaan": "Pets", "Oli mesin": "Engine oil", "Oli gardan": "Gear oil", "Filter udara": "Air filter", "Busi": "Spark plug", "Servis CVT (bersihin)": "CVT service (clean)", "Kampas ganda": "Clutch shoes", "Kampas rem depan": "Front brake pads", "Kampas rem belakang": "Rear brake pads", "Minyak rem": "Brake fluid", "Air radiator (coolant)": "Radiator coolant", "Bersihin throttle body": "Clean throttle body", "Bersihin injektor": "Clean injector", "Ban depan": "Front tire", "Ban belakang": "Rear tire", "Aki": "Battery", "Lampu & klakson (cek)": "Lights & horn (check)", "Tekanan ban (cek)": "Tire pressure (check)", "Pajak STNK tahunan": "Annual STNK tax", "Ganti plat (5 tahunan)": "Plate renewal (5 years)"};const fx=x=>{if(x&&EN[x.name])x.name=EN[x.name]};(S.income||[]).forEach(fx);(S.expense||[]).forEach(fx);(S.motor?.items||[]).forEach(fx)}
 S.order=S.order.filter(k=>k in PAGES);Object.keys(PAGES).forEach(k=>{if(!S.order.includes(k))S.order.push(k)});
 // ---------- gambar (cover, logo) disimpen di IndexedDB; di S cuma referensi "idb:<key>" biar localStorage (5 MB) gak penuh ----------
 const IMGF=['cover','logo'],IMGC=['books','movies','series','songs'],imgMap=new Map(),imgPend=new Set();
@@ -487,7 +489,7 @@ let imgDbP=null;const imgDb=()=>imgDbP||=new Promise((res,rej)=>{const r=indexed
 async function imgTx(mode,fn){const db=await imgDb();return new Promise((res,rej)=>{const tx=db.transaction('i',mode),rq=fn(tx.objectStore('i'));tx.oncomplete=()=>res(rq?.result);tx.onerror=()=>rej(tx.error)})}
 const im=x=>typeof x==='string'&&x.startsWith('idb:')?imgMap.get(x.slice(4))||'':S.offline&&/^https?:/.test(x||'')?'':x||'';
 // Offline Mode: semua koneksi ke luar (API, cover online, trailer) dimatiin; yang kesimpen di perangkat tetep jalan
-const net=()=>navigator.onLine&&!S.offline,offMsg=()=>S.offline?'Offline Mode lagi nyala, matiin di Settings':'Lagi offline';
+const net=()=>navigator.onLine&&!S.offline,offMsg=()=>S.offline?'Offline Mode is on, turn it off in Settings':'You are offline';
 {const f0=window.fetch.bind(window);window.fetch=(u,o)=>{const url=typeof u==='string'?u:u?.url||'';
   if(S.offline&&/^https?:/.test(url)&&new URL(url,location.href).origin!==location.origin)return Promise.reject(new TypeError('Offline Mode'));return f0(u,o)}}
 // JPEG/PNG tanpa transparansi dikompres ulang jadi WebP (lebih kecil sekitar 30%), dipake kalau emang lebih kecil
@@ -499,7 +501,7 @@ function stashImgs(){let n=0;for(const c of IMGC)for(const it of S[c]||[])for(co
 // selama gambar belum beres masuk IndexedDB, localStorage tetep nyimpen versi aslinya biar gak ada yang ilang
 const ser=()=>{stashImgs();return JSON.stringify(S,(k,v)=>typeof v==='string'?(v.startsWith('idb:')&&imgPend.has(v.slice(4))?imgMap.get(v.slice(4)):v)
   :v&&typeof v==='object'&&v.enc&&v.lock===true?Object.fromEntries(Object.entries(v).filter(([kk])=>!['title','body','text'].includes(kk))):v)};
-const save=()=>{try{localStorage.setItem(KEY,ser())}catch(e){toast('Penyimpanan penuh, coba hapus beberapa data')}};
+const save=()=>{try{localStorage.setItem(KEY,ser())}catch(e){toast('Storage is full, try deleting some data')}};
 async function imgBoot(){try{navigator.storage?.persist?.();
     const keys=await imgTx('readonly',st=>st.getAllKeys()),vals=await imgTx('readonly',st=>st.getAll());keys.forEach((k,i)=>imgMap.set(k,URL.createObjectURL(vals[i])));
     if(stashImgs())save(); // migrasi cover lama (dataURL) sekali jalan
@@ -510,12 +512,28 @@ async function serFull(){const o=JSON.parse(ser());for(const c of IMGC)for(const
     try{const bl=await imgTx('readonly',st=>st.get(v.slice(4)));it[f]=bl?await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(bl)}):''}catch(_){it[f]=''}}}
   return JSON.stringify(o)}
 async function storStat(){const ls=(localStorage.getItem(KEY)||'').length*2;let n=0,sz=0;try{const v=await imgTx('readonly',st=>st.getAll());n=v.length;sz=v.reduce((t,b)=>t+b.size,0)}catch(_){}
-  const mb=x=>(x/1048576).toLocaleString('id-ID',{maximumFractionDigits:x<1048576?2:1});return`Data teks ${mb(ls)} MB dari sekitar 5 MB · Gambar ${mb(sz)} MB (${n} cover)`}
+  const mb=x=>(x/1048576).toLocaleString(NLOC(),{maximumFractionDigits:x<1048576?2:1});return`Text data ${mb(ls)} MB of about 5 MB · Images ${mb(sz)} MB (${n} covers)`}
+// ---------- bahasa: UI ditulis dalam bahasa Inggris, kalau pilih Indonesia teksnya diterjemahin pas tampil ----------
+const ID_TX={"Offline Mode is on, turn it off in Settings": "Offline Mode lagi nyala, matiin di Settings", "You are offline": "Lagi offline", "Storage is full, try deleting some data": "Penyimpanan penuh, coba hapus beberapa data", "Text data ": "Data teks ", " MB of about 5 MB · Images ": " MB dari sekitar 5 MB · Gambar ", " covers)": " cover)", "Protestant": "Kristen Protestan", "Catholic": "Katolik", "Buddhist": "Buddha", "Confucian’]": "Konghucu']", "Previous (Shift+Enter)": "Sebelumnya (Shift+Enter)", "Next (Enter)": "Berikutnya (Enter)", "Search in this note": "Cari di note ini", "Search...": "Cari...", "Search ": "Cari di ", "No recent searches yet.": "Belum ada pencarian terakhir.", "Recent searches": "Pencarian terakhir", "Clear search history": "Hapus riwayat pencarian", "Hi, ": "Hai, ", "All notes": "Semua catatan", "Quick capture": "Catat cepat", "Write anything...": "Tulis apa aja...", "Untitled": "Tanpa judul", "Yellow": "Kuning", "Green": "Hijau", "Blue": "Biru", "Remove highlight": "Hapus highlight", "Select all (Cmd/Ctrl+A)": "Blok semua isi (Cmd/Ctrl+A)", "Clear formatting": "Hapus semua format", "New reminder": "Reminder baru", "Mark as done": "Tandai selesai", "Edited ": "Diubah ", "Title": "Judul", "Turn into note": "Jadiin note", "Enter this note’s password. The note will show in the list again without a password.": "Masukin password note ini. Abis itu note tampil lagi di daftar tanpa password.", "Unlock": "Buka kunci", "Wrong password.": "Password salah.", "Unlocked": "Kunci dibuka", "Lock note": "Kunci note", "The note will be hidden. To show it again, type this password in the Notes search.": "Note bakal disembunyiin. Buat munculin lagi, ketik password ini di search tab Notes.", "Lock": "Kunci", "Password is empty.": "Password belum diisi.", "Passwords don’t match.": "Password sama confirm-nya beda.", "This browser doesn’t support encryption. Open it via localhost or https.": "Browser ini gak dukung enkripsi. Buka lewat localhost atau https.", "Note locked": "Note dikunci", "Delete this note?": "Hapus note ini?", "Delete this quick note?": "Hapus quick note ini?", "Moved to Notes": "Dipindahin ke Notes", "This semester": "Semester ini", "Add course": "Tambah mata kuliah", "Upcoming deadlines": "Deadline terdekat", " active tasks": " tugas aktif", "New task": "Tugas baru", "Add task": "Tambah tugas", "No courses in semester ": "Belum ada mata kuliah di semester ", "New course": "Mata kuliah baru", "Course name": "Nama mata kuliah", "and its tasks?": "beserta tugasnya?", "Delete this task?": "Hapus tugas ini?", "Save": "Simpan", "Cancel": "Batal", "Delete": "Hapus", "Delete ": "Hapus ", "Read": "Dibaca", "Your songs": "Koleksi lagu", "Watched": "Ditonton", "Nothing in your library matches.": "Gak ada yang cocok di koleksi kamu.", "Your Watchlist is empty. Add something you want to watch.": "Watchlist masih kosong. Tambahin film yang pengen lo tonton.", "To Be Read is empty. Add books you want to read.": "To Be Read masih kosong. Tambahin buku yang pengen lo baca.", "No podcasts yet. Add the podcasts you listen to.": "Belum ada podcast. Tambahin podcast yang lo dengerin.", "No favorites yet. Hover a cover and click the star.": "Belum ada favorite. Hover cover terus klik bintangnya.", "Nothing here yet.": "Masih kosong.", "book": "buku", "song": "lagu", "New playlist": "Playlist baru", "No playlists yet.": "Belum ada playlist.", "Name": "Nama", "Late night study": "Nugas malem", "Create": "Bikin", "All playlists": "Semua playlist", "Add songs": "Tambah lagu", "Delete playlist": "Hapus playlist", "Remove": "Keluarin", "This playlist is empty.": "Playlist masih kosong.", "? The songs stay in your library.": "? Lagunya tetep ada di koleksi.", "Playlist name": "Nama playlist", "Add some songs first": "Tambahin lagu dulu di History", "Remove this song from the playlist? It stays in your library.": "Keluarin lagu ini dari playlist? Lagunya tetep ada di koleksi.", "Author": "Penulis", "Year": "Tahun", "Book file path": "File path buku", "Tip: in Finder, right-click the file while holding Option and choose \"Copy as Pathname\".": "Tip: di Finder, klik kanan file sambil tahan Option, pilih \"Copy as Pathname\".", "Artist": "Artis", "Watched on": "Ditonton tanggal", "YouTube trailer link (optional)": "Link trailer YouTube (opsional)", "Search TMDB": "Cari di TMDB", "Type a title, e.g. Interstellar": "Ketik judul, misal Interstellar", "Add your TMDB API key in Settings first": "Isi API key TMDB dulu di Settings", "Search podcasts": "Cari podcast", "Search songs": "Cari lagu", "Type a podcast name, e.g. Rapot": "Ketik nama podcast, misal Rapot", "Type a title or artist, e.g. Evaluasi": "Ketik judul atau artis, misal Evaluasi", "Drop PDF files here": "Drop file PDF di sini", "or click to choose, several at once. Title, author and cover are filled in automatically": "atau klik buat pilih, bisa banyak sekaligus. Judul, penulis, dan cover diisi otomatis", "Search Open Library": "Cari di Open Library", "Type a title or author, e.g. Laskar Pelangi": "Ketik judul atau penulis, misal Laskar Pelangi", " stars": " bintang", "Not rated": "Belum dinilai", "Notes": "Catatan", "Fetching cover...": "Ngambil cover...", "Loading...": "Ngambil data...", "Added to To Be Read": "Masuk ke To Be Read", "Added to Watchlist": "Masuk ke Watchlist", "No results.": "Gak ketemu.", "Loading details...": "Ngambil detail...", "Filled from TMDB. TMDB rating ": "Diisi dari TMDB. Rating TMDB ", "Couldn’t reach TMDB, check your API key in Settings.": "Gagal nyambung ke TMDB, cek API key di Settings.", "You are offline.": "Lagi offline.", "Couldn’t reach iTunes, try again.": "Gagal nyambung ke iTunes, coba lagi.", "Filled from iTunes.": "Diisi dari iTunes.", "Only PDF files": "Cuma bisa file PDF", "Fetching description and cover...": "Ngambil deskripsi dan cover...", "Filled from Open Library": "Diisi dari Open Library", "Couldn’t reach Open Library, try again in a bit.": "Gagal nyambung ke Open Library, coba lagi bentar.", "Read on": "Baca di", "You can set a default app in Settings.": "App default bisa diatur di Settings.", "Free, opens on Open Library": "Gratis, dibuka di Open Library", "Free to borrow on Open Library, needs an archive.org account": "Dipinjam gratis di Open Library, butuh akun archive.org", " Read": " Baca", "Borrow": "Pinjam", "Not found on iTunes.": "Gak ketemu di iTunes.", "Searching...": "Nyari...", "From Open Library": "Dari Open Library", "Not found on Open Library.": "Gak ketemu di Open Library.", "From TMDB": "Dari TMDB", "Not found on TMDB.": "Gak ketemu di TMDB.", "Add your TMDB API key in Settings to search movies online.": "Isi API key TMDB di Settings biar bisa cari film dari internet.", " (set Book folder in Settings to open it)": " (isi Folder buku di Settings biar bisa dibuka)", " Mark as read": " Udah dibaca", "Open book": "Buka buku", "Remove from To Be Read": "Hapus dari To Be Read", "You are offline, trailers need internet": "Lagi offline, trailer butuh internet", "Moved to Read": "Pindah ke Read", "Removed from To Be Read": "Dihapus dari To Be Read", " songs added": " lagu masuk", "duplicates in the file skipped": "dobel di file-nya dilewati", "Check duplicates": "Cek duplikat", "Something similar is already in your library.": "Udah ada yang mirip di koleksi kamu.", "new songs from ": "lagu baru dari ", " were added. ": " udah masuk. ", " look similar to ones you already have.": " lagi mirip sama yang udah ada.", " Choose which to keep, you can keep more than one.": " Pilih mana yang mau disimpen, boleh lebih dari satu.", "Keep all existing": "Pilih yang lama semua", "Keep everything": "Simpen semuanya", "New": "Baru", "From ": "Dari ", "Already saved": "Udah ada", "Save selection": "Simpan pilihan", "Skip all similar": "Lewati semua yang mirip", "Not added": "Gak jadi ditambah", ", similar ones skipped": ", yang mirip dilewati", "Pick at least one in each group": "Pilih minimal satu di tiap grup", "Saved": "Disimpen", "Kept the existing one": "Pake yang lama", " existing replaced": " yang lama diganti", "Covers: ": "Cover: ", " of ": " dari ", " songs, the rest are fetched slowly while persona is open.": " lagu, sisanya diambil pelan-pelan selama persona kebuka.", "Covers: all ": "Cover: semua ", " imported songs checked.": " lagu hasil import udah dicek.", "Import songs": "Import lagu", "Bring in all your saved songs at once.": "Masukin semua lagu yang udah lo save, sekaligus.", "Drop export files here": "Drop file export di sini", ".xml from Apple Music or .csv from Spotify (Exportify). The type is detected automatically.": "File .xml dari Apple Music atau .csv dari Spotify (Exportify). Jenisnya dikenali otomatis.", "From Apple Music": "Dari Apple Music", "From Spotify": "Dari Spotify", " files not recognized, skipped": " file gak dikenali, dilewati", "join(’ and ’)": "join(' dan ')", "Import from ": "Import dari ", "On a Mac, open the ": "Di Mac, buka app ", " app, choose ": ", pilih menu ", ", save the file, then pick that ": ", simpan filenya, terus pilih file ", " file here. Your playlists come along into the Playlist tab.": " itu di sini. Playlist kamu ikut masuk ke tab Playlist.", "Open ": "Buka ", ", log in with Spotify, and export ": ", login pake akun Spotify, export ", " or any playlist. You get a ": " atau playlist yang lo mau. Hasilnya file ", " file, pick it here (several files at once is fine).": ", pilih di sini (bisa beberapa file sekaligus).", "Songs you already have won’t be duplicated. Covers are fetched automatically afterwards.": "Lagu yang udah ada gak bakal dobel. Cover diambil otomatis setelahnya.", "Choose file": "Pilih file", "This isn’t a Library export from the Music app": "File-nya bukan export Library dari app Music", "Unknown CSV format": "Format CSV-nya gak dikenal", "Play on": "Putar di", "Couldn’t reach TMDB": "Gagal nyambung ke TMDB", "Subscription": "Langganan", "Free": "Gratis", "Rent": "Kos & sewa", "Buy": "Beli", "Not available on legal streaming services in Indonesia yet": "Belum tersedia di layanan streaming legal di Indonesia", "Watch on": "Nonton di", "Data from TMDB and JustWatch.": "Data dari TMDB dan JustWatch.", "Unmute": "Nyalain suara", "Mute": "Matiin suara", "Your rating ": "Rating lo ", " Mark as watched": " Udah ditonton", "Remove from Watchlist": "Hapus dari Watchlist", "Remove from favorites": "Hapus dari favorite", "Moved to Watch History": "Pindah ke Watch History", "Removed from Watchlist": "Dihapus dari Watchlist", "Cast": "Pemeran", "Director": "Sutradara", "Creator": "Kreator", "Processing ": "Memproses ", " books added to To Be Read": " buku masuk ke To Be Read", "The PDF file isn’t on this device": "File PDF-nya gak ketemu di perangkat ini", "Path copied. If it doesn’t open, press Cmd+Shift+G in Finder and paste": "Path disalin. Kalau gak kebuka, di Finder tekan Cmd+Shift+G terus tempel", "Choose city": "Pilih kota", "Type a city or regency, e.g. Bogor": "Ketik nama kota/kabupaten, misal Bogor", "Use my location (offline)": "Pakai lokasi saya (offline)", "Location isn’t supported on this device": "Lokasi gak didukung di perangkat ini", "My location": "Lokasi saya", "Using times calculated from your location": "Pakai hitungan dari lokasi kamu", "Couldn’t get location": "Gagal ambil lokasi", "Not yet": "Belum waktunya", "Incomplete": "Tidak sempurna", "Completed": "Lancar", "Not logged": "Belum dicatat", " days left": " hari lagi", " days completed": " hari lancar", "Not started": "Belum mulai", "Incomplete (needs qadha)": "Tidak sempurna (perlu qadha)", "Arafah fast": "Puasa Arafah", "Tasyrik days": "Hari Tasyrik", "Tasu\\’a fast": "Puasa Tasu\\'a", "Ashura fast": "Puasa Asyura", "Click: completed, again: incomplete, again: clear": "Klik: lancar, klik lagi: tidak sempurna, klik lagi: hapus", "Calculated from the Umm al-Qura Hijri calendar, so it works for any year. If Kemenag’s isbat decision differs, shift it here:": "Dihitung otomatis dari kalender Hijriah Umm al-Qura, jadi jalan buat tahun berapa pun. Kalau hasil sidang isbat Kemenag beda, geser di sini:", "1 day earlier": "Mundur 1 hari", "Calendar": "Sesuai kalender", "1 day later": "Maju 1 hari", " Imsak and Maghrib follow your location in the Sholat tab.": " Imsak dan Maghrib ikut lokasi di tab Sholat.", "Day ": "Hari ke-", "Sunnah fasts ": "Puasa sunnah ", "Click a past date: once for completed, twice for incomplete, three times to clear. Sunnah fasts completed this year: ": "Klik tanggal yang udah lewat: sekali lancar, dua kali tidak sempurna, tiga kali dihapus. Puasa sunnah lancar tahun ini: ", " days. Monday and Thursday fasts are sunnah every week too.": " hari. Senin Kamis juga sunnah setiap minggu.", "Fasting not allowed": "Haram berpuasa", "Next": "Berikutnya", " min left": " menit lagi", "Mark": "Tandai", " Mark": " Tandai", " · Sunrise ": " · Terbit ", "Source: official Kemenag RI schedule (MyQuran)": "Sumber: jadwal resmi Kemenag RI (MyQuran)", "Temporary offline calculation, the official schedule loads when online": "Hitungan offline sementara, jadwal resmi diambil pas online", "Offline calculation using the Kemenag method from coordinates of ": "Hitungan offline metode Kemenag dari koordinat ", "Last 7 days": "7 hari terakhir", "Engine oil": "Oli mesin", "Gear oil": "Oli gardan", "Air filter": "Filter udara", "Spark plug": "Busi", "CVT service (clean)": "Servis CVT (bersihin)", "Clutch shoes": "Kampas ganda", "Front brake pads": "Kampas rem depan", "Rear brake pads": "Kampas rem belakang", "Brake fluid": "Minyak rem", "Radiator coolant": "Air radiator (coolant)", "Clean throttle body": "Bersihin throttle body", "Clean injector": "Bersihin injektor", "Front tire": "Ban depan", "Rear tire": "Ban belakang", "Battery": "Aki", "Lights & horn (check)": "Lampu & klakson (cek)", "Tire pressure (check)": "Tekanan ban (cek)", "Annual STNK tax": "Pajak STNK tahunan", "Plate renewal (5 years)": "Ganti plat (5 tahunan)", "[’inject": "['injektor", "License plate": "Plat nomor", "STNK owner name": "STNK atas nama", "Owner name": "Nama pemilik", "Color": "Warna", "Black blue": "Hitam biru", "Annual tax valid until": "Pajak tahunan berlaku s/d", "STNK (5 years) valid until": "STNK (5 tahun) berlaku s/d", "Frame number": "Nomor rangka", "Engine number": "Nomor mesin", "BPKB number": "Nomor BPKB", "SIM C valid until": "SIM C berlaku s/d", "Service reminders": "Pengingat servis", "Motorcycle name": "Nama motor", "Current odometer (km)": "Odometer sekarang (km)", " overdue": " lewat jadwal", " due soon": " segera", " All good": " Semua aman", "Copy plate, frame, engine": "Salin plat, rangka, mesin", "Check ETLE": "Cek ETLE", "Parts": "Komponen", "Add part": "Tambah komponen", "Every ": "Tiap ", " months": " bulan", " Replaced": " Udah ganti", "Last ": "Terakhir ", "No data yet": "Belum ada data", "Service history": "Riwayat servis", "No history yet.": "Belum ada riwayat.", "Plate": "Plat", "Frame": "Rangka", "Engine": "Mesin", "Fill in plate, frame and engine numbers first": "Isi plat, nomor rangka, dan mesin dulu", "Copied, just paste it on the ETLE site": "Data disalin, tinggal paste di web ETLE", "Couldn’t copy": "Gagal menyalin", "Date": "Tanggal", "Cost (optional)": "Biaya (opsional)", "Workshop, brand, etc.": "Bengkel, merk, dll", "Add the cost to Finance (Motor service)": "Masukin biayanya ke Finance (Servis motor)", "Motor service": "Servis motor", "Interval km (0 = none)": "Interval km (0 = gak pake)", "Interval months (0 = none)": "Interval bulan (0 = gak pake)", "Last replaced": "Terakhir ganti", "At km": "Di km", "Salary": "Gaji", "Allowance": "Uang saku", "Scholarship": "Beasiswa", "Sales": "Jualan", "Investment": "Investasi", "Bank interest": "Bunga bank", "Loan received": "Pinjaman diterima", "Gift": "Hadiah", "Holiday bonus": "THR", "Other": "Lainnya", "Food": "Makan", "Snacks & coffee": "Jajan & kopi", "Groceries": "Belanja harian", "Fuel": "Bensin", "Ride hailing & transport": "Ojol & transport", "Parking & tolls": "Parkir & tol", "Electricity & water": "Listrik & air", "Phone & data": "Pulsa & kuota", "Tuition": "Kuliah & UKT", "Books & stationery": "Buku & alat tulis", "Printing & copies": "Print & fotokopi", "Clothing": "Pakaian", "Skincare & care": "Skincare & perawatan", "Health": "Kesehatan", "Entertainment": "Hiburan", "Travel": "Liburan", "Gifts for others": "Hadiah orang", "Donations": "Donasi", "Debt payment": "Bayar utang", "Taxes & fees": "Pajak & admin", "Installments": "Cicilan", "Pets": "Hewan peliharaan", "Choose category": "Pilih kategori", "Amount": "Jumlah", "No data in this period.": "Belum ada data di periode ini.", "No data yet.": "Belum ada data.", "In · ": "Masuk · ", "Out · ": "Keluar · ", "Previous": "Sebelumnya", "Expense by category": "Expense per kategori", "Choose a category and enter an amount": "Pilih kategori dan isi jumlah", "Delete this entry?": "Hapus catatan ini?", "Show": "Tampilin", "Hide’": "Sembunyiin'", " amounts": " nominal", "head(’": "head('Punya kamu", "Profile": "Profil", "Appearance": "Tampilan", "Apps": "Aplikasi", "Class": "Kelas", "Religion": "Agama", "Not set": "Gak diisi", "Choose Islam to show the Pray menu.": "Kalau pilih Islam, menu Pray bakal muncul.", "Reset order": "Reset urutan", "Drag sidebar items to reorder them.": "Urutan menu sidebar bisa diatur dengan drag.", "API key or read access token": "API key atau read access token", "Free from themoviedb.org (Settings, API). Used for titles, ratings, posters and trailers. The key is only stored on this device.": "Gratis dari themoviedb.org (Settings, API). Dipake buat cari judul, rating, poster, dan trailer. Key cuma disimpen di perangkat ini.", "Book folder": "Folder buku", "The folder that holds your book PDFs. Books dropped into the form are saved as this folder plus the file name.": "Folder tempat file PDF buku kamu. Buku yang di-drop ke form disimpen sebagai folder ini ditambah nama file-nya.", "Music": "Musik", "Books": "Buku", "Ask every time": "Tanya tiap kali", "Play and Read open this app directly. If a movie or series isn’t on your chosen app, you can still pick another.": "Tombol Play dan Baca bakal langsung buka app ini. Kalau film atau series-nya gak ada di app pilihan, kamu tetep bisa pilih app lain.", "Turn off all internet connections in persona": "Matiin semua koneksi internet di persona", "No searches on TMDB, Open Library, iTunes or online prayer times, and no trailers. Everything you saved, covers included, still shows. Imported song covers that are only links are hidden.": "Gak nyari ke TMDB, Open Library, iTunes, atau jadwal sholat online, dan gak muter trailer. Semua data dan cover yang udah kesimpen tetep muncul. Cover lagu hasil import (yang cuma link) gak ditampilin.", "All data is stored offline on this device. Back up regularly to stay safe.": "Semua data tersimpan offline di perangkat ini. Backup rutin biar aman.", "Calculating data size...": "Ngitung ukuran data...", "Clear cache": "Hapus cache", "Cache: online search results, posters and fonts that were downloaded. Your data and covers are not deleted.": "Cache: hasil pencarian online, poster dan font yang sempet di-download. Data dan cover kamu gak ikut kehapus.", "MB: online search results, posters and fonts that were downloaded. Your data and covers are not deleted.": "MB: hasil pencarian online, poster dan font yang sempet di-download. Data dan cover kamu gak ikut kehapus.", "Cache cleared": "Cache dihapus", "Order reset": "Urutan direset", "Offline Mode on": "Offline Mode nyala", "Offline Mode off": "Offline Mode mati", "Importing will replace your current data. Continue?": "Import akan menimpa data sekarang. Lanjut?", "Backup restored": "Backup dipulihkan", "Invalid backup file": "File backup tidak valid", "Type a title or artist, e.g. Evaluasi Hindia": "Ketik judul atau artis, misal Evaluasi Hindia", "Watched ": "Ditonton ", "Read ": "Dibaca ", "Done": "Udah", " tasks": " tugas", " songs": " lagu", " days": " hari", " km left": " km lagi", " km over": " km", "Courses": "Mata Kuliah", "No notes yet.": "Belum ada note.", " to ": " sampai ", "New note": "Note baru", "New quick note": "Quick note baru", "From iTunes": "Dari iTunes", "From Library": "Dari koleksi"};
+const ID_RX=[[/^(\d+) days late$/,'Telat $1 hari'],[/^(\d+) days left$/,'$1 hari lagi'],[/^Today$/,'Hari ini'],[/^Tomorrow$/,'Besok'],[/^(.+) km over$/,'lewat $1 km'],[/^(.+) km left$/,'$1 km lagi'],
+  [/^All Hijri dates shifted 1 day (later|earlier)$/,(m,a)=>`Semua tanggal Hijriah digeser ${a==='later'?'maju':'mundur'} 1 hari`],[/^(\d+) h (\d+) min left$/,'$1 jam $2 menit lagi'],[/^(\d+) min left$/,'$1 menit lagi'],[/^Day (\d+)$/,'Hari ke-$1']];
+const ID_SEG=Object.keys(ID_TX).filter(k=>(/^\s|\s$/.test(k)&&k.trim().length>2)||k.length>24).sort((a,b)=>b.length-a.length);
+const ADZAN_ID=['Sudah masuk waktu {s}','Waktunya adzan {s}','Adzan {s} berkumandang, yuk siap-siap sholat','{s} telah tiba, saatnya rehat sejenak','Panggilan sholat {s} sudah terdengar','Yuk tinggalin layar sebentar, waktunya {s}','Saatnya {s}, ambil wudhu dulu yuk','Waktu {s} sudah tiba','Rehat dulu, {s} sudah memanggil','{s} sudah masuk, jangan ditunda ya','Waktunya menghadap, sudah masuk {s}','Adzan {s} sudah berkumandang','Sebentar ya, waktunya sholat {s}','Pause dulu, sekarang waktu {s}','{s} dulu, lanjut nanti','Hayya alash sholah, waktunya {s}','Sudah waktunya {s}, yuk ke sajadah','Jeda sejenak untuk {s}','Waktu {s} tiba, tenangkan hati sebentar','Yuk sholat {s} tepat waktu','Adzan {s}, saatnya istirahat dari layar','Panggilan {s} sudah datang','Waktunya {s}, semoga lancar urusannya','Siapkan sajadah, waktunya {s}','Masuk waktu {s}, yuk sholat dulu','{s} memanggil, sebentar aja kok','Saatnya sholat {s}, tarik napas dulu','Sudah adzan {s}, yuk bergegas','Waktu {s} sudah masuk, jangan lupa ya','Hentikan sejenak, adzan {s} sedang berkumandang'];
+const isID=()=>S.lang==='id',LOC=()=>isID()?'id-ID':LOC(),NLOC=()=>isID()?'id-ID':'en-US';
+function tr(t){if(!isID()||!t||typeof t!=='string')return t;const k=t.trim();if(!k)return t;
+  if(ID_TX[k]!=null)return t.replace(k,ID_TX[k]);for(const [r,v] of ID_RX)if(r.test(k))return t.replace(k,k.replace(r,v));
+  let o=t;for(const sg of ID_SEG)if(o.includes(sg))o=o.split(sg).join(ID_TX[sg]);return o.replace(/(\d+ [A-Za-z]{3}) to ([A-Za-z]{3},)/g,'$1 sampai $2')}
+function trNode(n){if(n.nodeType===3){if(n.parentElement?.closest('[contenteditable],textarea,script,style,.nbody,.rin,.dzwrap'))return;if(n.parentElement?.closest('aside,#tabbar,h1,.wtitle')&&n.nodeValue.trim()!=='Courses')return;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
+  if(n.nodeType!==1||n.closest('[contenteditable],.nbody'))return;for(const a of ['title','placeholder'])if(n.hasAttribute?.(a)){const v=tr(n.getAttribute(a));if(v!==n.getAttribute(a))n.setAttribute(a,v)}
+  const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())if(x!==n)trNode(x)}
+const trObs=new MutationObserver(ms=>{if(!isID())return;for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trNode(m.target);else m.addedNodes.forEach(trNode)}});
+trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','placeholder']});
+{const c0=window.confirm.bind(window);window.confirm=m=>c0(tr(m))}
 const todayStr=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=s=>document.querySelector(s);
-const fmt=t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const fmt=t=>new Date(t).toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'});
 function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),2200)}
 
 /* ---------- theme ---------- */
@@ -524,7 +542,7 @@ function applyTheme(){document.documentElement.classList.toggle('dark',document.
 mq.addEventListener('change',applyTheme);applyTheme();
 
 /* ---------- sidebar ---------- */
-const AGAMA=['Islam','Kristen Protestan','Katolik','Hindu','Buddha','Konghucu'];
+const AGAMA=['Islam','Protestant','Catholic','Hindu','Buddhist','Confucian'];
 const isMuslim=()=>S.me.agama==='Islam';
 function renderNav(){
   document.body.classList.toggle('nosholat',!isMuslim());
@@ -555,11 +573,11 @@ $('#tabbar').addEventListener('click',e=>{const b=e.target.closest('.tb');if(!b)
 /* ---------- pages ---------- */
 const M=$('#main');
 function head(step,title){const sub=S.page in PAGES;
-  return(sub?`<button class="back" onclick="go('hub')">${ic('left')} Diary</button>`:`<div class="mhead"><span class="star">✳</span><span class="brand">diary</span></div>`)+`<h1>${esc(title)}</h1>`}
+  return(sub?`<button class="back" onclick="go('hub')">${ic('left')} Diary</button>`:`<div class="mhead"><span class="star">✳</span><span class="brand">persona</span></div>`)+`<h1>${esc(title)}</h1>`}
 // tombol search sebaris sama pill; pas dibuka jadi search bar selebar 200px
 function sbox(){const t=PAGES[S.page]?.[1]||'',k=SK(),f=k==='nfind';return srch.open[k]
-  ?`${f?`<button class="icbtn fnav" id="fprev" title="Sebelumnya (Shift+Enter)" onmousedown="event.preventDefault()" onclick="findStep(-1)">${ic('up')}</button><button class="icbtn fnav" id="fnext" title="Berikutnya (Enter)" onmousedown="event.preventDefault()" onclick="findStep(1)">${ic('down')}</button>`:''}<div class="sbar ${srch.anim?'grow':''}">${ic('search')}<input id="sq" value="${esc(srch.q[k]||'')}" placeholder="${f?'Cari di note ini':'Cari...'}" oninput="typeSearch(this)" onkeydown="if(event.key==='Escape')closeSearch();else if(event.key==='Enter'&&window.findStep){event.preventDefault();findStep(event.shiftKey?-1:1)}">${f?'<span class="fcount" id="fcount"></span>':''}<button class="icbtn sm" onclick="closeSearch()" title="Tutup">${ic('x')}</button></div>`
-  :`<button class="icbtn" id="sbtn" title="${f?'Cari di note ini':'Cari di '+esc(t||'Motor')}" onclick="openSearch()">${ic('search')}</button>`}
+  ?`${f?`<button class="icbtn fnav" id="fprev" title="Previous (Shift+Enter)" onmousedown="event.preventDefault()" onclick="findStep(-1)">${ic('up')}</button><button class="icbtn fnav" id="fnext" title="Next (Enter)" onmousedown="event.preventDefault()" onclick="findStep(1)">${ic('down')}</button>`:''}<div class="sbar ${srch.anim?'grow':''}">${ic('search')}<input id="sq" value="${esc(srch.q[k]||'')}" placeholder="${f?'Search in this note':'Search...'}" oninput="typeSearch(this)" onkeydown="if(event.key==='Escape')closeSearch();else if(event.key==='Enter'&&window.findStep){event.preventDefault();findStep(event.shiftKey?-1:1)}">${f?'<span class="fcount" id="fcount"></span>':''}<button class="icbtn sm" onclick="closeSearch()" title="Close">${ic('x')}</button></div>`
+  :`<button class="icbtn" id="sbtn" title="${f?'Search in this note':'Search '+esc(t||'Motor')}" onclick="openSearch()">${ic('search')}</button>`}
 const SEARCHABLE=['notes','courses','movies','series','books','songs','motor'];
 const srch={open:{},q:{}};
 const SK=()=>S.page==='notes'&&curNote?'nfind':S.page;
@@ -572,14 +590,14 @@ function closeSearch(){const k=SK(),b=document.querySelector('.sbar');
   if(b&&!b.classList.contains('shrink')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('shrink');setTimeout(done,330)}else done()}
 // riwayat pencarian per page entertainment
 function addRecent(k,q){q=(q||'').trim();if(q.length<2)return;S.recent=S.recent||{};const l=(S.recent[k]||[]).filter(x=>x.toLowerCase()!==q.toLowerCase());l.unshift(q);S.recent[k]=l.slice(0,10);save()}
-function recentBox(k){const l=(S.recent||{})[k]||[];if(!l.length)return'<div class="empty pe">Belum ada pencarian terakhir.</div>';
-  return`<div class="recent"><h2>Pencarian terakhir</h2>${l.map(q=>`<button class="rq" data-rq="${esc(q)}">${ic('clock')}<span>${esc(q)}</span></button>`).join('')}<button class="link rclr" id="rclr">Hapus riwayat pencarian</button></div>`}
+function recentBox(k){const l=(S.recent||{})[k]||[];if(!l.length)return'<div class="empty pe">No recent searches yet.</div>';
+  return`<div class="recent"><h2>Recent searches</h2>${l.map(q=>`<button class="rq" data-rq="${esc(q)}">${ic('clock')}<span>${esc(q)}</span></button>`).join('')}<button class="link rclr" id="rclr">Clear search history</button></div>`}
 let recT=0;
 function typeSearch(i){srch.q[SK()]=i.value;if(ENT.includes(SK())){const k=SK(),v=i.value;clearTimeout(recT);recT=setTimeout(()=>addRecent(k,v),1200)}findIdx=0;render();focusSearch();if(SK()==='notes'){clearTimeout(decT);decT=setTimeout(unlockBySearch,250)}}
 let hubEdit=false;
 function pHub(){
-  const cnt=k=>k==='courses'?S.courses.reduce((t,c)=>t+c.tasks.filter(x=>!x.done).length,0)+' tugas':S[k].length||'';
-  M.innerHTML=head(S.me.name?'Hai, '+S.me.name:'Semua catatan','Diary')+`<div class="row" style="justify-content:flex-end;margin:-8px 0 10px"><button class="link" id="hed">${hubEdit?'Selesai':'Atur urutan'}</button></div>
+  const cnt=k=>k==='courses'?S.courses.reduce((t,c)=>t+c.tasks.filter(x=>!x.done).length,0)+' tasks':S[k].length||'';
+  M.innerHTML=head(S.me.name?'Hi, '+S.me.name:'All notes','Diary')+`<div class="row" style="justify-content:flex-end;margin:-8px 0 10px"><button class="link" id="hed">${hubEdit?'Selesai':'Atur urutan'}</button></div>
   ${groups().map(([g,ks])=>`${g?`<div class="hublbl">${g}</div>`:''}<div class="hub">${ks.map((k,i)=>`<div class="hi" data-k="${k}"><span class="ic">${ic(PAGES[k][0])}</span>${PAGES[k][1]}${hubEdit?`<span style="margin-left:auto;display:flex;gap:6px"><button class="mv" data-mv="-1" ${i?'':'disabled'}>${ic('up')}</button><button class="mv" data-mv="1" ${i<ks.length-1?'':'disabled'}>${ic('down')}</button></span>`:`<span class="cnt">${cnt(k)}</span><span class="chev">${ic('right')}</span>`}</div>`).join('')}</div>`).join('')}`;
   $('#hed').onclick=()=>{hubEdit=!hubEdit;pHub()};
   M.querySelectorAll('.hi').forEach(el=>el.onclick=e=>{const k=el.dataset.k,mv=e.target.closest('[data-mv]');
@@ -594,9 +612,9 @@ function render(){if(S.page==='sholat'&&!isMuslim())S.page=S.order[0];
 let qDraft=null;
 function pQuick(){
   const q=S.quick.find(x=>x.id===qDraft);if(!q)qDraft=null;
-  const when=new Date(q?q.at:Date.now()).toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
-  M.innerHTML=head('Catat cepat','Quick Notes')+`<div class="qwrap"><div class="qtop"><span class="step" id="qwhen">${when}</span><span class="muted" id="qstat" style="font-size:12px">${q?'· Tersimpan':''}</span></div>
-    <textarea id="qin" class="qcanvas" placeholder="Tulis apa aja...">${esc(q?q.text:'')}</textarea></div>`;
+  const when=new Date(q?q.at:Date.now()).toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'});
+  M.innerHTML=head('Quick capture','Quick Notes')+`<div class="qwrap"><div class="qtop"><span class="step" id="qwhen">${when}</span><span class="muted" id="qstat" style="font-size:12px">${q?'· Tersimpan':''}</span></div>
+    <textarea id="qin" class="qcanvas" placeholder="Write anything...">${esc(q?q.text:'')}</textarea></div>`;
   const qin=$('#qin');qin.focus();qin.setSelectionRange(qin.value.length,qin.value.length);
   $('.qwrap').onclick=e=>{if(e.target===e.currentTarget)qin.focus()};
   qin.oninput=()=>{const t=qin.value;let n=S.quick.find(x=>x.id===qDraft);
@@ -622,7 +640,7 @@ function h2t(h){const doc=new DOMParser().parseFromString('<body>'+(h||'')+'</bo
 const t2h=t=>esc(t||'').replace(/\n/g,'<br>');
 const PT=(x,f)=>x.fmt?h2t(x[f]):(x[f]||'');
 const RH=(x,f)=>x.fmt?sanitize(x[f]):t2h(x[f]);
-const noteName=n=>n.title.trim()||(PT(n,'body').trim().split(/\s+/)[0]||'Tanpa judul');
+const noteName=n=>n.title.trim()||(PT(n,'body').trim().split(/\s+/)[0]||'Untitled');
 // kunci note: password disimpan sebagai hash; note terkunci disembunyiin, muncul kalau password diketik di search tab Notes
 const pwHash=t=>{let h1=0xdeadbeef^7,h2=0x41c6ce57^7;for(const ch of 'diary:'+t){const c=ch.codePointAt(0);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}
   h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
@@ -694,12 +712,12 @@ addEventListener('keydown',e=>{
   curNote=null;save();pNotes();document.activeElement?.blur();
 });
 // toolbar format: berlaku ke teks yang diblok; tombol "Semua" ngeblok seluruh isi note
-const HL={y:['Kuning','#ffe066'],g:['Hijau','#a9e5a0'],b:['Biru','#a5d0ff']};
+const HL={y:['Yellow','#ffe066'],g:['Green','#a9e5a0'],b:['Blue','#a5d0ff']};
 function ntools(){const B=(c,t,inner,cls='')=>`<button class="icbtn ${cls}" data-cmd="${c}" data-tip="${t}" aria-label="${t}">${inner}</button>`;
   return`<div class="ntools" id="ntools">${B('bold','Bold (Cmd/Ctrl+B)','<b>B</b>')}${B('italic','Italic (Cmd/Ctrl+I)','<i style="font-family:Georgia,serif">I</i>')}${B('underline','Underline (Cmd/Ctrl+U)','<u>U</u>')}${B('strikeThrough','Coret','<s>S</s>')}
-  <span class="sep"></span>${Object.entries(HL).map(([k,[n,c]])=>B('hl:'+c,'Highlight '+n.toLowerCase(),`<span class="swd" style="background:${c}"></span>`)).join('')}${B('hl:none','Hapus highlight','<span class="swd none"></span>')}
+  <span class="sep"></span>${Object.entries(HL).map(([k,[n,c]])=>B('hl:'+c,'Highlight '+n.toLowerCase(),`<span class="swd" style="background:${c}"></span>`)).join('')}${B('hl:none','Remove highlight','<span class="swd none"></span>')}
   <span class="sep"></span>${B('heading','Heading','<b>H</b>')}${B('insertUnorderedList','Bullet list',ic('list'))}${B('insertOrderedList','Numbered list',ic('olist'))}
-  <span class="sep"></span>${B('selall','Blok semua isi (Cmd/Ctrl+A)',ic('selall'))}${B('removeFormat','Hapus semua format',ic('eraser'))}
+  <span class="sep"></span>${B('selall','Select all (Cmd/Ctrl+A)',ic('selall'))}${B('removeFormat','Clear formatting',ic('eraser'))}
   <span class="sep"></span>${B('undo','Undo (Cmd/Ctrl+Z)',ic('undo'))}${B('redo','Redo (Cmd/Ctrl+Shift+Z)',ic('redo'))}</div><div class="ntip" id="ntip"></div><div class="nfade" id="nfade"></div>`}
 document.addEventListener('selectionchange',()=>window.__richSync&&window.__richSync());
 function placeTools(){const tb=$('#ntools'),fd=$('#nfade'),tp=$('#ntip');if(!tb)return;const m=M.getBoundingClientRect();
@@ -753,11 +771,11 @@ function pRem(){
     <button class="opt" data-nt="notes">${ic('notes')} Notes</button>
     <button class="opt" data-nt="quick">${ic('quick')} Quick Notes</button>
     <button class="opt on" data-nt="rem">${ic('bell')} Reminders</button>
-    <span style="margin-left:auto;display:flex;gap:8px"><button class="btn rnd" id="nnew" title="Reminder baru">${ic('plus')}</button>${sbox()}</span></div></div>
-  <div class="rlist">${shown.map(x=>`<div class="rrow ${x.done?'done':''}" data-id="${x.id}"><button class="rchk" title="Tandai selesai">${ic('check')}</button><input class="rin" value="${esc(x.text)}" placeholder="Reminder"></div>`).join('')}</div>`;
+    <span style="margin-left:auto;display:flex;gap:8px"><button class="btn rnd" id="nnew" title="New reminder">${ic('plus')}</button>${sbox()}</span></div></div>
+  <div class="rlist">${shown.map(x=>`<div class="rrow ${x.done?'done':''}" data-id="${x.id}"><button class="rchk" title="Mark as done">${ic('check')}</button><input class="rin" value="${esc(x.text)}" placeholder="Reminder"></div>`).join('')}</div>`;
   headScroll();
   const list=M.querySelector('.rlist');
-  const row=x=>{const d=document.createElement('div');d.className='rrow'+(x.done?' done':'');d.dataset.id=x.id;d.innerHTML=`<button class="rchk" title="Tandai selesai">${ic('check')}</button><input class="rin" value="${esc(x.text)}" placeholder="Reminder">`;wire(d);return d};
+  const row=x=>{const d=document.createElement('div');d.className='rrow'+(x.done?' done':'');d.dataset.id=x.id;d.innerHTML=`<button class="rchk" title="Mark as done">${ic('check')}</button><input class="rin" value="${esc(x.text)}" placeholder="Reminder">`;wire(d);return d};
   const add=after=>{const x={id:uid(),text:'',done:false,at:Date.now()};const i=after?S.reminders.findIndex(y=>y.id===after.dataset.id)+1:S.reminders.length;S.reminders.splice(i,0,x);const d=row(x);after?after.after(d):list.append(d);remFocus=x;d.querySelector('.rin').focus();return d};
   function wire(d){const it=()=>S.reminders.find(y=>y.id===d.dataset.id),inp=d.querySelector('.rin');
     d.querySelector('.rchk').onclick=()=>{const x=it();if(!x)return;x.done=!x.done;d.classList.toggle('done',x.done);save()};
@@ -792,42 +810,42 @@ function pNotes(){
     <button class="opt ${!open&&qt?'on':''}" data-nt="quick">${ic('quick')} Quick Notes</button>
     <button class="opt" data-nt="rem">${ic('bell')} Reminders</button>
     ${open?`<button class="opt on nopen" title="${esc(openName)}">${esc(openName)}</button>`:''}
-    <span style="margin-left:auto;display:flex;gap:8px">${open?`<button class="${open.lock?'btn rnd':'icbtn'}" id="nlock" style="display:none" title="${open.lock?'Buka kunci':'Kunci note'}">${ic('lock')}</button><button class="btn rnd del" id="ndel" title="Hapus">${ic('trash')}</button>`:''}<button class="btn rnd" id="nnew" title="${qt?'Quick note':'Note'} baru">${ic('plus')}</button>${sbox()}</span></div></div>
-  ${open?(n?`<div class="muted" style="font-size:12px;margin:22px 0 10px">Diubah ${fmt(n.at)}</div>
-    <input class="ntitle" id="nt" value="${esc(n.title)}" placeholder="Judul">${ntools()}<div class="nbody rich" id="nb" contenteditable="true" data-ph="Mulai nulis...">${RH(n,'body')}</div>`
-    :`<div class="row" style="justify-content:space-between"><span class="muted" style="font-size:12px">${fmt(q.at)}</span><button class="link" id="qconv">Jadiin note</button></div>
+    <span style="margin-left:auto;display:flex;gap:8px">${open?`<button class="${open.lock?'btn rnd':'icbtn'}" id="nlock" style="display:none" title="${open.lock?'Unlock':'Lock note'}">${ic('lock')}</button><button class="btn rnd del" id="ndel" title="Delete">${ic('trash')}</button>`:''}<button class="btn rnd" id="nnew" title="New ${qt?'quick note':'note'}">${ic('plus')}</button>${sbox()}</span></div></div>
+  ${open?(n?`<div class="muted" style="font-size:12px;margin:22px 0 10px">Edited ${fmt(n.at)}</div>
+    <input class="ntitle" id="nt" value="${esc(n.title)}" placeholder="Title">${ntools()}<div class="nbody rich" id="nb" contenteditable="true" data-ph="Mulai nulis...">${RH(n,'body')}</div>`
+    :`<div class="row" style="justify-content:space-between"><span class="muted" style="font-size:12px">${fmt(q.at)}</span><button class="link" id="qconv">Turn into note</button></div>
     ${ntools()}<div class="nbody rich" id="qb" contenteditable="true" data-ph="Tulis sesuatu...">${RH(q,'text')}</div>`)
-  :`<div class="ngrid">${cards.map(c=>`<div class="ncard" data-id="${c.id}"><b>${c.lk?ic('lock','nlk'):''}${esc(c.t)}</b>${c.p.trim()?`<p>${esc(c.p.slice(0,140))}</p>`:''}<span>${fmt(c.at)}</span></div>`).join('')}</div>${cards.length?'':`<div class="empty pe">${qt?'Belum ada quick note.':'Belum ada note.'}</div>`}`}`;
+  :`<div class="ngrid">${cards.map(c=>`<div class="ncard" data-id="${c.id}"><b>${c.lk?ic('lock','nlk'):''}${esc(c.t)}</b>${c.p.trim()?`<p>${esc(c.p.slice(0,140))}</p>`:''}<span>${fmt(c.at)}</span></div>`).join('')}</div>${cards.length?'':`<div class="empty pe">${qt?'Belum ada quick note.':'No notes yet.'}</div>`}`}`;
   headScroll();
   $('#nnew').onclick=()=>{if(qt){curNote=null;go('quick');return}
     const x={id:uid(),title:'',body:'',at:Date.now()};S.notes.unshift(x);curNote=x.id;save();pNotes();$('#nt').focus()};
   M.querySelectorAll('[data-nt]').forEach(b=>b.onclick=()=>{if(n&&!n.title.trim()&&!PT(n,'body').trim()){S.notes=S.notes.filter(x=>x!==n);save()}if(q&&!PT(q,'text').trim()){S.quick=S.quick.filter(x=>x!==q);save()}noteTab=b.dataset.nt;curNote=null;pNotes()});
   M.querySelectorAll('.ncard').forEach(el=>el.onclick=()=>{curNote=el.dataset.id;pNotes()});
-  // note yang masih kosong: tombol + dan Hapus disembunyiin dulu sampai ada isi
+  // note yang masih kosong: tombol + dan Hapus disembunyiin dulu to ada isi
   const isEmpty=()=>n?!n.title.trim()&&!PT(n,'body').trim():q?!PT(q,'text').trim():false;
   const syncBtns=()=>{const e=isEmpty();['#nnew','#ndel','#qconv'].forEach(id=>{const b=M.querySelector(id);if(b)b.style.display=e?'none':''})};syncBtns();
   if(open)$('#nlock').onclick=()=>{
-    if(open.lock){const m2=modal(`<h1>Buka kunci</h1><p class="muted" style="margin:0 0 6px">Masukin password note ini. Abis itu note tampil lagi di daftar tanpa password.</p>
+    if(open.lock){const m2=modal(`<h1>Unlock</h1><p class="muted" style="margin:0 0 6px">Enter this note’s password. The note will show in the list again without a password.</p>
       <label>Password</label><input type="password" name="p" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false">
       <div class="muted" data-err style="font-size:12px;color:#c0392b;min-height:16px;margin-top:8px"></div>
-      <div class="row" style="margin-top:12px"><button class="btn" data-s>Buka kunci</button><button class="ghost" data-x>Batal</button></div>`);
+      <div class="row" style="margin-top:12px"><button class="btn" data-s>Unlock</button><button class="ghost" data-x>Cancel</button></div>`);
       const pi=m2.querySelector('[name=p]'),er=m2.querySelector('[data-err]');pi.focus();m2.querySelector('[data-x]').onclick=()=>m2.remove();
       const go2=async()=>{const pw=pi.value;let ok=false;
         if(typeof open.lock==='string')ok=pwHash(pw)===open.lock;
         else{const r=await tryDec(open,pw);if(r){Object.assign(open,r.data);ok=true}}
-        if(!ok){er.textContent='Password salah.';pi.select();return}
-        clearTimeout(reencT[open.id]);delete open.lock;delete open.enc;KEYS.delete(open.id);save();m2.remove();pNotes();toast('Kunci dibuka')};
+        if(!ok){er.textContent='Wrong password.';pi.select();return}
+        clearTimeout(reencT[open.id]);delete open.lock;delete open.enc;KEYS.delete(open.id);save();m2.remove();pNotes();toast('Unlocked')};
       m2.querySelector('[data-s]').onclick=go2;pi.onkeydown=e=>{if(e.key==='Enter')go2()};return}
-    const md=modal(`<h1>Kunci note</h1><p class="muted" style="margin:0 0 6px">Note bakal disembunyiin. Buat munculin lagi, ketik password ini di search tab Notes.</p>
+    const md=modal(`<h1>Lock note</h1><p class="muted" style="margin:0 0 6px">The note will be hidden. To show it again, type this password in the Notes search.</p>
       <label>Password</label><input type="password" name="p" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false"><label>Confirm password</label><input type="password" name="c" autocomplete="off" data-lpignore="true" data-1p-ignore spellcheck="false">
       <div class="muted" data-err style="font-size:12px;color:#c0392b;min-height:16px;margin-top:8px"></div>
-      <div class="row" style="margin-top:12px"><button class="btn" data-s>Kunci</button><button class="ghost" data-x>Batal</button></div>`);
+      <div class="row" style="margin-top:12px"><button class="btn" data-s>Lock</button><button class="ghost" data-x>Cancel</button></div>`);
     const p=md.querySelector('[name=p]'),c=md.querySelector('[name=c]'),er=md.querySelector('[data-err]');p.focus();
     md.querySelector('[data-x]').onclick=()=>md.remove();
-    const ok=async()=>{if(!p.value)return er.textContent='Password belum diisi.',p.focus();if(p.value!==c.value)return er.textContent='Password sama confirm-nya beda.',c.focus();
-      if(!crypto.subtle)return er.textContent='Browser ini gak dukung enkripsi. Buka lewat localhost atau https.';
+    const ok=async()=>{if(!p.value)return er.textContent='Password is empty.',p.focus();if(p.value!==c.value)return er.textContent='Passwords don’t match.',c.focus();
+      if(!crypto.subtle)return er.textContent='This browser doesn’t support encryption. Open it via localhost or https.';
       er.textContent='';const salt=crypto.getRandomValues(new Uint8Array(16)),key=await dKey(p.value,salt);await encWith(open,key,salt);
-      KEYS.delete(open.id);NF(open).forEach(f=>open[f]='');curNote=null;srch.open.notes=false;srch.q.notes='';save();md.remove();pNotes();toast('Note dikunci')};
+      KEYS.delete(open.id);NF(open).forEach(f=>open[f]='');curNote=null;srch.open.notes=false;srch.q.notes='';save();md.remove();pNotes();toast('Note locked')};
     md.querySelector('[data-s]').onclick=ok;p.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();c.value?ok():c.focus()}};c.onkeydown=e=>{if(e.key==='Enter')ok()}};
   if(open){findMarks();['#nt','#nb','#qb'].forEach(x=>{const el=$(x);if(el)el.addEventListener('scroll',()=>{const b=el.previousElementSibling;if(b&&b.classList.contains('hlb')){b.scrollTop=el.scrollTop;b.scrollLeft=el.scrollLeft}})})}
   const pill=()=>{syncBtns();if(srch.q.nfind)findMarks();const p=M.querySelector('.nopen');if(p){const t=n?noteName(n):qName(q);p.textContent=t;p.title=t}};
@@ -840,40 +858,40 @@ function pNotes(){
   if(open)wireRich($(n?'#nb':'#qb'));
   if(n){const up=()=>{const b=$('#nb');if(!h2t(b.innerHTML).trim()&&!b.querySelector('li'))b.innerHTML='';n.title=$('#nt').value;n.body=b.innerHTML;n.fmt=1;n.at=Date.now();save();reenc(n);pill()};
     $('#nt').oninput=up;$('#nb').oninput=up;
-    $('#ndel').onclick=()=>{if(confirm('Hapus note ini?')){S.notes=S.notes.filter(x=>x.id!==n.id);curNote=null;save();pNotes()}}}
+    $('#ndel').onclick=()=>{if(confirm('Delete this note?')){S.notes=S.notes.filter(x=>x.id!==n.id);curNote=null;save();pNotes()}}}
   if(q){$('#qb').oninput=e=>{const b=e.target;if(!h2t(b.innerHTML).trim()&&!b.querySelector('li'))b.innerHTML='';q.text=b.innerHTML;q.fmt=1;save();reenc(q);pill()};
-    $('#ndel').onclick=()=>{if(confirm('Hapus quick note ini?')){S.quick=S.quick.filter(x=>x!==q);curNote=null;save();pNotes()}};
+    $('#ndel').onclick=()=>{if(confirm('Delete this quick note?')){S.quick=S.quick.filter(x=>x!==q);curNote=null;save();pNotes()}};
     $('#qconv').onclick=()=>{const doc=new DOMParser().parseFromString('<body>'+RH(q,'text')+'</body>','text/html'),bd=doc.body;let t='';
       const f=bd.firstChild;
       if(f&&f.nodeType===1&&/^(DIV|P|H3)$/.test(f.tagName)){t=f.textContent;f.remove()}
       else{while(bd.firstChild&&!(bd.firstChild.nodeName==='BR')&&!(bd.firstChild.nodeType===1&&/^(DIV|P|H3|UL|OL)$/.test(bd.firstChild.tagName))){t+=bd.firstChild.textContent;bd.firstChild.remove()}if(bd.firstChild?.nodeName==='BR')bd.firstChild.remove()}
-      const x={id:uid(),title:t.trim(),body:bd.innerHTML,fmt:1,at:Date.now()};S.notes.unshift(x);S.quick=S.quick.filter(y=>y!==q);curNote=x.id;noteTab='notes';save();pNotes();toast('Dipindahin ke Notes')}}
+      const x={id:uid(),title:t.trim(),body:bd.innerHTML,fmt:1,at:Date.now()};S.notes.unshift(x);S.quick=S.quick.filter(y=>y!==q);curNote=x.id;noteTab='notes';save();pNotes();toast('Moved to Notes')}}
 }
 
 function dueTag(d,done){if(!d)return'';const days=Math.ceil((new Date(d)-new Date().setHours(0,0,0,0))/864e5);
-  const txt=done?fmt(d):days<0?`Telat ${-days} hari`:days===0?'Hari ini':days===1?'Besok':`${days} hari lagi`;
+  const txt=done?fmt(d):days<0?`${-days} days late`:days===0?'Today':days===1?'Tomorrow':`${days} days left`;
   return`<span class="dl ${done?'':days<0?'late':days<=3?'soon':''}" title="${fmt(d)}">${txt}</span>`}
 function pCourses(){
   if(!S.sem)S.sem=3;S.courses.forEach(c=>{if(!c.sem)c.sem=S.sem});
   const CS=S.courses.filter(c=>c.sem===S.sem);
   const all=CS.flatMap(c=>c.tasks.filter(t=>!t.done&&t.due&&hit(c.name,t.title)).map(t=>({...t,c:c.name}))).sort((a,b)=>a.due.localeCompare(b.due)).slice(0,5);
-  M.innerHTML=head('Semester ini','Mata Kuliah')+`<div class="row"><label class="opt on selpill">${ic('grad')}<span>Semester ${S.sem}</span>${ic('chev')}<select id="semsel">${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${S.sem===n?'selected':''}>Semester ${n}</option>`).join('')}</select></label><span style="margin-left:auto;display:flex;gap:8px"><button class="btn rnd" id="cadd" title="Tambah mata kuliah">${ic('plus')}</button>${sbox()}</span></div>
-  ${all.length?`<h2>Deadline terdekat</h2><div class="card">${all.map(t=>`<div class="task"><span class="tt"><b>${esc(t.c)}</b> · ${esc(t.title)}</span>${dueTag(t.due)}</div>`).join('')}</div>`:''}
-  <div style="height:18px"></div>${CS.filter(c=>hit(c.name)||c.tasks.some(t=>hit(t.title))).map(c=>`<div class="card course" data-c="${c.id}"><header><b>${esc(c.name)}</b><span class="muted">${c.tasks.filter(t=>!t.done).length} tugas aktif</span><button class="link" style="margin-left:auto" data-cdel>Hapus</button></header>
+  M.innerHTML=head('This semester','Courses')+`<div class="row"><label class="opt on selpill">${ic('grad')}<span>Semester ${S.sem}</span>${ic('chev')}<select id="semsel">${[1,2,3,4,5,6,7,8].map(n=>`<option value="${n}" ${S.sem===n?'selected':''}>Semester ${n}</option>`).join('')}</select></label><span style="margin-left:auto;display:flex;gap:8px"><button class="btn rnd" id="cadd" title="Add course">${ic('plus')}</button>${sbox()}</span></div>
+  ${all.length?`<h2>Upcoming deadlines</h2><div class="card">${all.map(t=>`<div class="task"><span class="tt"><b>${esc(t.c)}</b> · ${esc(t.title)}</span>${dueTag(t.due)}</div>`).join('')}</div>`:''}
+  <div style="height:18px"></div>${CS.filter(c=>hit(c.name)||c.tasks.some(t=>hit(t.title))).map(c=>`<div class="card course" data-c="${c.id}"><header><b>${esc(c.name)}</b><span class="muted">${c.tasks.filter(t=>!t.done).length} active tasks</span><button class="link" style="margin-left:auto" data-cdel>Delete</button></header>
     ${(hit(c.name)?c.tasks:c.tasks.filter(t=>hit(t.title))).map(t=>`<div class="task ${t.done?'done':''}" data-t="${t.id}"><input type="checkbox" ${t.done?'checked':''}><span class="tt">${esc(t.title)}</span>${dueTag(t.due,t.done)}<button class="x" data-tdel>${ic('x')}</button></div>`).join('')}
-    <div class="addtask"><input placeholder="Tugas baru" data-tt><input type="date" data-td><button class="btn rnd" data-tadd title="Tambah tugas">${ic('plus')}</button></div></div>`).join('')||`<div class="empty pe">Belum ada mata kuliah di semester ${S.sem}.</div>`}`;
-  $('#cadd').onclick=()=>{const md=modal(`<h1>Mata kuliah baru</h1><input name="n" placeholder="Nama mata kuliah"><div class="row" style="margin-top:20px"><button class="btn" data-s>Simpan</button><button class="ghost" data-x>Batal</button></div>`);
+    <div class="addtask"><input placeholder="New task" data-tt><input type="date" data-td><button class="btn rnd" data-tadd title="Add task">${ic('plus')}</button></div></div>`).join('')||`<div class="empty pe">No courses in semester ${S.sem}.</div>`}`;
+  $('#cadd').onclick=()=>{const md=modal(`<h1>New course</h1><input name="n" placeholder="Course name"><div class="row" style="margin-top:20px"><button class="btn" data-s>Save</button><button class="ghost" data-x>Cancel</button></div>`);
     const i=md.querySelector('[name=n]');i.focus();md.querySelector('[data-x]').onclick=()=>md.remove();
     const ok=()=>{const v=i.value.trim();if(!v)return i.focus();S.courses.push({id:uid(),name:v,tasks:[],sem:S.sem});save();md.remove();pCourses()};
     md.querySelector('[data-s]').onclick=ok;i.onkeydown=e=>{if(e.key==='Enter')ok()}};
   $('#semsel').onchange=e=>{S.sem=+e.target.value;save();pCourses()};
   M.querySelectorAll('.course').forEach(el=>{const c=S.courses.find(x=>x.id===el.dataset.c);
-    el.querySelector('[data-cdel]').onclick=()=>{if(confirm(`Hapus ${c.name} beserta tugasnya?`)){S.courses=S.courses.filter(x=>x!==c);save();pCourses()}};
+    el.querySelector('[data-cdel]').onclick=()=>{if(confirm(`Delete ${c.name} and its tasks?`)){S.courses=S.courses.filter(x=>x!==c);save();pCourses()}};
     const tadd=()=>{const t=el.querySelector('[data-tt]').value.trim();if(!t)return;c.tasks.push({id:uid(),title:t,due:el.querySelector('[data-td]').value,done:false});c.tasks.sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));save();pCourses()};
     el.querySelector('[data-tadd]').onclick=tadd;el.querySelector('[data-tt]').onkeydown=e=>{if(e.key==='Enter')tadd()};
     el.querySelectorAll('.task[data-t]').forEach(r=>{const t=c.tasks.find(x=>x.id===r.dataset.t);
       r.querySelector('input').onchange=e=>{t.done=e.target.checked;save();pCourses()};
-      r.querySelector('[data-tdel]').onclick=()=>{if(!confirm('Hapus tugas ini?'))return;c.tasks=c.tasks.filter(x=>x!==t);save();pCourses()}})});
+      r.querySelector('[data-tdel]').onclick=()=>{if(!confirm('Delete this task?'))return;c.tasks=c.tasks.filter(x=>x!==t);save();pCourses()}})});
 }
 
 /* ---------- media: movies / series / books / songs ---------- */
@@ -886,9 +904,9 @@ function pMedia(k){if(k==='songs'&&dupRev)return pDup();
   const sOn=!!srch.open[k],sQ=sOn&&Q();
   const t=sOn?'':tab[k]||'history';if(t==='playlist')return pPlaylists();
   const isW=(k==='movies'||k==='series'),hasWL=isW||k==='books',list=(sOn&&!sQ)?[]:S[k].filter(x=>(sOn||(t==='fav'?x.fav:t==='watch'?x.wl:t==='pod'?x.pod:!(hasWL&&x.wl)&&!(k==='songs'&&x.pod)))&&hit(x.title,x.author,x.artist,x.album,x.year,x.note)).sort((a,b)=>b.at-a.at);
-  M.innerHTML=head(k==='books'?'Udah dibaca':k==='songs'?'Koleksi lagu':'Udah ditonton',PAGES[k][1])+`<div class="row">${hasWL?`<button class="opt ${t==='watch'?'on':''}" data-tab="watch">${ic('bookmark',t==='watch'?'fill':'')} ${isW?'Watchlist':'To Be Read'}</button>`:''}${k==='songs'?songTabs(t):`<button class="opt ${t==='history'?'on':''}" data-tab="history">${ic(t==='history'?'clockf':'clock',t==='history'?'fill':'')+(isW?' Watch History':' Read')}</button><button class="opt ${t==='fav'?'on':''}" data-tab="fav">${ic('star',t==='fav'?'fill':'')} Favorite</button>`}${k==='songs'?`<button class="icbtn" id="mimp" style="margin-left:auto" title="Import lagu">${ic('imp')}</button>`:''}<button class="btn rnd" id="madd" style="${k==='songs'?'':'margin-left:auto'}" title="Tambah ${MEDIA[k].one}">${ic('plus')}</button>${sbox()}</div>
-  <div class="mgrid">${list.map(it=>`<div class="mi" data-id="${it.id}"><div class="cover ${MEDIA[k].sq?'sq':''}">${im(it.cover)?`<img src="${im(it.cover)}" alt="">`:esc(it.title)}<button class="fav ${it.fav?'on':''}" data-fav title="Favorite">${ic('star',it.fav?'fill':'')}</button></div><b>${esc(it.title)}</b><span>${sub(k,it)}</span></div>`).join('')}</div>
-  ${sOn&&!sQ?recentBox(k):sOn?(list.length?'':'<div class="empty pe" id="snone">Gak ada yang cocok di koleksi kamu.</div>'):list.length?'':`<div class="empty pe">${t==='watch'?(isW?'Watchlist masih kosong. Tambahin film yang pengen lo tonton.':'To Be Read masih kosong. Tambahin buku yang pengen lo baca.'):t==='pod'?'Belum ada podcast. Tambahin podcast yang lo dengerin.':t==='fav'?'Belum ada favorite. Hover cover terus klik bintangnya.':'Masih kosong.'}</div>`}`;
+  M.innerHTML=head(k==='books'?'Read':k==='songs'?'Your songs':'Watched',PAGES[k][1])+`<div class="row">${hasWL?`<button class="opt ${t==='watch'?'on':''}" data-tab="watch">${ic('bookmark',t==='watch'?'fill':'')} ${isW?'Watchlist':'To Be Read'}</button>`:''}${k==='songs'?songTabs(t):`<button class="opt ${t==='history'?'on':''}" data-tab="history">${ic(t==='history'?'clockf':'clock',t==='history'?'fill':'')+(isW?' Watch History':' Read')}</button><button class="opt ${t==='fav'?'on':''}" data-tab="fav">${ic('star',t==='fav'?'fill':'')} Favorite</button>`}${k==='songs'?`<button class="icbtn" id="mimp" style="margin-left:auto" title="Import songs">${ic('imp')}</button>`:''}<button class="btn rnd" id="madd" style="${k==='songs'?'':'margin-left:auto'}" title="Add ${MEDIA[k].one}">${ic('plus')}</button>${sbox()}</div>
+  ${sQ&&list.length?'<h2 class="libh">From Library</h2>':''}<div class="mgrid">${list.map(it=>`<div class="mi" data-id="${it.id}"><div class="cover ${MEDIA[k].sq?'sq':''}">${im(it.cover)?`<img src="${im(it.cover)}" alt="">`:esc(it.title)}<button class="fav ${it.fav?'on':''}" data-fav title="Favorite">${ic('star',it.fav?'fill':'')}</button></div><b>${esc(it.title)}</b><span>${sub(k,it)}</span></div>`).join('')}</div>
+  ${sOn&&!sQ?recentBox(k):sOn?(list.length?'':'<div class="empty pe" id="snone">Nothing in your library matches.</div>'):list.length?'':`<div class="empty pe">${t==='watch'?(isW?'Your Watchlist is empty. Add something you want to watch.':'To Be Read is empty. Add books you want to read.'):t==='pod'?'No podcasts yet. Add the podcasts you listen to.':t==='fav'?'No favorites yet. Hover a cover and click the star.':'Nothing here yet.'}</div>`}`;
   M.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab[k]=b.dataset.tab;if(srch.open[k]){srch.open[k]=false;srch.q[k]=''}curPl=null;render()});
   $('#madd').onclick=()=>form(k);$('#mimp')?.addEventListener('click',importMenu);
   M.querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{srch.q[k]=b.dataset.rq;addRecent(k,b.dataset.rq);render();focusSearch()});
@@ -906,28 +924,28 @@ function pPlaylists(){
   const tabs=`<div class="row">${songTabs('playlist')}`;
   const pl=S.playlists.find(x=>x.id===curPl);
   if(!pl){curPl=null;
-    M.innerHTML=head('Koleksi lagu','Songs')+tabs+`<button class="btn rnd" id="pnew" style="margin-left:auto" title="Playlist baru">${ic('plus')}</button>${sbox()}</div>
-    <div class="mgrid">${S.playlists.filter(p=>hit(p.name,...p.songs.map(id=>S.songs.find(x=>x.id===id)?.title))).map(p=>`<div class="mi" data-pl="${p.id}"><div class="cover sq">${plCover(p)}</div><b>${esc(p.name)}</b><span>${p.songs.length} lagu</span></div>`).join('')}</div>${S.playlists.length?'':'<div class="empty pe">Belum ada playlist.</div>'}`;
-    $('#pnew').onclick=()=>{const md=modal(`<h1>Nama</h1><input name="n" placeholder="Nugas malem"><div class="row" style="margin-top:20px"><button class="btn" data-s>Bikin</button><button class="ghost" data-x>Batal</button></div>`);
+    M.innerHTML=head('Your songs','Songs')+tabs+`<button class="btn rnd" id="pnew" style="margin-left:auto" title="New playlist">${ic('plus')}</button>${sbox()}</div>
+    <div class="mgrid">${S.playlists.filter(p=>hit(p.name,...p.songs.map(id=>S.songs.find(x=>x.id===id)?.title))).map(p=>`<div class="mi" data-pl="${p.id}"><div class="cover sq">${plCover(p)}</div><b>${esc(p.name)}</b><span>${p.songs.length} songs</span></div>`).join('')}</div>${S.playlists.length?'':'<div class="empty pe">No playlists yet.</div>'}`;
+    $('#pnew').onclick=()=>{const md=modal(`<h1>Name</h1><input name="n" placeholder="Late night study"><div class="row" style="margin-top:20px"><button class="btn" data-s>Create</button><button class="ghost" data-x>Cancel</button></div>`);
       const inp=md.querySelector('[name=n]');inp.focus();md.querySelector('[data-x]').onclick=()=>md.remove();
       const ok=()=>{if(!inp.value.trim())return;const p={id:uid(),name:inp.value.trim(),songs:[]};S.playlists.push(p);curPl=p.id;save();md.remove();pPlaylists()};
       md.querySelector('[data-s]').onclick=ok;inp.onkeydown=e=>{if(e.key==='Enter')ok()}};
     M.querySelectorAll('[data-pl]').forEach(el=>el.onclick=()=>{curPl=el.dataset.pl;pPlaylists()});
   }else{
     const songs=pl.songs.map(id=>S.songs.find(x=>x.id===id)).filter(Boolean).filter(x=>hit(x.title,x.artist,x.album));
-    M.innerHTML=head('Playlist',pl.name)+tabs+`<span style="margin-left:auto"></span>${sbox()}</div><div class="row" style="margin-top:14px"><button class="ghost" id="pback">${ic('left')} Semua playlist</button><button class="btn rnd" id="padd" title="Tambah lagu">${ic('plus')}</button><button class="link" id="pren">Rename</button><button class="link" id="pdel">Hapus playlist</button></div>
+    M.innerHTML=head('Playlist',pl.name)+tabs+`<span style="margin-left:auto"></span>${sbox()}</div><div class="row" style="margin-top:14px"><button class="ghost" id="pback">${ic('left')} All playlists</button><button class="btn rnd" id="padd" title="Add songs">${ic('plus')}</button><button class="link" id="pren">Rename</button><button class="link" id="pdel">Delete playlist</button></div>
     <div class="card" style="margin-top:18px">${songs.map((it,i)=>`<div class="task" data-id="${it.id}"><span class="muted" style="width:18px">${i+1}</span><div class="cover sq" style="width:44px;padding:0;border-radius:8px;font-size:9px;flex:none">${im(it.cover)?`<img src="${im(it.cover)}">`:ic('music')}</div><span class="tt"><b>${esc(it.title)}</b><br><span class="muted">${esc(it.artist||'')}</span></span>
-      <span style="margin-left:auto;display:flex;gap:6px"><button class="link" data-mv="-1" ${i?'':'disabled'}>${ic('up')}</button><button class="link" data-mv="1" ${i<songs.length-1?'':'disabled'}>${ic('down')}</button><button class="link" data-rm>Keluarin</button></span></div>`).join('')||'<div class="empty" style="padding:10px 0">Playlist masih kosong.</div>'}</div>`;
+      <span style="margin-left:auto;display:flex;gap:6px"><button class="link" data-mv="-1" ${i?'':'disabled'}>${ic('up')}</button><button class="link" data-mv="1" ${i<songs.length-1?'':'disabled'}>${ic('down')}</button><button class="link" data-rm>Remove</button></span></div>`).join('')||'<div class="empty" style="padding:10px 0">This playlist is empty.</div>'}</div>`;
     $('#pback').onclick=()=>{curPl=null;pPlaylists()};
-    $('#pdel').onclick=()=>{if(confirm(`Hapus playlist ${pl.name}? Lagunya tetep ada di koleksi.`)){S.playlists=S.playlists.filter(x=>x!==pl);curPl=null;save();pPlaylists()}};
-    $('#pren').onclick=()=>{const n=prompt('Nama playlist',pl.name);if(n&&n.trim()){pl.name=n.trim();save();pPlaylists()}};
-    $('#padd').onclick=()=>{if(!S.songs.length)return toast('Tambahin lagu dulu di History');
+    $('#pdel').onclick=()=>{if(confirm(`Delete playlist ${pl.name}? The songs stay in your library.`)){S.playlists=S.playlists.filter(x=>x!==pl);curPl=null;save();pPlaylists()}};
+    $('#pren').onclick=()=>{const n=prompt('Playlist name',pl.name);if(n&&n.trim()){pl.name=n.trim();save();pPlaylists()}};
+    $('#padd').onclick=()=>{if(!S.songs.length)return toast('Add some songs first');
       const md=modal(`<h1>${esc(pl.name)}</h1><div style="margin-top:12px">${[...S.songs].sort((a,b)=>a.title.localeCompare(b.title)).map(it=>`<label class="task" style="text-transform:none;letter-spacing:0;font-size:14px;color:var(--ink);margin:0;cursor:pointer"><input type="checkbox" value="${it.id}" ${pl.songs.includes(it.id)?'checked':''}><span class="tt"><b>${esc(it.title)}</b> <span class="muted">${esc(it.artist||'')}</span></span></label>`).join('')}</div>
-        <div class="row" style="margin-top:20px"><button class="btn" data-s>Simpan</button><button class="ghost" data-x>Batal</button></div>`);
+        <div class="row" style="margin-top:20px"><button class="btn" data-s>Save</button><button class="ghost" data-x>Cancel</button></div>`);
       md.querySelector('[data-x]').onclick=()=>md.remove();
       md.querySelector('[data-s]').onclick=()=>{const on=[...md.querySelectorAll('input:checked')].map(x=>x.value);pl.songs=[...pl.songs.filter(id=>on.includes(id)),...on.filter(id=>!pl.songs.includes(id))];save();md.remove();pPlaylists()}};
     M.querySelectorAll('.task[data-id]').forEach(r=>{const id=r.dataset.id;
-      r.querySelector('[data-rm]').onclick=()=>{if(!confirm('Keluarin lagu ini dari playlist? Lagunya tetep ada di koleksi.'))return;pl.songs=pl.songs.filter(x=>x!==id);save();pPlaylists()};
+      r.querySelector('[data-rm]').onclick=()=>{if(!confirm('Remove this song from the playlist? It stays in your library.'))return;pl.songs=pl.songs.filter(x=>x!==id);save();pPlaylists()};
       r.querySelectorAll('[data-mv]').forEach(b=>b.onclick=()=>{const i=pl.songs.indexOf(id),j=i+ +b.dataset.mv;[pl.songs[i],pl.songs[j]]=[pl.songs[j],pl.songs[i]];save();pPlaylists()})});
   }
   M.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab.songs=b.dataset.tab;curPl=null;b.dataset.tab==='playlist'?pPlaylists():pMedia('songs')});
@@ -937,27 +955,27 @@ function modal(html){const m=document.createElement('div');m.className='modal';m
 function shrink(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const w=360,h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);r(c.toDataURL('image/jpeg',.82))};im.src=fr.result};fr.readAsDataURL(file)})}
 function form(k,it,preset){
   const e=it||{},isW=k==='movies'||k==='series',isPod=k==='songs'&&(it?it.pod:preset?preset.pod:tab.songs==='pod');
-  const extra=k==='books'?`<div class="grid2"><div><label>Penulis</label><input name="author" value="${esc(e.author)}"></div><div><label>Tahun</label><input name="year" value="${esc(e.year)}"></div></div>
-    <label>File path buku</label><input name="path" value="${esc(e.path)}" placeholder="/Users/kamu/Books/judul.pdf"><div class="muted" style="margin-top:6px">Tip: di Finder, klik kanan file sambil tahan Option, pilih "Copy as Pathname".</div>`
-   :k==='songs'?(isPod?`<label>Host</label><input name="artist" value="${esc(e.artist)}">`:`<div class="grid2"><div><label>Artis</label><input name="artist" value="${esc(e.artist)}"></div><div><label>Album</label><input name="album" value="${esc(e.album)}"></div></div>`)
-   :`<div class="grid2"><div><label>Tahun</label><input name="year" value="${esc(e.year)}"></div><div><label>Ditonton tanggal</label><input type="date" name="watched" value="${esc(e.watched)}"></div></div>
-    <label>Link trailer YouTube (opsional)</label><input name="trailer" value="${esc(e.trailer)}" placeholder="https://youtu.be/...">`;
+  const extra=k==='books'?`<div class="grid2"><div><label>Author</label><input name="author" value="${esc(e.author)}"></div><div><label>Year</label><input name="year" value="${esc(e.year)}"></div></div>
+    <label>Book file path</label><input name="path" value="${esc(e.path)}" placeholder="/Users/kamu/Books/judul.pdf"><div class="muted" style="margin-top:6px">Tip: in Finder, right-click the file while holding Option and choose "Copy as Pathname".</div>`
+   :k==='songs'?(isPod?`<label>Host</label><input name="artist" value="${esc(e.artist)}">`:`<div class="grid2"><div><label>Artist</label><input name="artist" value="${esc(e.artist)}"></div><div><label>Album</label><input name="album" value="${esc(e.album)}"></div></div>`)
+   :`<div class="grid2"><div><label>Year</label><input name="year" value="${esc(e.year)}"></div><div><label>Watched on</label><input type="date" name="watched" value="${esc(e.watched)}"></div></div>
+    <label>YouTube trailer link (optional)</label><input name="trailer" value="${esc(e.trailer)}" placeholder="https://youtu.be/...">`;
   const m=modal(`<h1>${it?esc(e.title):'Baru'}</h1>
-    ${isW&&!it?`<label>Cari di TMDB</label><input name="tq" placeholder="${S.tmdb?'Ketik judul, misal Interstellar':'Isi API key TMDB dulu di Settings'}" ${S.tmdb?'':'disabled'} autocomplete="off"><div class="tres" id="tres"></div>`:''}
-    ${k==='songs'&&!it?`<label>${isPod?'Cari podcast':'Cari lagu'}</label><input name="sq2" placeholder="${isPod?'Ketik nama podcast, misal Rapot':'Ketik judul atau artis, misal Evaluasi Hindia'}" autocomplete="off"><div class="tres" id="sres"></div>`:''}
-    ${k==='books'&&!it?`<div class="pdrop" id="pdrop">${ic('imp')}<b>Drop file PDF di sini</b><span>atau klik buat pilih, bisa banyak sekaligus. Judul, penulis, dan cover diisi otomatis${S.bookDir?'':'. Isi Folder buku di Settings biar tombol Buka buku jalan'}.</span><input type="file" accept="application/pdf,.pdf" multiple hidden></div>`:''}
-    ${k==='books'&&!it?`<label>Cari di Open Library</label><input name="gq" placeholder="Ketik judul atau penulis, misal Laskar Pelangi" autocomplete="off"><div class="tres" id="gres"></div>`:''}
-    <label>Judul</label><input name="title" value="${esc(e.title)}" required>${extra}
-    <div class="grid2"><div><label>Rating</label><select name="rating">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${+e.rating===n?'selected':''}>${n?n+' bintang':'Belum dinilai'}</option>`).join('')}</select></div>
+    ${isW&&!it?`<label>Search TMDB</label><input name="tq" placeholder="${S.tmdb?'Type a title, e.g. Interstellar':'Add your TMDB API key in Settings first'}" ${S.tmdb?'':'disabled'} autocomplete="off"><div class="tres" id="tres"></div>`:''}
+    ${k==='songs'&&!it?`<label>${isPod?'Search podcasts':'Search songs'}</label><input name="sq2" placeholder="${isPod?'Type a podcast name, e.g. Rapot':'Type a title or artist, e.g. Evaluasi Hindia'}" autocomplete="off"><div class="tres" id="sres"></div>`:''}
+    ${k==='books'&&!it?`<div class="pdrop" id="pdrop">${ic('imp')}<b>Drop PDF files here</b><span>or click to choose, several at once. Title, author and cover are filled in automatically${S.bookDir?'':'. Isi Folder buku di Settings biar tombol Open book jalan'}.</span><input type="file" accept="application/pdf,.pdf" multiple hidden></div>`:''}
+    ${k==='books'&&!it?`<label>Search Open Library</label><input name="gq" placeholder="Type a title or author, e.g. Laskar Pelangi" autocomplete="off"><div class="tres" id="gres"></div>`:''}
+    <label>Title</label><input name="title" value="${esc(e.title)}" required>${extra}
+    <div class="grid2"><div><label>Rating</label><select name="rating">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${+e.rating===n?'selected':''}>${n?n+' stars':'Not rated'}</option>`).join('')}</select></div>
     <div><label>Cover</label><input type="file" name="cover" accept="image/*"></div></div>
-    <label>Catatan</label><textarea name="note" rows="3">${esc(e.note)}</textarea>
-    <div class="row" style="margin-top:20px"><button class="btn" data-save>Simpan</button><button class="ghost" data-cancel>Batal</button>${it&&isW?`<button class="icbtn" data-del title="Hapus" style="margin-left:auto">${ic('trash')}</button>`:''}</div>`);
+    <label>Notes</label><textarea name="note" rows="3">${esc(e.note)}</textarea>
+    <div class="row" style="margin-top:20px"><button class="btn" data-save>Save</button><button class="ghost" data-cancel>Cancel</button>${it&&isW?`<button class="icbtn" data-del title="Delete" style="margin-left:auto">${ic('trash')}</button>`:''}</div>`);
   const v=n=>m.querySelector(`[name=${n}]`)?.value.trim()??'';
   m.querySelector('[data-cancel]').onclick=()=>m.remove();
-  m.querySelector('[data-del]')?.addEventListener('click',()=>{if(confirm(`Hapus ${it.title}?`)){S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);save();m.remove();pMedia(k)}});
+  m.querySelector('[data-del]')?.addEventListener('click',()=>{if(confirm(`Delete ${it.title}?`)){S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);save();m.remove();pMedia(k)}});
   m.querySelector('[data-save]').onclick=async()=>{if(!v('title'))return m.querySelector('[name=title]').focus();
-    if(m.__song?.ready){const sb=m.querySelector('[data-save]');sb.textContent='Ngambil cover...';sb.disabled=true;await Promise.race([m.__song.ready,new Promise(r=>setTimeout(r,15000))])}
-    if(m.__gb?.ready){const sb=m.querySelector('[data-save]');sb.textContent='Ngambil data...';sb.disabled=true;await Promise.race([m.__gb.ready,new Promise(r=>setTimeout(r,15000))])}
+    if(m.__song?.ready){const sb=m.querySelector('[data-save]');sb.textContent='Fetching cover...';sb.disabled=true;await Promise.race([m.__song.ready,new Promise(r=>setTimeout(r,15000))])}
+    if(m.__gb?.ready){const sb=m.querySelector('[data-save]');sb.textContent='Loading...';sb.disabled=true;await Promise.race([m.__gb.ready,new Promise(r=>setTimeout(r,15000))])}
     const o=it||{id:uid(),at:Date.now(),fav:false,...(k!=='songs'?{wl:true}:{})};['title','author','year','path','artist','album','watched','trailer','note'].forEach(n=>{if(m.querySelector(`[name=${n}]`))o[n]=v(n)});
     o.rating=+v('rating');const f=m.querySelector('[name=cover]').files[0];if(f)o.cover=await shrink(f);else if(m.__pick?.cover&&!o.cover)o.cover=m.__pick.cover;
     if(m.__gb){o.olKey=m.__gb.id;o.ebook=m.__gb.ebook;o.ia=m.__gb.ia;if(m.__gb.rating)o.gbRating=m.__gb.rating;if(m.__gb.pages)o.pages=m.__gb.pages;if(!f&&!o.cover&&m.__gb.cover)o.cover=m.__gb.cover}
@@ -965,38 +983,38 @@ function form(k,it,preset){
     if(m.__song){o.itunesId=m.__song.id;o.appleUrl=m.__song.url;if(m.__song.year&&!o.year)o.year=m.__song.year;if(!f&&!o.cover&&m.__song.cover)o.cover=m.__song.cover}
     if(m.__pick){o.tmdbId=m.__pick.id;o.tmdbRating=m.__pick.rating;o.tmdbVotes=m.__pick.votes}
     if(!it&&k==='songs'){const ex=S.songs.filter(e=>songSim(e,o));if(ex.length){m.remove();tab.songs=o.pod?'pod':'history';dupRev={src:'manual',fresh:[],total:1,groups:[{items:[...ex.map(e=>({o:e,isNew:false,sel:true})),{o,isNew:true,sel:true}]}]};pMedia('songs');return}}
-    if(!it){S[k].push(o);if(k==='songs')tab.songs=o.pod?'pod':'history';if(k!=='songs'){tab[k]='watch';if(!M.querySelector('.wpage'))toast(k==='books'?'Masuk ke To Be Read':'Masuk ke Watchlist')}}save();m.remove();M.querySelector('.wpage')&&it?watchDetail(k,it):pMedia(k)};
+    if(!it){S[k].push(o);if(k==='songs')tab.songs=o.pod?'pod':'history';if(k!=='songs'){tab[k]='watch';if(!M.querySelector('.wpage'))toast(k==='books'?'Added to To Be Read':'Added to Watchlist')}}save();m.remove();M.querySelector('.wpage')&&it?watchDetail(k,it):pMedia(k)};
   const tq=m.querySelector('[name=tq]');
   if(tq){tq.focus();let tm=0;const box=m.querySelector('#tres'),kind=k==='movies'?'movie':'tv';
     tq.oninput=()=>{clearTimeout(tm);const q=tq.value.trim();if(!q){box.innerHTML='';return}
-      tm=setTimeout(async()=>{try{const d=await tmdb(`/search/${kind}`,{query:q,language:'id-ID'});
-        box.innerHTML=(d.results||[]).slice(0,6).map((x,i)=>`<button class="tr" data-i="${i}">${x.poster_path?`<img src="https://image.tmdb.org/t/p/w92${x.poster_path}" alt="">`:'<span class="np"></span>'}<span><b>${esc(x.title||x.name)}</b><span class="muted">${esc((x.release_date||x.first_air_date||'').slice(0,4))} · ${ic('star','fill')} ${(x.vote_average||0).toFixed(1)}</span></span></button>`).join('')||'<div class="muted">Gak ketemu.</div>';
+      tm=setTimeout(async()=>{try{const d=await tmdb(`/search/${kind}`,{query:q,language:isID()?'id-ID':'en-US'});
+        box.innerHTML=(d.results||[]).slice(0,6).map((x,i)=>`<button class="tr" data-i="${i}">${x.poster_path?`<img src="https://image.tmdb.org/t/p/w92${x.poster_path}" alt="">`:'<span class="np"></span>'}<span><b>${esc(x.title||x.name)}</b><span class="muted">${esc((x.release_date||x.first_air_date||'').slice(0,4))} · ${ic('star','fill')} ${(x.vote_average||0).toFixed(1)}</span></span></button>`).join('')||'<div class="muted">No results.</div>';
         box.querySelectorAll('.tr').forEach(b=>b.onclick=()=>choose(d.results[+b.dataset.i]))}
-        catch(err){box.innerHTML=`<div class="muted">${net()?'Gagal nyambung ke TMDB, cek API key di Settings.':'Lagi offline.'}</div>`}},350)}
-    var choose=async x=>{box.innerHTML='<div class="muted">Ngambil detail...</div>';
+        catch(err){box.innerHTML=`<div class="muted">${net()?'Couldn’t reach TMDB, check your API key in Settings.':'You are offline.'}</div>`}},350)}
+    var choose=async x=>{box.innerHTML='<div class="muted">Loading details...</div>';
           const set=(n,val)=>{const el=m.querySelector(`[name=${n}]`);if(el&&val)el.value=val};
           set('title',x.title||x.name);set('year',(x.release_date||x.first_air_date||'').slice(0,4));
           if(x.overview&&!v('note'))set('note',x.overview);
           const pick={id:x.id,rating:x.vote_average,votes:x.vote_count};
           try{const vd=await tmdb(`/${kind}/${x.id}/videos`,{});const yt=(vd.results||[]).filter(y=>y.site==='YouTube').sort((a,b)=>(b.type==='Trailer')-(a.type==='Trailer')||(b.official-a.official))[0];if(yt)set('trailer','https://youtu.be/'+yt.key)}catch(_){}
           if(x.poster_path)try{const bl=await (await fetch(`https://image.tmdb.org/t/p/w342${x.poster_path}`)).blob();pick.cover=await shrink(bl)}catch(_){}
-          m.__pick=pick;box.innerHTML=`<div class="muted">Diisi dari TMDB. Rating TMDB ${(x.vote_average||0).toFixed(1)}/10.</div>`};
+          m.__pick=pick;box.innerHTML=`<div class="muted">Filled from TMDB. TMDB rating ${(x.vote_average||0).toFixed(1)}/10.</div>`};
     if(preset){tq.value=preset.title||preset.name;choose(preset)}}
   else if(m.querySelector('[name=sq2]')){const sq=m.querySelector('[name=sq2]'),box=m.querySelector('#sres');let tm=0,res=[];sq.focus();
     const set=(n,val)=>{const el=m.querySelector(`[name=${n}]`);if(el&&val)el.value=val};
     sq.oninput=()=>{clearTimeout(tm);const q=sq.value.trim();if(!q){box.innerHTML='';return}
       tm=setTimeout(async()=>{try{res=await itunes(q,isPod);
-        box.innerHTML=res.map((x,i)=>`<button class="tr" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="" style="aspect-ratio:1;object-fit:cover">`:'<span class="np"></span>'}<span><b>${esc(x.title)}</b><span class="muted">${esc([x.artist,x.album,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('')||'<div class="muted">Gak ketemu.</div>';
+        box.innerHTML=res.map((x,i)=>`<button class="tr" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="" style="aspect-ratio:1;object-fit:cover">`:'<span class="np"></span>'}<span><b>${esc(x.title)}</b><span class="muted">${esc([x.artist,x.album,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('')||'<div class="muted">No results.</div>';
         box.querySelectorAll('.tr').forEach(b=>b.onclick=()=>choose(res[+b.dataset.i]))}
-        catch(_){box.innerHTML=`<div class="muted">${net()?'Gagal nyambung ke iTunes, coba lagi.':'Lagi offline.'}</div>`}},350)};
+        catch(_){box.innerHTML=`<div class="muted">${net()?'Couldn’t reach iTunes, try again.':'You are offline.'}</div>`}},350)};
     const choose=async x=>{set('title',x.title);set('artist',x.artist);set('album',x.album);
-      const sg={id:x.id,url:x.url,year:x.year};m.__song=sg;box.innerHTML='<div class="muted">Ngambil cover...</div>';
+      const sg={id:x.id,url:x.url,year:x.year};m.__song=sg;box.innerHTML='<div class="muted">Fetching cover...</div>';
       sg.ready=x.img?fetch(x.img.replace('100x100bb','600x600bb')).then(r=>r.blob()).then(shrink).then(c=>{sg.cover=c}).catch(()=>{}):Promise.resolve();
-      await sg.ready;if(m.__song===sg)box.innerHTML='<div class="muted">Diisi dari iTunes.</div>'};
+      await sg.ready;if(m.__song===sg)box.innerHTML='<div class="muted">Filled from iTunes.</div>'};
     if(preset){sq.value=preset.title;choose(preset)}}
   const pd=m.querySelector('#pdrop');
   if(pd){const fi=pd.querySelector('input'),take=fl=>{const pdfs=[...fl].filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name));
-      if(!pdfs.length)return toast('Cuma bisa file PDF');if(pdfs.length<fl.length)toast(`${fl.length-pdfs.length} file bukan PDF, dilewati`);m.remove();importPDFs(pdfs)};
+      if(!pdfs.length)return toast('Only PDF files');if(pdfs.length<fl.length)toast(`${fl.length-pdfs.length} file bukan PDF, dilewati`);m.remove();importPDFs(pdfs)};
     pd.onclick=()=>fi.click();fi.onchange=()=>take(fi.files);
     pd.ondragover=e=>{e.preventDefault();pd.classList.add('over')};pd.ondragleave=()=>pd.classList.remove('over');
     pd.ondrop=e=>{e.preventDefault();pd.classList.remove('over');take(e.dataTransfer.files)};
@@ -1007,13 +1025,13 @@ function form(k,it,preset){
     const set=(n,val)=>{const el=m.querySelector(`[name=${n}]`);if(el&&val)el.value=val};
     const choose=async x=>{set('title',x.title);set('author',x.author);set('year',x.year);
       // data Open Library langsung ditempel; deskripsi dan cover bisa makan beberapa detik, jadi tombol Simpan nungguin promise-nya
-      const gb={id:x.id,rating:x.rating,pages:x.pages,ebook:x.ebook,ia:x.ia};m.__gb=gb;box.innerHTML='<div class="muted">Ngambil deskripsi dan cover...</div>';
+      const gb={id:x.id,rating:x.rating,pages:x.pages,ebook:x.ebook,ia:x.ia};m.__gb=gb;box.innerHTML='<div class="muted">Fetching description and cover...</div>';
       const descP=v('note')?Promise.resolve():olDesc(x.id).then(ds=>{if(ds&&!v('note'))set('note',ds)});
       const coverP=x.img?gbCover(x.img).then(c=>{gb.cover=c}):Promise.resolve();
-      gb.ready=Promise.all([descP,coverP]);await gb.ready;if(m.__gb===gb)box.innerHTML=`<div class="muted">Diisi dari Open Library${x.rating?`. Rating ${x.rating}/5`:''}.</div>`};
+      gb.ready=Promise.all([descP,coverP]);await gb.ready;if(m.__gb===gb)box.innerHTML=`<div class="muted">Filled from Open Library${x.rating?`. Rating ${x.rating}/5`:''}.</div>`};
     gq.oninput=()=>{clearTimeout(tm);const q=gq.value.trim();if(!q){box.innerHTML='';return}
       tm=setTimeout(async()=>{try{const res=await gbooks(q);
-        box.innerHTML=res.slice(0,6).map((x,i)=>`<button class="tr" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="">`:'<span class="np"></span>'}<span><b>${esc(x.title)}</b><span class="muted">${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('')||'<div class="muted">Gak ketemu.</div>';
+        box.innerHTML=res.slice(0,6).map((x,i)=>`<button class="tr" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="">`:'<span class="np"></span>'}<span><b>${esc(x.title)}</b><span class="muted">${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('')||'<div class="muted">No results.</div>';
         box.querySelectorAll('.tr').forEach(b=>b.onclick=()=>choose(res[+b.dataset.i]))}
         catch(err){box.innerHTML=`<div class="muted">${gbErr(err)}</div>`}},350)};
     if(preset){gq.value=preset.title;choose(preset)}}
@@ -1021,7 +1039,7 @@ function form(k,it,preset){
 }
 const gcache={};let gpT=0;
 // Open Library: gratis, tanpa API key
-const gbErr=e=>!net()?'Lagi offline.':'Gagal nyambung ke Open Library, coba lagi bentar.';
+const gbErr=e=>!net()?'You are offline.':'Couldn’t reach Open Library, try again in a bit.';
 async function gbooks(q){if(gcache[q])return gcache[q];const u=new URL('https://openlibrary.org/search.json');
   u.searchParams.set('q',q);u.searchParams.set('limit','20');u.searchParams.set('fields','key,title,subtitle,author_name,first_publish_year,cover_i,number_of_pages_median,ratings_average,ebook_access,ia');
   const r=await fetch(u);if(!r.ok)throw new Error(r.status);const d=await r.json();
@@ -1046,51 +1064,51 @@ async function fixCovers(){const miss=S.books.filter(x=>!x.cover&&!coverTried.ha
 const READ={gplay:['Google Play Books',q=>'https://play.google.com/store/search?c=books&q='+q],gramedia:['Gramedia',q=>'https://www.gramedia.com/search?q='+q],openlib:['Open Library',q=>'https://openlibrary.org/search?q='+q]};
 function bookRead(it){if(!net())return toast(offMsg());const q=encodeURIComponent([it.title,it.author].filter(Boolean).join(' '));
   const open=k=>window.open(READ[k][1](q),'_blank','noopener');if(READ[S.readApp])return open(S.readApp);
-  const md=modal(`<h1>Baca di</h1><div class="row">${Object.entries(READ).map(([k,[n]])=>`<button class="ghost" data-r="${k}">${n}</button>`).join('')}</div><div class="muted" style="margin-top:12px">App default bisa diatur di Settings.</div>`);
+  const md=modal(`<h1>Read on</h1><div class="row">${Object.entries(READ).map(([k,[n]])=>`<button class="ghost" data-r="${k}">${n}</button>`).join('')}</div><div class="muted" style="margin-top:12px">You can set a default app in Settings.</div>`);
   md.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{md.remove();open(b.dataset.r)})}
 async function ebookBtn(it,m){const slot=m.querySelector('#ebk');if(!slot)return;
   if(it.ebook===undefined&&it.olKey&&net()){try{const d=await (await fetch(`https://openlibrary.org/search.json?q=key:${encodeURIComponent(it.olKey)}&fields=ebook_access,ia&limit=1`)).json();const x=(d.docs||[])[0]||{};it.ebook=x.ebook_access||'no_ebook';it.ia=(x.ia||[])[0]||'';save()}catch(_){return}}
   if(!document.body.contains(slot))return;
   if(!it.olKey||!['public','borrowable'].includes(it.ebook)){if(!it.wl)return;
-    slot.innerHTML=`<button class="btn live" data-ebook>${ic('book')} Baca</button>`;slot.querySelector('[data-ebook]').onclick=()=>bookRead(it);return}
+    slot.innerHTML=`<button class="btn live" data-ebook>${ic('book')} Read</button>`;slot.querySelector('[data-ebook]').onclick=()=>bookRead(it);return}
   const pub=it.ebook==='public';
-  slot.innerHTML=`<button class="${it.wl?'btn live':'ghost'}" data-ebook title="${pub?'Gratis, dibuka di Open Library':'Dipinjam gratis di Open Library, butuh akun archive.org'}">${ic(pub?'book':'clock')} ${pub?'Baca':'Pinjam'}</button>`;
+  slot.innerHTML=`<button class="${it.wl?'btn live':'ghost'}" data-ebook title="${pub?'Free, opens on Open Library':'Free to borrow on Open Library, needs an archive.org account'}">${ic(pub?'book':'clock')} ${pub?'Read':'Borrow'}</button>`;
   slot.querySelector('[data-ebook]').onclick=()=>{if(!net())return toast(offMsg());window.open(`https://openlibrary.org${it.olKey}`,'_blank','noopener')}}
 // hasil iTunes di search page Songs, klik buat langsung nambah
 function itPage(){const q=(srch.q.songs||'').trim();if(!q||!srch.open.songs)return;
   M.querySelector('.empty.pe')?.remove();
-  const sec=document.createElement('div');sec.className='tsec';sec.innerHTML=`<h2>Dari iTunes</h2><div class="mgrid" id="igrid"></div>`;M.append(sec);
+  const sec=document.createElement('div');sec.className='tsec';sec.innerHTML=`<h2>From iTunes</h2><div class="mgrid" id="igrid"></div>`;M.append(sec);
   const g=sec.querySelector('#igrid');
-  const show=res=>{g.innerHTML=res.length?res.map((x,i)=>`<div class="mi" data-it="${i}"><div class="cover sq">${x.img?`<img src="${esc(x.img.replace('100x100bb','300x300bb'))}" alt="">`:esc(x.title)}</div><b>${esc(x.title)}</b><span>${esc(x.artist)}</span></div>`).join(''):'<div class="muted">Gak ketemu di iTunes.</div>';
+  const show=res=>{g.innerHTML=res.length?res.map((x,i)=>`<div class="mi" data-it="${i}"><div class="cover sq">${x.img?`<img src="${esc(x.img.replace('100x100bb','300x300bb'))}" alt="">`:esc(x.title)}</div><b>${esc(x.title)}</b><span>${esc(x.artist)}</span></div>`).join(''):'<div class="muted">Not found on iTunes.</div>';
     g.querySelectorAll('[data-it]').forEach(el=>el.onclick=()=>form('songs',null,res[+el.dataset.it]))};
   if(itcache[q])return show(itcache[q]);
-  if(!net()){g.innerHTML='<div class="muted">Lagi offline.</div>';return}
-  g.innerHTML='<div class="muted">Nyari...</div>';clearTimeout(itT);
+  if(!net()){g.innerHTML='<div class="muted">You are offline.</div>';return}
+  g.innerHTML='<div class="muted">Searching...</div>';clearTimeout(itT);
   itT=setTimeout(async()=>{try{await itunes(q);if(S.page==='songs'&&(srch.q.songs||'').trim()===q){const f=document.activeElement?.id==='sq';render();if(f)focusSearch()}}
-    catch(_){if(g.isConnected)g.innerHTML='<div class="muted">Gagal nyambung ke iTunes, coba lagi.</div>'}},400)}
+    catch(_){if(g.isConnected)g.innerHTML='<div class="muted">Couldn’t reach iTunes, try again.</div>'}},400)}
 function gbPage(){const q=(srch.q.books||'').trim();if(!q)return;
   if(M.querySelector('.empty.pe'))M.querySelector('.empty.pe').remove();
-  const sec=document.createElement('div');sec.className='tsec';sec.innerHTML=`<h2>Dari Open Library</h2><div class="mgrid" id="ggrid"></div>`;M.append(sec);
+  const sec=document.createElement('div');sec.className='tsec';sec.innerHTML=`<h2>From Open Library</h2><div class="mgrid" id="ggrid"></div>`;M.append(sec);
   const g=sec.querySelector('#ggrid');
-  const show=res=>{g.innerHTML=res.length?res.slice(0,12).map((x,i)=>`<div class="mi" data-g="${i}"><div class="cover">${x.img?`<img src="${esc(x.img)}" alt="">`:esc(x.title)}</div><b>${esc(x.title)}</b><span>${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></div>`).join(''):'<div class="muted">Gak ketemu di Open Library.</div>';
+  const show=res=>{g.innerHTML=res.length?res.slice(0,12).map((x,i)=>`<div class="mi" data-g="${i}"><div class="cover">${x.img?`<img src="${esc(x.img)}" alt="">`:esc(x.title)}</div><b>${esc(x.title)}</b><span>${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></div>`).join(''):'<div class="muted">Not found on Open Library.</div>';
     g.querySelectorAll('[data-g]').forEach(el=>el.onclick=()=>form('books',null,res[+el.dataset.g]))};
   if(gcache[q])return show(gcache[q]);
-  g.innerHTML='<div class="muted">Nyari...</div>';clearTimeout(gpT);
+  g.innerHTML='<div class="muted">Searching...</div>';clearTimeout(gpT);
   gpT=setTimeout(async()=>{try{await gbooks(q);if(S.page==='books'&&(srch.q.books||'').trim()===q){const f=document.activeElement?.id==='sq';render();if(f)focusSearch()}}
     catch(err){const el=M.querySelector('#ggrid');if(el)el.innerHTML=`<div class="muted">${gbErr(err)}</div>`}},400)}
 // search bar di page Movies/Series juga nyari ke TMDB
 const tcache={};let tpT=0;
 function tmdbPage(k){const q=(srch.q[k]||'').trim();if(!q)return;const kind=k==='movies'?'movie':'tv',ck=kind+':'+q;
   if(M.querySelector('.empty.pe'))M.querySelector('.empty.pe').remove();
-  const sec=document.createElement('div');sec.className='tsec';sec.innerHTML=`<h2>Dari TMDB</h2><div class="mgrid" id="tgrid"></div>`;M.append(sec);
+  const sec=document.createElement('div');sec.className='tsec';sec.innerHTML=`<h2>From TMDB</h2><div class="mgrid" id="tgrid"></div>`;M.append(sec);
   const g=sec.querySelector('#tgrid');
-  const show=res=>{g.innerHTML=res.length?res.slice(0,12).map((x,i)=>`<div class="mi" data-t="${i}"><div class="cover">${x.poster_path?`<img src="https://image.tmdb.org/t/p/w342${x.poster_path}" alt="">`:esc(x.title||x.name)}</div><b>${esc(x.title||x.name)}</b><span>${esc((x.release_date||x.first_air_date||'').slice(0,4))} · TMDB ${(x.vote_average||0).toFixed(1)}</span></div>`).join(''):'<div class="muted">Gak ketemu di TMDB.</div>';
+  const show=res=>{g.innerHTML=res.length?res.slice(0,12).map((x,i)=>`<div class="mi" data-t="${i}"><div class="cover">${x.poster_path?`<img src="https://image.tmdb.org/t/p/w342${x.poster_path}" alt="">`:esc(x.title||x.name)}</div><b>${esc(x.title||x.name)}</b><span>${esc((x.release_date||x.first_air_date||'').slice(0,4))} · TMDB ${(x.vote_average||0).toFixed(1)}</span></div>`).join(''):'<div class="muted">Not found on TMDB.</div>';
     g.querySelectorAll('[data-t]').forEach(el=>el.onclick=()=>form(k,null,res[+el.dataset.t]))};
-  if(!S.tmdb){g.outerHTML='<div class="muted">Isi API key TMDB di Settings biar bisa cari film dari internet.</div>';return}
+  if(!S.tmdb){g.outerHTML='<div class="muted">Add your TMDB API key in Settings to search movies online.</div>';return}
   if(tcache[ck])return show(tcache[ck]);
-  g.innerHTML='<div class="muted">Nyari...</div>';clearTimeout(tpT);
-  tpT=setTimeout(async()=>{try{const d=await tmdb(`/search/${kind}`,{query:q,language:'id-ID'});tcache[ck]=d.results||[];if(S.page===k&&(srch.q[k]||'').trim()===q){const f=document.activeElement?.id==='sq';render();if(f)focusSearch()}}
-    catch(_){const el=M.querySelector('#tgrid');if(el)el.innerHTML=`<div class="muted">${net()?'Gagal nyambung ke TMDB, cek API key di Settings.':'Lagi offline.'}</div>`}},400)}
+  g.innerHTML='<div class="muted">Searching...</div>';clearTimeout(tpT);
+  tpT=setTimeout(async()=>{try{const d=await tmdb(`/search/${kind}`,{query:q,language:isID()?'id-ID':'en-US'});tcache[ck]=d.results||[];if(S.page===k&&(srch.q[k]||'').trim()===q){const f=document.activeElement?.id==='sq';render();if(f)focusSearch()}}
+    catch(_){const el=M.querySelector('#tgrid');if(el)el.innerHTML=`<div class="muted">${net()?'Couldn’t reach TMDB, check your API key in Settings.':'You are offline.'}</div>`}},400)}
 async function tmdb(path,params){const k=S.tmdb||'',u=new URL('https://api.themoviedb.org/3'+path);Object.entries(params).forEach(([a,b])=>u.searchParams.set(a,b));
   const h={accept:'application/json'};if(k.length>40)h.Authorization='Bearer '+k;else u.searchParams.set('api_key',k);
   const r=await fetch(u,{headers:h});if(!r.ok)throw new Error(r.status);return r.json()}
@@ -1099,29 +1117,29 @@ function detail(k,it){
   if(k==='movies'||k==='series'){const c=M.querySelector(`.mi[data-id="${it.id}"] .cover`);
     return morph(c,()=>watchDetail(k,it),()=>M.querySelector('.wbanner'))}
   const isW=k==='movies'||k==='series',yt=ytId(it.trailer);
-  const meta=[k==='books'&&it.author,k==='songs'&&it.artist,k==='songs'&&it.album,it.year,it.watched&&'Ditonton '+fmt(it.watched),it.readAt&&'Dibaca '+fmt(it.readAt)].filter(Boolean).map(esc).join(' · ');
+  const meta=[k==='books'&&it.author,k==='songs'&&it.artist,k==='songs'&&it.album,it.year,it.watched&&'Watched '+fmt(it.watched),it.readAt&&'Read '+fmt(it.readAt)].filter(Boolean).map(esc).join(' · ');
   const m=modal(`<div class="detail"><div class="cover ${MEDIA[k].sq?'sq':''}">${im(it.cover)?`<img src="${im(it.cover)}" alt="">`:esc(it.title)}</div>
     <div><h1>${esc(it.title)}</h1><div class="muted">${meta}</div><div style="margin:8px 0">${stars(it.rating)}</div>${it.tmdbRating!=null?`<div class="muted" style="margin-bottom:8px">TMDB ${ic('star','fill')} ${(+it.tmdbRating).toFixed(1)}/10${it.tmdbVotes?` · ${it.tmdbVotes} vote`:''}</div>`:''}
     ${it.note?`<p style="font-size:14px;line-height:1.5;white-space:pre-wrap">${esc(it.note)}</p>`:''}
-    ${k==='books'&&(bookPath(it)||it.fileName)?`<div class="muted" style="margin-top:10px;word-break:break-all">${esc(bookPath(it)||it.fileName+' (isi Folder buku di Settings biar bisa dibuka)')}</div>`:''}</div></div>
+    ${k==='books'&&(bookPath(it)||it.fileName)?`<div class="muted" style="margin-top:10px;word-break:break-all">${esc(bookPath(it)||it.fileName+' (set Book folder in Settings to open it)')}</div>`:''}</div></div>
     <div id="vid"></div>
     <div class="row" style="margin-top:20px">
       ${k==='books'?'<span id="ebk" style="display:contents"></span>':''}
-      ${k==='books'&&it.wl?`<button class="btn" data-read>${ic('check')} Udah dibaca</button>`:''}
-      ${k==='books'&&(bookPath(it)||it.fileId)?`<button class="${it.wl?'ghost':'btn'}" data-open>Buka buku</button>`:''}
+      ${k==='books'&&it.wl?`<button class="btn" data-read>${ic('check')} Mark as read</button>`:''}
+      ${k==='books'&&(bookPath(it)||it.fileId)?`<button class="${it.wl?'ghost':'btn'}" data-open>Open book</button>`:''}
       ${k==='songs'?`<button class="btn live" data-song>${ic('play','fill')} Play</button>`:''}
       ${isW&&yt?`<button class="btn live" data-play>${ic('play','fill')} Play trailer</button>`:''}
-      ${it.wl?'':`<button class="ghost" data-fv>${ic('star',it.fav?'fill':'')} ${it.fav?'Unfavorite':'Favorite'}</button>`}${it.wl?'':`<button class="icbtn" data-edit title="Edit">${ic('quick')}</button>`}${it.wl?`<button class="icbtn" data-unsave title="Hapus dari To Be Read">${ic('unsave')}</button>`:`<button class="icbtn" data-del title="Hapus">${ic('trash')}</button>`}</div>`);
-  m.querySelector('[data-play]')?.addEventListener('click',()=>{if(!net())return toast('Lagi offline, trailer butuh internet');
+      ${it.wl?'':`<button class="ghost" data-fv>${ic('star',it.fav?'fill':'')} ${it.fav?'Unfavorite':'Favorite'}</button>`}${it.wl?'':`<button class="icbtn" data-edit title="Edit">${ic('quick')}</button>`}${it.wl?`<button class="icbtn" data-unsave title="Remove from To Be Read">${ic('unsave')}</button>`:`<button class="icbtn" data-del title="Delete">${ic('trash')}</button>`}</div>`);
+  m.querySelector('[data-play]')?.addEventListener('click',()=>{if(!net())return toast('You are offline, trailers need internet');
     m.querySelector('#vid').innerHTML=`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe></div>`});
   m.querySelector('[data-open]')?.addEventListener('click',()=>it.fileId?openBookFile(it):openBook(bookPath(it)));
   m.querySelector('[data-song]')?.addEventListener('click',()=>songPlay(it));
   if(k==='books')ebookBtn(it,m);
-  m.querySelector('[data-read]')?.addEventListener('click',()=>{it.wl=false;if(!it.readAt)it.readAt=todayStr();it.at=Date.now();save();toast('Pindah ke Read');m.remove();pMedia(k);detail(k,it)});
+  m.querySelector('[data-read]')?.addEventListener('click',()=>{it.wl=false;if(!it.readAt)it.readAt=todayStr();it.at=Date.now();save();toast('Moved to Read');m.remove();pMedia(k);detail(k,it)});
   m.querySelector('[data-fv]')?.addEventListener('click',()=>{it.fav=!it.fav;save();m.remove();pMedia(k);detail(k,it)});
-  m.querySelector('[data-unsave]')?.addEventListener('click',()=>{S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);save();m.remove();pMedia(k);toast('Dihapus dari To Be Read')});
+  m.querySelector('[data-unsave]')?.addEventListener('click',()=>{S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);save();m.remove();pMedia(k);toast('Removed from To Be Read')});
   m.querySelector('[data-edit]')?.addEventListener('click',()=>{m.remove();form(k,it)});
-  const dl=m.querySelector('[data-del]');if(dl)dl.onclick=()=>{if(confirm(`Hapus ${it.title}?`)){S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);S.playlists.forEach(p=>p.songs=p.songs.filter(id=>id!==it.id));save();m.remove();pMedia(k)}};
+  const dl=m.querySelector('[data-del]');if(dl)dl.onclick=()=>{if(confirm(`Delete ${it.title}?`)){S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);S.playlists.forEach(p=>p.songs=p.songs.filter(id=>id!==it.id));save();m.remove();pMedia(k)}};
 }
 // tampilan detail ala streaming: banner trailer autoplay (mute) + info di bawahnya
 // animasi cover <-> banner pakai View Transitions (fallback: langsung ganti)
@@ -1187,22 +1205,22 @@ function importPlaylists(r){if(!r.playlists?.length)return 0;const has=o=>S.song
   save();return n}
 const plMsg=n=>n?`, ${n} playlist`:'';
 function finishImport(r){S.songs.push(...r.fresh);save();if(r.groups.length){dupRev=r;tab.songs='history';go('songs');return}
-  const pn=importPlaylists(r);toast(`${r.fresh.length} lagu masuk${plMsg(pn)}${r.total-r.fresh.length?`, ${r.total-r.fresh.length} dobel di file-nya dilewati`:''}`);render();coverQueue()}
+  const pn=importPlaylists(r);toast(`${r.fresh.length} songs added${plMsg(pn)}${r.total-r.fresh.length?`, ${r.total-r.fresh.length} duplicates in the file skipped`:''}`);render();coverQueue()}
 function pDup(){const r=dupRev,man=r.src==='manual';
-  M.innerHTML=head('','Cek duplikat')+`<p class="muted" style="margin:-8px 0 18px;max-width:620px">${man?'Udah ada yang mirip di koleksi kamu.':`${r.fresh.length} lagu baru dari ${esc(r.src)} udah masuk. ${r.groups.length} lagi mirip sama yang udah ada.`} Pilih mana yang mau disimpen, boleh lebih dari satu.</p>
-  ${r.groups.length>1?`<div class="row" style="margin-bottom:16px"><button class="ghost" data-all="old">Pilih yang lama semua</button><button class="ghost" data-all="both">Simpen semuanya</button></div>`:''}
+  M.innerHTML=head('','Check duplicates')+`<p class="muted" style="margin:-8px 0 18px;max-width:620px">${man?'Something similar is already in your library.':`${r.fresh.length} new songs from ${esc(r.src)} were added. ${r.groups.length} look similar to ones you already have.`} Choose which to keep, you can keep more than one.</p>
+  ${r.groups.length>1?`<div class="row" style="margin-bottom:16px"><button class="ghost" data-all="old">Keep all existing</button><button class="ghost" data-all="both">Keep everything</button></div>`:''}
   ${r.groups.map((g,gi)=>`<div class="card dupg">${g.items.map((it,ii)=>`<button class="dupi ${it.sel?'on':''}" data-g="${gi}" data-i="${ii}"><span class="rchk">${ic('check')}</span>
     <span class="dcv">${im(it.o.cover)?`<img src="${esc(im(it.o.cover))}" alt="">`:ic(it.o.pod?'mic':'music')}</span>
     <span class="dtx"><b>${esc(it.o.title)}</b><small>${esc([it.o.artist,it.o.album,it.o.year].filter(Boolean).join(' · '))}</small></span>
-    <span class="dtag">${it.isNew?(man?'Baru':'Dari '+esc(r.src)):'Udah ada'}</span></button>`).join('')}</div>`).join('')}
-  <div class="row" style="margin-top:22px"><button class="btn" id="dsave">Simpan pilihan</button><button class="ghost" id="dcancel">${man?'Batal':'Lewati semua yang mirip'}</button></div>`;
+    <span class="dtag">${it.isNew?(man?'New':'From '+esc(r.src)):'Already saved'}</span></button>`).join('')}</div>`).join('')}
+  <div class="row" style="margin-top:22px"><button class="btn" id="dsave">Save selection</button><button class="ghost" id="dcancel">${man?'Cancel':'Skip all similar'}</button></div>`;
   M.querySelectorAll('.dupi').forEach(b=>b.onclick=()=>{const it=r.groups[+b.dataset.g].items[+b.dataset.i];it.sel=!it.sel;b.classList.toggle('on',it.sel)});
   M.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{r.groups.forEach(g=>g.items.forEach(it=>it.sel=b.dataset.all==='both'||!it.isNew));pDup()});
-  $('#dcancel').onclick=()=>{dupRev=null;const pn=man?0:importPlaylists(r);toast(man?'Gak jadi ditambah':`${r.fresh.length} lagu masuk${plMsg(pn)}, yang mirip dilewati`);render();coverQueue()};
-  $('#dsave').onclick=()=>{if(r.groups.some(g=>!g.items.some(it=>it.sel)))return toast('Pilih minimal satu di tiap grup');
+  $('#dcancel').onclick=()=>{dupRev=null;const pn=man?0:importPlaylists(r);toast(man?'Not added':`${r.fresh.length} songs added${plMsg(pn)}, similar ones skipped`);render();coverQueue()};
+  $('#dsave').onclick=()=>{if(r.groups.some(g=>!g.items.some(it=>it.sel)))return toast('Pick at least one in each group');
     let add=0,del=0;r.groups.forEach(g=>g.items.forEach(it=>{if(it.isNew&&it.sel){S.songs.push(it.o);add++}
       if(!it.isNew&&!it.sel){S.songs=S.songs.filter(x=>x!==it.o);S.playlists.forEach(p=>p.songs=p.songs.filter(id=>id!==it.o.id));del++}}));
-    save();dupRev=null;const pn=man?0:importPlaylists(r);toast(man?(add?'Disimpen':'Pake yang lama'):`${r.fresh.length+add} lagu masuk${plMsg(pn)}${del?`, ${del} yang lama diganti`:''}`);render();coverQueue()}}
+    save();dupRev=null;const pn=man?0:importPlaylists(r);toast(man?(add?'Saved':'Kept the existing one'):`${r.fresh.length+add} songs added${plMsg(pn)}${del?`, ${del} existing replaced`:''}`);render();coverQueue()}}
 // cover lagu hasil import: diambil dari iTunes satu per satu (batas iTunes sekitar 20 request per menit), disimpen sebagai link biar gak menuhin storage
 let cvRun=false;
 async function coverQueue(){if(cvRun)return;cvRun=true;
@@ -1214,10 +1232,10 @@ async function coverQueue(){if(cvRun)return;cvRun=true;
       const el=$('#cvstat');if(el)el.textContent=cvStat();
       await new Promise(r=>setTimeout(r,3200))}}
   finally{cvRun=false}}
-function cvStat(){const im=S.songs.filter(x=>x.src==='import'),left=im.filter(x=>!x.cover&&!x.cvTried).length;return im.length?(left?`Cover: ${im.length-left} dari ${im.length} lagu, sisanya diambil pelan-pelan selama diary kebuka.`:`Cover: semua ${im.length} lagu hasil import udah dicek.`):''}
-function importMenu(){const st=cvStat();const md=modal(`<h1>Import lagu</h1><p style="font-size:14px">Masukin semua lagu yang udah lo save, sekaligus.</p>
-    <div class="pdrop" id="idrop" style="margin-top:16px">${ic('imp')}<b>Drop file export di sini</b><span>File .xml dari Apple Music atau .csv dari Spotify (Exportify). Jenisnya dikenali otomatis.</span></div>
-    <div class="row" style="margin-top:14px"><button class="ghost" data-k="apple">Dari Apple Music</button><button class="ghost" data-k="spotify">Dari Spotify</button></div>
+function cvStat(){const im=S.songs.filter(x=>x.src==='import'),left=im.filter(x=>!x.cover&&!x.cvTried).length;return im.length?(left?`Covers: ${im.length-left} of ${im.length} songs, the rest are fetched slowly while persona is open.`:`Covers: all ${im.length} imported songs checked.`):''}
+function importMenu(){const st=cvStat();const md=modal(`<h1>Import songs</h1><p style="font-size:14px">Bring in all your saved songs at once.</p>
+    <div class="pdrop" id="idrop" style="margin-top:16px">${ic('imp')}<b>Drop export files here</b><span>.xml from Apple Music or .csv from Spotify (Exportify). The type is detected automatically.</span></div>
+    <div class="row" style="margin-top:14px"><button class="ghost" data-k="apple">From Apple Music</button><button class="ghost" data-k="spotify">From Spotify</button></div>
     ${st?`<div class="muted" id="cvstat" style="margin-top:12px">${st}</div>`:''}`);
   md.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{md.remove();importDlg(b.dataset.k)});
   const dz=md.querySelector('#idrop'),fi=Object.assign(document.createElement('input'),{type:'file',multiple:true,accept:'.xml,.csv'});
@@ -1228,33 +1246,36 @@ function importMenu(){const st=cvStat();const md=modal(`<h1>Import lagu</h1><p s
 async function importFiles(fl){let all=[],srcs=new Set(),bad=0;all.playlists=[];
   for(const f of fl){const t=await f.text();try{if(/\.xml$/i.test(f.name)){const r=parseAppleXML(t);all.push(...r);all.playlists.push(...r.playlists);srcs.add('Apple Music')}
       else if(/\.csv$/i.test(f.name)){all.push(...parseSpotifyCSV(t));srcs.add('Spotify')}else bad++}catch(_){bad++}}
-  if(bad)toast(`${bad} file gak dikenali, dilewati`);if(!all.length)return;finishImport(importSongs(all,[...srcs].join(' dan ')))}
+  if(bad)toast(`${bad} files not recognized, skipped`);if(!all.length)return;finishImport(importSongs(all,[...srcs].join(' and ')))}
 function importDlg(kind){const ap=kind==='apple';
-  const md=modal(`<h1>Import dari ${ap?'Apple Music':'Spotify'}</h1>
-    <p style="font-size:14px;line-height:1.6">${ap?'Di Mac, buka app <b>Music</b>, pilih menu <b>File</b>, <b>Library</b>, <b>Export Library...</b>, simpan filenya, terus pilih file <b>.xml</b> itu di sini. Playlist kamu ikut masuk ke tab Playlist.'
-      :'Buka <b>exportify.net</b>, login pake akun Spotify, export <b>Liked Songs</b> atau playlist yang lo mau. Hasilnya file <b>.csv</b>, pilih di sini (bisa beberapa file sekaligus).'}</p>
-    <div class="muted" style="margin-top:8px">Lagu yang udah ada gak bakal dobel. Cover diambil otomatis setelahnya.</div>
-    <div class="row" style="margin-top:20px"><button class="btn" data-pick>Pilih file</button><button class="ghost" data-x>Batal</button></div><input type="file" hidden data-f accept="${ap?'.xml':'.csv'}" ${ap?'':'multiple'}>`);
+  const md=modal(`<h1>Import from ${ap?'Apple Music':'Spotify'}</h1>
+    <p style="font-size:14px;line-height:1.6">${ap?'On a Mac, open the <b>Music</b> app, choose <b>File</b>, <b>Library</b>, <b>Export Library...</b>, save the file, then pick that <b>.xml</b> file here. Your playlists come along into the Playlist tab.'
+      :'Open <b>exportify.net</b>, log in with Spotify, and export <b>Liked Songs</b> or any playlist. You get a <b>.csv</b> file, pick it here (several files at once is fine).'}</p>
+    <div class="muted" style="margin-top:8px">Songs you already have won’t be duplicated. Covers are fetched automatically afterwards.</div>
+    <div class="row" style="margin-top:20px"><button class="btn" data-pick>Choose file</button><button class="ghost" data-x>Cancel</button></div><input type="file" hidden data-f accept="${ap?'.xml':'.csv'}" ${ap?'':'multiple'}>`);
   const f=md.querySelector('[data-f]');md.querySelector('[data-x]').onclick=()=>md.remove();md.querySelector('[data-pick]').onclick=()=>f.click();
   f.onchange=async()=>{let all=[];try{for(const file of f.files){const t=await file.text();all=all.concat(ap?parseAppleXML(t):parseSpotifyCSV(t))}}
-    catch(_){return toast(ap?'File-nya bukan export Library dari app Music':'Format CSV-nya gak dikenal')}
+    catch(_){return toast(ap?'This isn’t a Library export from the Music app':'Unknown CSV format')}
     md.remove();finishImport(importSongs(all,ap?'Apple Music':'Spotify'))}}
 function songPlay(it){if(!net())return toast(offMsg());const q=encodeURIComponent([it.title,it.artist].filter(Boolean).join(' '));
-  const open=k=>window.open(MUSIC[k][1](q,it),'_blank','noopener');if(MUSIC[S.musicApp])return open(S.musicApp);
-  const md=modal(`<h1>Putar di</h1><div class="row">${Object.entries(MUSIC).map(([k,[n]])=>`<button class="ghost" data-m="${k}">${n}</button>`).join('')}</div><div class="muted" style="margin-top:12px">App default bisa diatur di Settings.</div>`);
+  // Spotify dan Apple Music dibuka langsung lewat skema app-nya (spotify:, music://), gak lewat website dulu
+  const app=(k,u)=>k==='spotify'?(u.match(/open\.spotify\.com\/(track|album|artist|playlist|episode|show)\/([A-Za-z0-9]+)/)?`spotify:${RegExp.$1}:${RegExp.$2}`:'spotify:search:'+q)
+    :k==='apple'?u.replace(/^https:\/\//,'music://'):null;
+  const open=k=>{const u=MUSIC[k][1](q,it),a=app(k,u);if(a)location.href=a;else window.open(u,'_blank','noopener')};if(MUSIC[S.musicApp])return open(S.musicApp);
+  const md=modal(`<h1>Play on</h1><div class="row">${Object.entries(MUSIC).map(([k,[n]])=>`<button class="ghost" data-m="${k}">${n}</button>`).join('')}</div><div class="muted" style="margin-top:12px">You can set a default app in Settings.</div>`);
   md.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{md.remove();open(b.dataset.m)})}
 const WATCH={netflix:['Netflix',[8]],prime:['Prime Video',[9,119]],hotstar:['Disney+ Hotstar',[122,337]],vidio:['Vidio',[1820]],appletv:['Apple TV',[2,350]],youtube:['YouTube',[192]],gplay:['Google Play',[3]]};
 async function legalPlay(k,it,btn){
-  if(!net())return toast(offMsg());if(!S.tmdb)return toast('Isi API key TMDB dulu di Settings');
+  if(!net())return toast(offMsg());if(!S.tmdb)return toast('Add your TMDB API key in Settings first');
   const key=k+it.tmdbId;let d=provCache[key];
-  if(!(key in provCache)){btn.disabled=true;try{d=provCache[key]=(await tmdb(`/${k==='movies'?'movie':'tv'}/${it.tmdbId}/watch/providers`,{})).results?.ID||null}catch(_){btn.disabled=false;return toast('Gagal nyambung ke TMDB')}btn.disabled=false}
-  const seen=new Set(),list=[];[['flatrate','Langganan'],['free','Gratis'],['ads','Gratis'],['rent','Sewa'],['buy','Beli']].forEach(([t,l])=>(d?.[t]||[]).forEach(p=>{if(!seen.has(p.provider_id)){seen.add(p.provider_id);list.push({...p,kind:l})}}));
-  if(!list.length)return toast('Belum tersedia di layanan streaming legal di Indonesia');
+  if(!(key in provCache)){btn.disabled=true;try{d=provCache[key]=(await tmdb(`/${k==='movies'?'movie':'tv'}/${it.tmdbId}/watch/providers`,{})).results?.ID||null}catch(_){btn.disabled=false;return toast('Couldn’t reach TMDB')}btn.disabled=false}
+  const seen=new Set(),list=[];[['flatrate','Subscription'],['free','Free'],['ads','Free'],['rent','Rent'],['buy','Buy']].forEach(([t,l])=>(d?.[t]||[]).forEach(p=>{if(!seen.has(p.provider_id)){seen.add(p.provider_id);list.push({...p,kind:l})}}));
+  if(!list.length)return toast('Not available on legal streaming services in Indonesia yet');
   const url=p=>PROV[p.provider_id]?PROV[p.provider_id]+encodeURIComponent(it.title):d.link;
   if(list.length===1)return window.open(url(list[0]),'_blank','noopener');
   const fav=WATCH[S.watchApp]&&list.find(p=>WATCH[S.watchApp][1].includes(p.provider_id));if(fav)return window.open(url(fav),'_blank','noopener');
-  const md=modal(`<h1>Nonton di</h1><div class="plist">${list.map((p,i)=>`<a class="pv" href="${esc(url(p))}" target="_blank" rel="noopener"><img src="https://image.tmdb.org/t/p/w92${p.logo_path}" alt=""><span><b>${esc(p.provider_name)}</b><small>${p.kind}</small></span></a>`).join('')}</div>
-    <div class="muted" style="margin-top:12px;font-size:12px">Data dari TMDB dan JustWatch.</div>`);
+  const md=modal(`<h1>Watch on</h1><div class="plist">${list.map((p,i)=>`<a class="pv" href="${esc(url(p))}" target="_blank" rel="noopener"><img src="https://image.tmdb.org/t/p/w92${p.logo_path}" alt=""><span><b>${esc(p.provider_name)}</b><small>${p.kind}</small></span></a>`).join('')}</div>
+    <div class="muted" style="margin-top:12px;font-size:12px">Data from TMDB and JustWatch.</div>`);
   md.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>md.remove()))}
 // latar sidebar: trailer (atau poster) di-blur, cuma selama detail kebuka
 function wbgOff(){document.querySelector('.wsbg')?.remove();const was=document.body.classList.contains('wforce');document.body.classList.remove('wbg-on','wbg-dark','wbg-light','wforce');if(was)applyTheme()}
@@ -1271,19 +1292,19 @@ addEventListener('resize',wbgFit);
 {const a=document.querySelector('aside'),h=document.querySelector('.shead');if(a&&h)a.addEventListener('scroll',()=>h.classList.toggle('scrolled',a.scrollTop>2),{passive:true})}addEventListener('scroll',wbgFit,{passive:true});M.addEventListener('scroll',wbgFit,{passive:true});
 function watchDetail(k,it){
   const yt=ytId(it.trailer),on=net();
-  const meta=[it.year,it.watched&&'Ditonton '+fmt(it.watched)].filter(Boolean).map(esc).join(' · ');
+  const meta=[it.year,it.watched&&'Watched '+fmt(it.watched)].filter(Boolean).map(esc).join(' · ');
   M.innerHTML=`<div class="wpage"><div class="wbanner">${im(it.cover)?`<img class="wbg" src="${im(it.cover)}" alt="">`:''}
       ${yt&&on?`<iframe id="wyt" src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt}&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1" allow="autoplay;encrypted-media" tabindex="-1"></iframe>`:''}
       <div class="wshade"></div>
-      ${yt&&on?`<button class="wmute" id="wmute" title="Nyalain suara">${ic('mute')}</button>`:''}
-      <button class="wclose" data-x title="Tutup">${ic('x')}</button>
+      ${yt&&on?`<button class="wmute" id="wmute" title="Unmute">${ic('mute')}</button>`:''}
+      <button class="wclose" data-x title="Close">${ic('x')}</button>
       <h1 class="wtitle">${im(it.logo)?`<img class="wlogo" src="${im(it.logo)}" alt="${esc(it.title)}">`:esc(it.title)}</h1></div>
     <div class="wbody">
       <div class="wcols"><div>
       <div class="wmeta">${meta?`<span>${meta}</span>`:''}<span id="wextra"></span></div>
-      <div class="wrate">${it.tmdbRating!=null?`<span class="wtm">TMDB ${ic('star','fill')} ${(+it.tmdbRating).toFixed(1)}<small>/10${it.tmdbVotes?` · ${it.tmdbVotes} vote`:''}</small></span>`:''}${it.rating?`<span class="wmine">Rating lo ${stars(it.rating)}</span>`:''}</div>
+      <div class="wrate">${it.tmdbRating!=null?`<span class="wtm">TMDB ${ic('star','fill')} ${(+it.tmdbRating).toFixed(1)}<small>/10${it.tmdbVotes?` · ${it.tmdbVotes} vote`:''}</small></span>`:''}${it.rating?`<span class="wmine">Your rating ${stars(it.rating)}</span>`:''}</div>
       <p class="wdesc" id="wdesc" title="${esc(it.note||'')}">${esc(it.note||'')}</p>
-      <div class="row" style="margin-top:18px">${it.tmdbId?`<button class="btn live" data-play>${ic('play','fill')} Play</button>`:''}${it.wl?`<button class="btn" data-seen>${ic('check')} Udah ditonton</button>`:''}${it.wl?'':`<button class="icbtn" data-fv title="${it.fav?'Hapus dari favorite':'Favorite'}">${ic('star',it.fav?'fill':'')}</button>`}${it.wl?`<button class="icbtn" data-unsave title="Hapus dari Watchlist">${ic('unsave')}</button>`:`<button class="icbtn" data-edit title="Edit">${ic('quick')}</button>`}</div>
+      <div class="row" style="margin-top:18px">${it.tmdbId?`<button class="btn live" data-play>${ic('play','fill')} Play</button>`:''}${it.wl?`<button class="btn" data-seen>${ic('check')} Mark as watched</button>`:''}${it.wl?'':`<button class="icbtn" data-fv title="${it.fav?'Remove from favorites':'Favorite'}">${ic('star',it.fav?'fill':'')}</button>`}${it.wl?`<button class="icbtn" data-unsave title="Remove from Watchlist">${ic('unsave')}</button>`:`<button class="icbtn" data-edit title="Edit">${ic('quick')}</button>`}</div>
       </div><div class="wside" id="wside"></div></div>
     </div></div>`;
   M.scrollTop=0;scrollTo(0,0);const m=M.querySelector('.wpage');
@@ -1298,15 +1319,15 @@ function watchDetail(k,it){
   if(f){let muted=true;const b=m.querySelector('#wmute');
     const cmd=fn=>f.contentWindow?.postMessage(JSON.stringify({event:'command',func:fn,args:[]}),'*');
     f.onload=()=>setTimeout(()=>f.classList.add('on'),3500);
-    b.onclick=()=>{muted=!muted;cmd(muted?'mute':'unMute');b.innerHTML=ic(muted?'mute':'vol');b.title=muted?'Nyalain suara':'Matiin suara'}}
-  const fvClick=e=>{it.fav=!it.fav;save();const b=e.currentTarget;b.innerHTML=ic('star',it.fav?'fill':'');b.title=it.fav?'Hapus dari favorite':'Favorite'}; // update di tempat, trailer gak reload
+    b.onclick=()=>{muted=!muted;cmd(muted?'mute':'unMute');b.innerHTML=ic(muted?'mute':'vol');b.title=muted?'Unmute':'Mute'}}
+  const fvClick=e=>{it.fav=!it.fav;save();const b=e.currentTarget;b.innerHTML=ic('star',it.fav?'fill':'');b.title=it.fav?'Remove from favorites':'Favorite'}; // update di tempat, trailer gak reload
   m.querySelector('[data-fv]')?.addEventListener('click',fvClick);
   m.querySelector('[data-play]')?.addEventListener('click',e=>legalPlay(k,it,e.currentTarget));
   // ambil daftar layanan dari awal, biar pas Play dipencet link-nya langsung kebuka (gak keblok popup blocker)
   if(it.tmdbId&&S.tmdb&&net()&&!(k+it.tmdbId in provCache))tmdb(`/${k==='movies'?'movie':'tv'}/${it.tmdbId}/watch/providers`,{}).then(d=>{provCache[k+it.tmdbId]=d.results?.ID||null}).catch(()=>{});
-  m.querySelector('[data-seen]')?.addEventListener('click',()=>{it.wl=false;if(!it.watched)it.watched=todayStr();it.at=Date.now();save();toast('Pindah ke Watch History');m.querySelector('[data-seen]')?.remove();const mt=m.querySelector('.wmeta>span:first-child:not(#wextra)'),txt=[it.year,'Ditonton '+fmt(it.watched)].filter(Boolean).join(' · ');if(mt)mt.textContent=txt;else m.querySelector('.wmeta')?.insertAdjacentHTML('afterbegin',`<span>${esc(txt)}</span>`)});
+  m.querySelector('[data-seen]')?.addEventListener('click',()=>{it.wl=false;if(!it.watched)it.watched=todayStr();it.at=Date.now();save();toast('Moved to Watch History');m.querySelector('[data-seen]')?.remove();const mt=m.querySelector('.wmeta>span:first-child:not(#wextra)'),txt=[it.year,'Watched '+fmt(it.watched)].filter(Boolean).join(' · ');if(mt)mt.textContent=txt;else m.querySelector('.wmeta')?.insertAdjacentHTML('afterbegin',`<span>${esc(txt)}</span>`)});
   m.querySelector('[data-edit]')?.addEventListener('click',()=>form(k,it));
-  m.querySelector('[data-unsave]')?.addEventListener('click',()=>{S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);save();m.remove();render();toast('Dihapus dari Watchlist')});
+  m.querySelector('[data-unsave]')?.addEventListener('click',()=>{S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);save();m.remove();render();toast('Removed from Watchlist')});
   m.querySelector('[data-seen]')?.addEventListener('click',()=>{const u=m.querySelector('[data-unsave]');if(u)u.outerHTML=`<button class="icbtn" data-fv title="Favorite">${ic('star')}</button><button class="icbtn" data-edit title="Edit">${ic('quick')}</button>`;m.querySelector('[data-fv]')?.addEventListener('click',fvClick);m.querySelector('[data-edit]')?.addEventListener('click',()=>form(k,it))});
   // info tambahan dari TMDB (genre, durasi, sinopsis) kalau online
   // logo judul resmi dari TMDB (font khas tiap film), disimpen biar tetep ada pas offline
@@ -1316,9 +1337,9 @@ function watchDetail(k,it){
     const bl=await (await fetch(`https://image.tmdb.org/t/p/w500${L.file_path}`)).blob();
     it.logo=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(bl)});save();
     const h=m.querySelector('.wtitle');if(h&&M.contains(m)){h.innerHTML=`<img class="wlogo" src="${im(it.logo)}" alt="${esc(it.title)}">`;h.querySelector('img').animate([{opacity:0},{opacity:1}],{duration:500})}}).catch(()=>{});
-  if(it.tmdbId&&S.tmdb&&on)tmdb(`/${k==='movies'?'movie':'tv'}/${it.tmdbId}`,{language:'id-ID',append_to_response:'credits'}).then(d=>{
+  if(it.tmdbId&&S.tmdb&&on)tmdb(`/${k==='movies'?'movie':'tv'}/${it.tmdbId}`,{language:isID()?'id-ID':'en-US',append_to_response:'credits'}).then(d=>{
     const cast=(d.credits?.cast||[]).slice(0,5).map(x=>x.name).join(', '),dir=(d.credits?.crew||[]).filter(x=>x.job==='Director').map(x=>x.name).join(', ')||(d.created_by||[]).map(x=>x.name).join(', ');
-    const sd=m.querySelector('#wside');if(sd)sd.innerHTML=[['Pemeran',cast],[k==='movies'?'Sutradara':'Kreator',dir],['Genre',(d.genres||[]).map(x=>x.name).join(', ')]].filter(x=>x[1]).map(([a,b])=>`<p><span>${a}:</span> ${esc(b)}</p>`).join('');
+    const sd=m.querySelector('#wside');if(sd)sd.innerHTML=[['Cast',cast],[k==='movies'?'Director':'Creator',dir],['Genre',(d.genres||[]).map(x=>x.name).join(', ')]].filter(x=>x[1]).map(([a,b])=>`<p><span>${a}:</span> ${esc(b)}</p>`).join('');
     const g=(d.genres||[]).map(x=>x.name).join(', '),rt=d.runtime?`${Math.floor(d.runtime/60)}j ${d.runtime%60}m`:d.number_of_seasons?`${d.number_of_seasons} season`:'';
     const ex=m.querySelector('#wextra');if(ex)ex.textContent=[rt,g].filter(Boolean).join(' · ');
     const ds=m.querySelector('#wdesc');if(ds&&!it.note&&d.overview){ds.textContent=d.overview;ds.title=d.overview}}).catch(()=>{});
@@ -1339,7 +1360,7 @@ async function pdfInfo(file){try{const lib=await pdfjs(),doc=await lib.getDocume
 const tok=t=>normT(t).split(' ').filter(w=>w.length>1);
 function titleMatch(a,b){const x=tok(a),y=tok(b);if(!x.length||!y.length)return false;const hit=x.filter(w=>y.includes(w)).length;return hit/Math.min(x.length,y.length)>=.8&&hit/Math.max(x.length,y.length)>=.5}
 async function importPDFs(files){go('books');tab.books='watch';let done=0,skip=0,ol=0;const tt=document.createElement('div');tt.className='toast';document.body.append(tt);
-  for(const f of files){tt.textContent=`Memproses ${done+skip+1} dari ${files.length}: ${f.name}`;
+  for(const f of files){tt.textContent=`Processing ${done+skip+1} of ${files.length}: ${f.name}`;
     const info=await pdfInfo(f),guess=info.title&&info.title.length>2&&!/^(untitled|microsoft word|document)/i.test(info.title)?info.title:pdfTitle(f.name);
     const o={id:uid(),at:Date.now(),fav:false,wl:true,title:guess,author:info.author||'',year:'',rating:0,note:'',fileName:f.name};if(info.pages)o.pages=info.pages;
     // validasi ke Open Library: cuma dipake kalau judulnya beneran cocok
@@ -1349,14 +1370,14 @@ async function importPDFs(files){go('books');tab.books='watch';let done=0,skip=0
     if(!o.cover&&info.cover)o.cover=info.cover;
     if(S.books.some(b=>normT(b.title)===normT(o.title)&&(!b.author||!o.author||normA(b.author)===normA(o.author)))){skip++;continue}
     S.books.push(o);save();done++;if(S.page==='books'&&!document.querySelector('.modal'))render()}
-  tt.remove();toast(`${done} buku masuk ke To Be Read${ol?`, ${ol} dicocokin ke Open Library`:''}${skip?`, ${skip} udah ada jadi dilewati`:''}`);render()}
+  tt.remove();toast(`${done} books added to To Be Read${ol?`, ${ol} matched on Open Library`:''}${skip?`, ${skip} already there so skipped`:''}`);render()}
 async function openBookFile(it){const w=window.open('','_blank');try{const b=await fileGet(it.fileId);if(!b)throw 0;const u=URL.createObjectURL(b);if(w)w.location=u;else window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),6e4)}
-  catch(_){w?.close();toast('File PDF-nya gak ketemu di perangkat ini')}}
+  catch(_){w?.close();toast('The PDF file isn’t on this device')}}
 const bookPath=it=>it.path||(it.fileName&&S.bookDir?S.bookDir.replace(/[\/\\]+$/,'')+'/'+it.fileName:'');
 function openBook(p){navigator.clipboard?.writeText(p).catch(()=>{});
   if(window.diaryNative?.openPath)return window.diaryNative.openPath(p); // kalau nanti dibungkus Electron/Tauri
   const url=/^[a-z]+:\/\//i.test(p)?p:'file://'+encodeURI(p.startsWith('/')?p:'/'+p.replace(/\\/g,'/'));
-  window.open(url,'_blank');toast('Path disalin. Kalau gak kebuka, di Finder tekan Cmd+Shift+G terus tempel');
+  window.open(url,'_blank');toast('Path copied. If it doesn’t open, press Cmd+Shift+G in Finder and paste');
 }
 
 /* ---------- sholat ---------- */
@@ -1379,7 +1400,7 @@ function prayerTimes(date,lat,lng){
   const out={};for(const k in h){const add=k==='terbit'?-2:2;const mins=Math.ceil(h[k]*60)+add;out[k]=new Date(y,m-1,d,0,mins)}
   out.imsak=new Date(out.subuh-10*6e4);return out;
 }
-const hm=t=>t.toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit',hour12:false}).replace('.',':');
+const hm=t=>t.toLocaleTimeString(LOC(),{hour:'2-digit',minute:'2-digit',hour12:false}).replace('.',':');
 const dkey=d=>{const x=new Date(d-d.getTimezoneOffset()*6e4);return x.toISOString().slice(0,10)};
 let sholatTimer=null;
 function sholatCfg(){if(!S.sholat)S.sholat={city:'Jakarta',lat:-6.2088,lng:106.8456,log:{}};const c=S.sholat;
@@ -1401,10 +1422,10 @@ async function syncSholat(){const c=sholatCfg();if(!c.mqId||mqBusy||!net())retur
   mqBusy=false;
   if(changed){for(const k in c.mq){const [id,m]=k.split('|');if(id!==c.mqId||m<ymOf(new Date(now.getFullYear(),now.getMonth()-1,1)))delete c.mq[k]}save();if(S.page==='sholat')pSholat()}}
 function pickCity(){const c=sholatCfg();
-  const md=modal(`<h1>Pilih kota</h1><input id="cq" placeholder="Ketik nama kota/kabupaten, misal Bogor"><div id="cres" style="margin-top:10px"></div>
-    <div class="row" style="margin-top:16px"><button class="ghost" data-geo>${ic('pin')} Pakai lokasi saya (offline)</button><button class="ghost" data-x>Batal</button></div>`);
+  const md=modal(`<h1>Choose city</h1><input id="cq" placeholder="Type a city or regency, e.g. Bogor"><div id="cres" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:16px"><button class="ghost" data-geo>${ic('pin')} Use my location (offline)</button><button class="ghost" data-x>Cancel</button></div>`);
   const res=md.querySelector('#cres'),q=md.querySelector('#cq');q.focus();md.querySelector('[data-x]').onclick=()=>md.remove();
-  const list=items=>res.innerHTML=items.map(([id,n,lat,lng])=>`<div class="task" style="cursor:pointer" data-id="${id||''}" data-n="${esc(n)}" ${lat!=null?`data-lat="${lat}" data-lng="${lng}"`:''}><span class="tt">${esc(n)}</span><span class="muted" style="margin-left:auto">${id?'Kemenag':'Offline'}</span></div>`).join('')||'<div class="empty" style="padding:10px 0">Gak ketemu.</div>';
+  const list=items=>res.innerHTML=items.map(([id,n,lat,lng])=>`<div class="task" style="cursor:pointer" data-id="${id||''}" data-n="${esc(n)}" ${lat!=null?`data-lat="${lat}" data-lng="${lng}"`:''}><span class="tt">${esc(n)}</span><span class="muted" style="margin-left:auto">${id?'Kemenag':'Offline'}</span></div>`).join('')||'<div class="empty" style="padding:10px 0">No results.</div>';
   const offline=t=>list(CITIES.filter(x=>x[0].toLowerCase().includes(t.toLowerCase())).map(x=>[null,x[0],x[1],x[2]]));
   let tm;q.oninput=()=>{clearTimeout(tm);const t=q.value.trim();if(t.length<3)return res.innerHTML='';
     if(!net())return offline(t);
@@ -1413,8 +1434,8 @@ function pickCity(){const c=sholatCfg();
     if(el.dataset.id){c.mqId=el.dataset.id;c.mqName=n;const base=n.replace(/^(KOTA|KAB\.)\s+/,'').toLowerCase(),f=CITIES.find(x=>x[0].toLowerCase()===base);if(f){c.lat=f[1];c.lng=f[2]}c.city=f?f[0]:c.city}
     else{c.mqId='';c.mqName='';c.city=n;c.lat=+el.dataset.lat;c.lng=+el.dataset.lng}
     save();md.remove();pSholat()};
-  md.querySelector('[data-geo]').onclick=()=>{if(!navigator.geolocation)return toast('Lokasi gak didukung di perangkat ini');
-    navigator.geolocation.getCurrentPosition(p=>{c.mqId='';c.mqName='';c.city='Lokasi saya';c.lat=p.coords.latitude;c.lng=p.coords.longitude;save();md.remove();pSholat();toast('Pakai hitungan dari lokasi kamu')},()=>toast('Gagal ambil lokasi'))};
+  md.querySelector('[data-geo]').onclick=()=>{if(!navigator.geolocation)return toast('Location isn’t supported on this device');
+    navigator.geolocation.getCurrentPosition(p=>{c.mqId='';c.mqName='';c.city='My location';c.lat=p.coords.latitude;c.lng=p.coords.longitude;save();md.remove();pSholat();toast('Using times calculated from your location')},()=>toast('Couldn’t get location'))};
 }
 let prayTab='sholat';
 function prayTabs(extra=''){return`<div class="row">${[['sholat','dawn','Sholat'],['dzikir','tasbih','Dzikir'],['puasa','moon','Puasa']].map(([v,i,l])=>`<button class="opt ${prayTab===v?'on':''}" data-pt="${v}">${ic(i)} ${l}</button>`).join('')}${extra}</div>`}
@@ -1502,35 +1523,35 @@ function pPuasa(){const today=todayStr(),now=new Date();
   const Y=puasaYear,days=yearDays(Y),log=S.puasa=S.puasa||{},rg={};days.filter(x=>x.h[1]===9).forEach(x=>(rg[x.h[0]]=rg[x.h[0]]||[]).push(x));
   // kadang ada 2 Ramadan di satu tahun Masehi (misal 2030): pakai yang paling banyak harinya di tahun ini
   const ram=Object.values(rg).sort((a,b)=>b.length-a.length)[0]||[],hy=ram[0]?.h[0];
-  const f=d=>d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
+  const f=d=>d.toLocaleDateString(LOC(),{weekday:'short',day:'numeric',month:'short'});
   const past=ram.filter(x=>x.k<=today),ok=past.filter(x=>log[x.k]==='ok').length,pt=past.filter(x=>log[x.k]==='part').length,un=past.length-ok-pt;
-  const btns=x=>x.k>today?'<span class="muted pz-wait">Belum waktunya</span>':`<button class="pzb ${log[x.k]==='ok'?'on ok':''}" data-pz="${x.k}" data-v="ok" title="Puasa lancar">${ic('check')}</button><button class="pzb part ${log[x.k]==='part'?'on':''}" data-pz="${x.k}" data-v="part">Tidak sempurna</button>`;
+  const btns=x=>x.k>today?'<span class="muted pz-wait">Not yet</span>':`<button class="pzb ${log[x.k]==='ok'?'on ok':''}" data-pz="${x.k}" data-v="ok" title="Completed">${ic('check')}</button><button class="pzb part ${log[x.k]==='part'?'on':''}" data-pz="${x.k}" data-v="part">Incomplete</button>`;
   // ringkasan
-  const segs=[{n:'Lancar',v:ok,c:'#3f8a4a'},{n:'Tidak sempurna',v:pt,c:'#d08a2e'},{n:'Belum dicatat',v:un,c:'color-mix(in srgb,var(--ink) 18%,transparent)'}].filter(x=>x.v);
+  const segs=[{n:'Completed',v:ok,c:'#3f8a4a'},{n:'Incomplete',v:pt,c:'#d08a2e'},{n:'Not logged',v:un,c:'color-mix(in srgb,var(--ink) 18%,transparent)'}].filter(x=>x.v);
   const T=past.length,C=2*Math.PI*84;let a=0;const arcs=T?segs.map(x=>{const fr=x.v/T,o=`<circle cx="100" cy="100" r="84" stroke="${x.c}" stroke-dasharray="${Math.max(fr*C-(segs.length>1?C*.012:0),.5)} ${C}" stroke-dashoffset="${-a*C}"></circle>`;a+=fr;return o}).join(''):`<circle cx="100" cy="100" r="84" stroke="color-mix(in srgb,var(--ink) 12%,transparent)"></circle>`;
   const toStart=ram[0]?Math.ceil((ram[0].d-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5):0;
   const debt=past.filter(x=>log[x.k]==='part');
-  const summary=`<div class="card"><div class="dwrap"><div class="dnut"><svg viewBox="0 0 200 200">${arcs}</svg><div class="dmid"><span class="step">Ramadan ${hy||''} H</span><b>${T?Math.round(ok/ram.length*100)+'%':toStart>0?toStart+' hari lagi':'-'}</b><span class="muted" style="font-size:11px">${T?`${ok} dari ${ram.length} hari lancar`:'Belum mulai'}</span></div></div>
-    <div class="dleg">${[['Lancar',ok,'#3f8a4a'],['Tidak sempurna',pt,'#d08a2e'],['Belum dicatat',un,'color-mix(in srgb,var(--ink) 25%,transparent)'],['Belum waktunya',ram.length-past.length,'transparent']].map(([n,v,c])=>`<div class="lr"><span class="sw" style="background:${c};${c==='transparent'?'border:1.5px solid var(--line)':''}"></span><span style="flex:1">${n}</span><b>${v} hari</b><span class="pc2">${ram.length?Math.round(v/ram.length*100):0}%</span></div>`).join('')}
-    ${debt.length?`<h4>Tidak sempurna (perlu qadha)</h4><div class="muted" style="font-size:13px;line-height:1.6">${debt.map(x=>f(x.d)).join(', ')}</div>`:''}</div></div></div>`;
+  const summary=`<div class="card"><div class="dwrap"><div class="dnut"><svg viewBox="0 0 200 200">${arcs}</svg><div class="dmid"><span class="step">Ramadan ${hy||''} H</span><b>${T?Math.round(ok/ram.length*100)+'%':toStart>0?toStart+' days left':'-'}</b><span class="muted" style="font-size:11px">${T?`${ok} of ${ram.length} days completed`:'Not started'}</span></div></div>
+    <div class="dleg">${[['Completed',ok,'#3f8a4a'],['Incomplete',pt,'#d08a2e'],['Not logged',un,'color-mix(in srgb,var(--ink) 25%,transparent)'],['Not yet',ram.length-past.length,'transparent']].map(([n,v,c])=>`<div class="lr"><span class="sw" style="background:${c};${c==='transparent'?'border:1.5px solid var(--line)':''}"></span><span style="flex:1">${n}</span><b>${v} days</b><span class="pc2">${ram.length?Math.round(v/ram.length*100):0}%</span></div>`).join('')}
+    ${debt.length?`<h4>Incomplete (needs qadha)</h4><div class="muted" style="font-size:13px;line-height:1.6">${debt.map(x=>f(x.d)).join(', ')}</div>`:''}</div></div></div>`;
   // sunnah & hari penting
   const pick=(m,dd)=>days.filter(x=>x.h[1]===m&&x.h[2]===dd);
-  const ev=[...pick(10,1).map(x=>[x,'Idul Fitri','haram']),...pick(12,9).map(x=>[x,'Puasa Arafah','sunnah']),...pick(12,10).map(x=>[x,'Idul Adha','haram']),...[11,12,13].flatMap(dd=>pick(12,dd)).map(x=>[x,'Hari Tasyrik','haram']),
-    ...pick(1,9).map(x=>[x,'Puasa Tasu\'a','sunnah']),...pick(1,10).map(x=>[x,'Puasa Asyura','sunnah'])].sort((p,q)=>p[0].k<q[0].k?-1:1);
+  const ev=[...pick(10,1).map(x=>[x,'Idul Fitri','haram']),...pick(12,9).map(x=>[x,'Arafah fast','sunnah']),...pick(12,10).map(x=>[x,'Idul Adha','haram']),...[11,12,13].flatMap(dd=>pick(12,dd)).map(x=>[x,'Tasyrik days','haram']),
+    ...pick(1,9).map(x=>[x,'Tasu\'a fast','sunnah']),...pick(1,10).map(x=>[x,'Ashura fast','sunnah'])].sort((p,q)=>p[0].k<q[0].k?-1:1);
   const bidh=[];days.forEach(x=>{if(x.h[2]>=13&&x.h[2]<=15&&x.h[1]!==9&&!(x.h[1]===12&&x.h[2]===13)){const key=x.h[0]+'-'+x.h[1];let g=bidh.find(b=>b.key===key);if(!g)bidh.push(g={key,m:x.h[1],y:x.h[0],d:[]});g.d.push(x)}});
-  const chip=x=>`<button class="pzc ${log[x.k]||''}" data-pzc="${x.k}" ${x.k>today?'disabled':''} title="${x.k>today?'Belum waktunya':'Klik: lancar, klik lagi: tidak sempurna, klik lagi: hapus'}">${x.d.getDate()} ${x.d.toLocaleDateString('id-ID',{month:'short'})}</button>`;
+  const chip=x=>`<button class="pzc ${log[x.k]||''}" data-pzc="${x.k}" ${x.k>today?'disabled':''} title="${x.k>today?'Not yet':'Click: completed, again: incomplete, again: clear'}">${x.d.getDate()} ${x.d.toLocaleDateString(LOC(),{month:'short'})}</button>`;
   const sunnahN=Object.entries(log).filter(([k,v])=>k.startsWith(Y+'-')&&v==='ok'&&!ram.some(r=>r.k===k)).length;
-  M.innerHTML=head('','Pray')+prayTabs()+`<div class="row" style="margin:-4px 0 14px"><button class="icbtn" id="pzprev" title="Tahun sebelumnya">${ic('left')}</button><b style="font:900 18px var(--f)">${Y}</b><button class="icbtn" id="pznext" title="Tahun berikutnya" style="transform:scaleX(-1)">${ic('left')}</button></div>
+  M.innerHTML=head('','Pray')+prayTabs()+`<div class="row" style="margin:-4px 0 14px"><button class="icbtn" id="pzprev" title="Previous year">${ic('left')}</button><b style="font:900 18px var(--f)">${Y}</b><button class="icbtn" id="pznext" title="Next year" style="transform:scaleX(-1)">${ic('left')}</button></div>
   ${summary}
-  <h2>Ramadan ${hy||''} H</h2><div class="muted" style="margin:-6px 0 12px">${ram.length?`${f(ram[0].d)} sampai ${f(ram[ram.length-1].d)} ${Y}. `:''}Dihitung otomatis dari kalender Hijriah Umm al-Qura, jadi jalan buat tahun berapa pun. Kalau hasil sidang isbat Kemenag beda, geser di sini:
-  <span class="hadj">${[[-1,'Mundur 1 hari'],[0,'Sesuai kalender'],[1,'Maju 1 hari']].map(([v,l])=>`<button class="pzc ${(S.hijriAdj||0)===v?'ok':''}" data-adj="${v}">${l}</button>`).join('')}</span> Imsak dan Maghrib ikut lokasi di tab Sholat.</div>
-  <div class="pzgrid">${ram.map((x,i)=>{const t=getTimes(x.d);return`<div class="card pzd ${x.k===today?'now':''} ${log[x.k]||''}"><div class="pzh"><b>Hari ke-${i+1}</b><span class="muted">${f(x.d)}</span></div>
+  <h2>Ramadan ${hy||''} H</h2><div class="muted" style="margin:-6px 0 12px">${ram.length?`${f(ram[0].d)} to ${f(ram[ram.length-1].d)} ${Y}. `:''}Calculated from the Umm al-Qura Hijri calendar, so it works for any year. If Kemenag’s isbat decision differs, shift it here:
+  <span class="hadj">${[[-1,'1 day earlier'],[0,'Calendar'],[1,'1 day later']].map(([v,l])=>`<button class="pzc ${(S.hijriAdj||0)===v?'ok':''}" data-adj="${v}">${l}</button>`).join('')}</span> Imsak and Maghrib follow your location in the Sholat tab.</div>
+  <div class="pzgrid">${ram.map((x,i)=>{const t=getTimes(x.d);return`<div class="card pzd ${x.k===today?'now':''} ${log[x.k]||''}"><div class="pzh"><b>Day ${i+1}</b><span class="muted">${f(x.d)}</span></div>
     <div class="muted pzt">Imsak ${hm(t.imsak)} · Maghrib ${hm(t.maghrib)}</div><div class="pzbtns">${btns(x)}</div></div>`}).join('')}</div>
-  <h2>Puasa sunnah ${Y}</h2><div class="muted" style="margin:-6px 0 12px">Klik tanggal yang udah lewat: sekali lancar, dua kali tidak sempurna, tiga kali dihapus. Puasa sunnah lancar tahun ini: ${sunnahN} hari. Senin Kamis juga sunnah setiap minggu.</div>
+  <h2>Sunnah fasts ${Y}</h2><div class="muted" style="margin:-6px 0 12px">Click a past date: once for completed, twice for incomplete, three times to clear. Sunnah fasts completed this year: ${sunnahN} days. Monday and Thursday fasts are sunnah every week too.</div>
   <div class="card pzlist">${ev.filter(e=>e[2]==='sunnah').map(([x,n])=>`<div class="pzr"><span style="flex:1"><b>${n}</b><span class="muted"> · ${x.h[2]} ${HM[x.h[1]-1]} ${x.h[0]} H</span></span>${chip(x)}</div>`).join('')}
     ${bidh.map(g=>`<div class="pzr"><span style="flex:1"><b>Ayyamul Bidh</b><span class="muted"> · 13-15 ${HM[g.m-1]} ${g.y} H</span></span><span class="pzchips">${g.d.map(chip).join('')}</span></div>`).join('')}</div>
-  <h2>Haram berpuasa</h2><div class="card pzlist">${ev.filter(e=>e[2]==='haram').map(([x,n])=>`<div class="pzr"><span style="flex:1"><b>${n}</b><span class="muted"> · ${x.h[2]} ${HM[x.h[1]-1]} ${x.h[0]} H</span></span><span class="muted">${f(x.d)}</span></div>`).join('')}</div>`;
-  M.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>{S.hijriAdj=+b.dataset.adj;save();const y=M.scrollTop;pPuasa();M.scrollTop=y;toast(S.hijriAdj?`Semua tanggal Hijriah digeser ${S.hijriAdj>0?'maju':'mundur'} 1 hari`:'Balik ke kalender asli')});
+  <h2>Fasting not allowed</h2><div class="card pzlist">${ev.filter(e=>e[2]==='haram').map(([x,n])=>`<div class="pzr"><span style="flex:1"><b>${n}</b><span class="muted"> · ${x.h[2]} ${HM[x.h[1]-1]} ${x.h[0]} H</span></span><span class="muted">${f(x.d)}</span></div>`).join('')}</div>`;
+  M.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>{S.hijriAdj=+b.dataset.adj;save();const y=M.scrollTop;pPuasa();M.scrollTop=y;toast(S.hijriAdj?`All Hijri dates shifted 1 day ${S.hijriAdj>0?'later':'earlier'}`:'Back to the calendar')});
   prayWire();$('#pzprev').onclick=()=>{puasaYear--;pPuasa()};$('#pznext').onclick=()=>{puasaYear++;pPuasa()};
   M.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{const k=b.dataset.pz,v=b.dataset.v;if(log[k]===v)delete log[k];else log[k]=v;save();const y=M.scrollTop;pPuasa();M.scrollTop=y});
   M.querySelectorAll('[data-pzc]').forEach(b=>b.onclick=()=>{const k=b.dataset.pzc;log[k]=!log[k]?'ok':log[k]==='ok'?'part':undefined;if(!log[k])delete log[k];save();const y=M.scrollTop;pPuasa();M.scrollTop=y})}
@@ -1543,49 +1564,49 @@ function pSholat(){
   const left=Math.max(0,Math.round((nextT-now)/6e4)),lh=Math.floor(left/60),lm=left%60;
   const week=[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(d.getDate()-6+i);const k=dkey(d);return{k,d,n:(c.log[k]||[]).length}});
   M.innerHTML=head('','Pray')+prayTabs()+`
-  <div class="card shnext"><div><div class="step">Berikutnya</div><div class="stat">${next[1]} · ${hm(nextT)}</div><div class="muted">${lh?lh+' jam ':''}${lm} menit lagi</div></div>
+  <div class="card shnext"><div><div class="step">Next</div><div class="stat">${next[1]} · ${hm(nextT)}</div><div class="muted">${lh?lh+' h ':''}${lm} min left</div></div>
     <div class="shloc"><button class="ghost" id="shcity">${ic('pin')} ${esc(c.mqId?c.mqName:c.city)}</button></div></div>
   <div class="shgrid">${PRAYERS.map(([k,n,i])=>`<div class="card sh ${cur&&cur[0]===k?'now':''} ${done.includes(k)?'done':''}" data-k="${k}">
     <span class="pic">${ic(i)}</span><div class="step" style="margin-top:12px">${n}</div><div class="stat">${hm(t[k])}</div>
-    <button class="opt ${done.includes(k)?'on':''}" data-done style="margin-top:12px;width:100%">${ic('check')} ${done.includes(k)?'Udah':'Tandai'}</button></div>`).join('')}</div>
-  <div class="muted" style="margin-top:12px">Imsak ${hm(t.imsak)} · Terbit ${hm(t.terbit)}${t.dhuha?' · Dhuha '+hm(t.dhuha):''} · ${t.src==='kemenag'?'Sumber: jadwal resmi Kemenag RI (MyQuran)':c.mqId?'Hitungan offline sementara, jadwal resmi diambil pas online':'Hitungan offline metode Kemenag dari koordinat '+esc(c.city)}</div>
-  <h2>7 hari terakhir</h2><div class="card shweek">${week.map(w=>`<div class="shday ${w.k===today?'today':''}"><span class="step">${w.d.toLocaleDateString('id-ID',{weekday:'short'})}</span><div class="dots">${PRAYERS.map((_,i)=>`<i class="${i<w.n?'on':''}"></i>`).join('')}</div><b>${w.n}/5</b></div>`).join('')}</div>`;
+    <button class="opt ${done.includes(k)?'on':''}" data-done style="margin-top:12px;width:100%">${ic('check')} ${done.includes(k)?'Done':'Mark'}</button></div>`).join('')}</div>
+  <div class="muted" style="margin-top:12px">Imsak ${hm(t.imsak)} · Sunrise ${hm(t.terbit)}${t.dhuha?' · Dhuha '+hm(t.dhuha):''} · ${t.src==='kemenag'?'Source: official Kemenag RI schedule (MyQuran)':c.mqId?'Temporary offline calculation, the official schedule loads when online':'Offline calculation using the Kemenag method from coordinates of '+esc(c.city)}</div>
+  <h2>Last 7 days</h2><div class="card shweek">${week.map(w=>`<div class="shday ${w.k===today?'today':''}"><span class="step">${w.d.toLocaleDateString(LOC(),{weekday:'short'})}</span><div class="dots">${PRAYERS.map((_,i)=>`<i class="${i<w.n?'on':''}"></i>`).join('')}</div><b>${w.n}/5</b></div>`).join('')}</div>`;
   prayWire();$('#shcity').onclick=pickCity;syncSholat();
   M.querySelectorAll('.sh').forEach(el=>el.querySelector('[data-done]').onclick=()=>{const k=el.dataset.k,l=c.log[today]||[];c.log[today]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save();pSholat()});
   sholatTimer=setInterval(()=>{if(S.page==='sholat'&&prayTab==='sholat'&&!document.querySelector('.modal'))pSholat();else clearInterval(sholatTimer)},30000);
 }
 
 /* ---------- motor ---------- */
-const PARTS=[['Oli mesin',2000,2],['Oli gardan',8000,8],['Filter udara',12000,12],['Busi',8000,8],['Servis CVT (bersihin)',8000,6],['V-belt',24000,24],['Roller',24000,24],['Kampas ganda',24000,24],['Kampas rem depan',10000,12],['Kampas rem belakang',10000,12],['Minyak rem',20000,24],['Air radiator (coolant)',10000,12],['Bersihin throttle body',10000,12],['Bersihin injektor',10000,12],['Ban depan',20000,36],['Ban belakang',15000,36],['Aki',0,24],['Lampu & klakson (cek)',0,3],['Tekanan ban (cek)',0,1],['Pajak STNK tahunan',0,12],['Ganti plat (5 tahunan)',0,60]];
-const PICONS=[['oli mesin','oil'],['gardan','gear'],['filter','wind'],['busi','zap'],['cvt','wrench'],['v-belt','belt'],['roller','roller'],['kampas ganda','disc'],['kampas rem','brake'],['minyak rem','drops'],['radiator','thermo'],['coolant','thermo'],['throttle','fan'],['injektor','syringe'],['tekanan ban','gauge'],['ban','tire'],['aki','battery'],['lampu','bulb'],['stnk','receipt'],['pajak','receipt'],['plat','plate'],['oli','oil'],['rantai','chain'],['spion','mirror']];
+const PARTS=[['Engine oil',2000,2],['Gear oil',8000,8],['Air filter',12000,12],['Spark plug',8000,8],['CVT service (clean)',8000,6],['V-belt',24000,24],['Roller',24000,24],['Clutch shoes',24000,24],['Front brake pads',10000,12],['Rear brake pads',10000,12],['Brake fluid',20000,24],['Radiator coolant',10000,12],['Clean throttle body',10000,12],['Clean injector',10000,12],['Front tire',20000,36],['Rear tire',15000,36],['Battery',0,24],['Lights & horn (check)',0,3],['Tire pressure (check)',0,1],['Annual STNK tax',0,12],['Plate renewal (5 years)',0,60]];
+const PICONS=[['engine oil','oil'],['oli mesin','oil'],['gear oil','gear'],['gardan','gear'],['filter','wind'],['spark','zap'],['busi','zap'],['cvt','wrench'],['v-belt','belt'],['roller','roller'],['clutch','disc'],['kampas ganda','disc'],['brake pad','brake'],['kampas rem','brake'],['brake fluid','drops'],['minyak rem','drops'],['radiator','thermo'],['coolant','thermo'],['throttle','fan'],['inject','syringe'],['tekanan ban','gauge'],['ban','tire'],['aki','battery'],['lampu','bulb'],['stnk','receipt'],['pajak','receipt'],['plat','plate'],['oli','oil'],['rantai','chain'],['spion','mirror']];
 const partIcon=n=>ic((PICONS.find(([k])=>n.toLowerCase().includes(k))||[0,'nut'])[1]);
-const DOCS=[['plat','Plat nomor','','B 1234 XYZ'],['owner','STNK atas nama','','Nama pemilik'],['year','Tahun','','2021'],['color','Warna','','Hitam biru'],['tax','Pajak tahunan berlaku s/d','date',''],['stnk','STNK (5 tahun) berlaku s/d','date',''],['rangka','Nomor rangka','','MH3...'],['mesin','Nomor mesin','','G3...'],['bpkb','Nomor BPKB','','opsional'],['sim','SIM C berlaku s/d','date','']];
+const DOCS=[['plat','License plate','','B 1234 XYZ'],['owner','STNK owner name','','Owner name'],['year','Year','','2021'],['color','Color','','Black blue'],['tax','Annual tax valid until','date',''],['stnk','STNK (5 years) valid until','date',''],['rangka','Frame number','','MH3...'],['mesin','Engine number','','G3...'],['bpkb','BPKB number','','opsional'],['sim','SIM C valid until','date','']];
 function motor(){if(!S.motor)S.motor={name:'',odo:0,items:PARTS.map(([n,km,mo])=>({id:uid(),name:n,km,mo,lastDate:'',lastKm:''})),log:[]};return S.motor}
 function addMonths(d,m){const x=new Date(d);x.setMonth(x.getMonth()+m);return x}
 function dueOf(it,odo){
-  if(!it.lastDate&&it.lastKm==='')return{score:1e9,txt:'Belum dicatat',cls:'',pct:0};
+  if(!it.lastDate&&it.lastKm==='')return{score:1e9,txt:'Not logged',cls:'',pct:0};
   let s=1e9,parts=[],pct=0;
-  if(it.mo&&it.lastDate){const d=Math.ceil((addMonths(it.lastDate,it.mo)-new Date().setHours(0,0,0,0))/864e5);s=Math.min(s,d);pct=Math.max(pct,1-d/(it.mo*30.4));parts.push(d<0?`telat ${-d} hari`:`${d} hari lagi`)}
-  if(it.km&&it.lastKm!==''){const k=+it.lastKm+it.km-odo;s=Math.min(s,k/30);pct=Math.max(pct,1-k/it.km);parts.push(k<0?`lewat ${(-k).toLocaleString('id-ID')} km`:`${k.toLocaleString('id-ID')} km lagi`)}
+  if(it.mo&&it.lastDate){const d=Math.ceil((addMonths(it.lastDate,it.mo)-new Date().setHours(0,0,0,0))/864e5);s=Math.min(s,d);pct=Math.max(pct,1-d/(it.mo*30.4));parts.push(d<0?`${-d} days late`:`${d} days left`)}
+  if(it.km&&it.lastKm!==''){const k=+it.lastKm+it.km-odo;s=Math.min(s,k/30);pct=Math.max(pct,1-k/it.km);parts.push(k<0?`${(-k).toLocaleString(NLOC())} km over`:`${k.toLocaleString(NLOC())} km left`)}
   return{score:s,txt:parts.join(' · ')||'-',cls:s<0?'late':s<=14?'soon':'',pct:Math.min(100,Math.max(0,pct*100))}
 }
 function pMotor(){
   const m=motor(),items=m.items.filter(it=>hit(it.name)).sort((a,b)=>dueOf(a,m.odo).score-dueOf(b,m.odo).score);
   const dd=DOCS.filter(d=>d[2]==='date'&&m.doc?.[d[0]]).map(d=>Math.ceil((new Date(m.doc[d[0]])-new Date().setHours(0,0,0,0))/864e5));
   const late=items.filter(i=>dueOf(i,m.odo).cls==='late').length+dd.filter(x=>x<0).length,soon=items.filter(i=>dueOf(i,m.odo).cls==='soon').length+dd.filter(x=>x>=0&&x<=30).length;
-  M.innerHTML=head('Pengingat servis','Motor')+`<div class="card"><div class="grid2"><div><label style="margin-top:0">Nama motor</label><input id="mn" value="${esc(m.name)}" placeholder="Yamaha Aerox 155"></div>
-    <div><label style="margin-top:0">Odometer sekarang (km)</label><input id="mo" type="number" min="0" value="${m.odo||''}" placeholder="12500"></div></div>
+  M.innerHTML=head('Service reminders','Motor')+`<div class="card"><div class="grid2"><div><label style="margin-top:0">Motorcycle name</label><input id="mn" value="${esc(m.name)}" placeholder="Yamaha Aerox 155"></div>
+    <div><label style="margin-top:0">Current odometer (km)</label><input id="mo" type="number" min="0" value="${m.odo||''}" placeholder="12500"></div></div>
     <div class="docs">${DOCS.map(([f,l,t,ph])=>`<div><label>${l}${t==='date'&&m.doc?.[f]?' '+dueTag(m.doc[f]):''}</label><input data-doc="${f}" ${t?`type="${t}"`:''} value="${esc(m.doc?.[f]||'')}" placeholder="${ph}"></div>`).join('')}</div>
-    <div class="row" style="margin-top:12px">${late?`<span class="dl late">${late} lewat jadwal</span>`:''}${soon?`<span class="dl soon">${soon} segera</span>`:''}${!late&&!soon?`<span class="muted" style="display:inline-flex;gap:6px;align-items:center">${ic('ok')} Semua aman</span>`:''}<span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="link" id="etlecp">${ic('copy')} Salin plat, rangka, mesin</button><a class="btn live" href="https://konfirmasi-etle.polri.go.id/#/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;gap:8px;align-items:center">${ic('siren')} Cek ETLE</a></span></div></div>
-  <div class="row"><h2>Komponen</h2><span style="margin-left:auto;display:flex;gap:8px;align-items:center"><button class="btn rnd" id="madd2" title="Tambah komponen">${ic('plus')}</button>${sbox()}</span></div>
-  <div class="pgrid">${items.map(it=>{const d=dueOf(it,m.odo);return`<div class="card pc" data-id="${it.id}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="pic">${partIcon(it.name)}</span><span style="flex:1;min-width:0"><b>${esc(it.name)}</b><br><span class="muted">Tiap ${[it.km&&it.km.toLocaleString('id-ID')+' km',it.mo&&it.mo+' bulan'].filter(Boolean).join(' / ')}</span></span></div>
+    <div class="row" style="margin-top:12px">${late?`<span class="dl late">${late} overdue</span>`:''}${soon?`<span class="dl soon">${soon} due soon</span>`:''}${!late&&!soon?`<span class="muted" style="display:inline-flex;gap:6px;align-items:center">${ic('ok')} All good</span>`:''}<span style="margin-left:auto;display:flex;gap:8px;flex-wrap:wrap"><button class="link" id="etlecp">${ic('copy')} Copy plate, frame, engine</button><a class="btn live" href="https://konfirmasi-etle.polri.go.id/#/" target="_blank" rel="noopener" style="text-decoration:none;display:inline-flex;gap:8px;align-items:center">${ic('siren')} Check ETLE</a></span></div></div>
+  <div class="row"><h2>Parts</h2><span style="margin-left:auto;display:flex;gap:8px;align-items:center"><button class="btn rnd" id="madd2" title="Add part">${ic('plus')}</button>${sbox()}</span></div>
+  <div class="pgrid">${items.map(it=>{const d=dueOf(it,m.odo);return`<div class="card pc" data-id="${it.id}"><div class="row" style="flex-wrap:nowrap;align-items:flex-start"><span class="pic">${partIcon(it.name)}</span><span style="flex:1;min-width:0"><b>${esc(it.name)}</b><br><span class="muted">Every ${[it.km&&it.km.toLocaleString(NLOC())+' km',it.mo&&it.mo+' months'].filter(Boolean).join(' / ')}</span></span></div>
     <div class="bar" style="margin:14px 0 8px"><div style="width:${d.pct}%;background:${d.cls==='late'?'var(--live)':d.cls==='soon'?'#d9a500':'var(--ink)'}"></div></div>
-    <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:12px">${it.lastDate||it.lastKm!==''?'Terakhir '+[it.lastDate&&fmt(it.lastDate),it.lastKm!==''&&(+it.lastKm).toLocaleString('id-ID')+' km'].filter(Boolean).join(', '):'Belum ada data'}</span><span class="dl ${d.cls}" style="margin-left:0">${d.txt}</span></div>
-    <div class="row" style="margin-top:12px"><button class="opt" data-done style="flex:1">${ic('check')} Udah ganti</button><button class="icbtn" data-ed title="Edit">${ic('quick')}</button></div></div>`}).join('')}</div>
-  <h2>Riwayat servis</h2><div class="card">${m.log.length?m.log.filter(l=>hit(l.name,l.note)).sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<div class="task"><span class="tt"><b>${esc(l.name)}</b><br><span class="muted">${fmt(l.date)}${l.km!==''?' · '+(+l.km).toLocaleString('id-ID')+' km':''}${l.note?' · '+esc(l.note):''}</span></span><span style="margin-left:auto;font-weight:600">${l.cost?rp(l.cost):''}</span></div>`).join(''):'<div class="empty" style="padding:10px 0">Belum ada riwayat.</div>'}</div>`;
+    <div class="row" style="justify-content:space-between"><span class="muted" style="font-size:12px">${it.lastDate||it.lastKm!==''?'Last '+[it.lastDate&&fmt(it.lastDate),it.lastKm!==''&&(+it.lastKm).toLocaleString(NLOC())+' km'].filter(Boolean).join(', '):'No data yet'}</span><span class="dl ${d.cls}" style="margin-left:0">${d.txt}</span></div>
+    <div class="row" style="margin-top:12px"><button class="opt" data-done style="flex:1">${ic('check')} Replaced</button><button class="icbtn" data-ed title="Edit">${ic('quick')}</button></div></div>`}).join('')}</div>
+  <h2>Service history</h2><div class="card">${m.log.length?m.log.filter(l=>hit(l.name,l.note)).sort((a,b)=>b.date.localeCompare(a.date)).map(l=>`<div class="task"><span class="tt"><b>${esc(l.name)}</b><br><span class="muted">${fmt(l.date)}${l.km!==''?' · '+(+l.km).toLocaleString(NLOC())+' km':''}${l.note?' · '+esc(l.note):''}</span></span><span style="margin-left:auto;font-weight:600">${l.cost?rp(l.cost):''}</span></div>`).join(''):'<div class="empty" style="padding:10px 0">No history yet.</div>'}</div>`;
   M.querySelectorAll('[data-doc]').forEach(i=>i.onchange=()=>{m.doc=m.doc||{};m.doc[i.dataset.doc]=i.value.trim();save();if(i.type==='date')pMotor()});
-  $('#etlecp').onclick=()=>{const d=m.doc||{},t=[['Plat',d.plat],['Rangka',d.rangka],['Mesin',d.mesin]].filter(x=>x[1]).map(x=>x.join(': ')).join('\n');
-    if(!t)return toast('Isi plat, nomor rangka, dan mesin dulu');navigator.clipboard?.writeText(t).then(()=>toast('Data disalin, tinggal paste di web ETLE'),()=>toast('Gagal menyalin'))};
+  $('#etlecp').onclick=()=>{const d=m.doc||{},t=[['Plate',d.plat],['Frame',d.rangka],['Engine',d.mesin]].filter(x=>x[1]).map(x=>x.join(': ')).join('\n');
+    if(!t)return toast('Fill in plate, frame and engine numbers first');navigator.clipboard?.writeText(t).then(()=>toast('Copied, just paste it on the ETLE site'),()=>toast('Couldn’t copy'))};
   $('#mn').oninput=e=>{m.name=e.target.value;save()};
   $('#mo').onchange=e=>{m.odo=+e.target.value||0;save();pMotor()};
   $('#madd2').onclick=()=>editPart();
@@ -1594,41 +1615,41 @@ function pMotor(){
 }
 function donePart(it){
   const m=motor(),today=todayStr();
-  const md=modal(`<h1>${esc(it.name)}</h1><div class="grid2"><div><label>Tanggal</label><input type="date" name="d" value="${today}"></div><div><label>Odometer (km)</label><input type="number" name="k" value="${m.odo||''}"></div></div>
-    <div class="grid2"><div><label>Biaya (opsional)</label><input type="number" name="c" min="0" placeholder="0"></div><div><label>Catatan</label><input name="n" placeholder="Bengkel, merk, dll"></div></div>
-    <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)"><input type="checkbox" name="f" checked style="width:18px;height:18px"> Masukin biayanya ke Finance (Servis motor)</label>
-    <div class="row" style="margin-top:20px"><button class="btn" data-s>Simpan</button><button class="ghost" data-x>Batal</button></div>`);
+  const md=modal(`<h1>${esc(it.name)}</h1><div class="grid2"><div><label>Date</label><input type="date" name="d" value="${today}"></div><div><label>Odometer (km)</label><input type="number" name="k" value="${m.odo||''}"></div></div>
+    <div class="grid2"><div><label>Cost (optional)</label><input type="number" name="c" min="0" placeholder="0"></div><div><label>Notes</label><input name="n" placeholder="Workshop, brand, etc."></div></div>
+    <label style="display:flex;gap:8px;align-items:center;text-transform:none;letter-spacing:0;font-size:13px;color:var(--ink)"><input type="checkbox" name="f" checked style="width:18px;height:18px"> Add the cost to Finance (Motor service)</label>
+    <div class="row" style="margin-top:20px"><button class="btn" data-s>Save</button><button class="ghost" data-x>Cancel</button></div>`);
   const v=n=>md.querySelector(`[name=${n}]`).value;
   md.querySelector('[data-x]').onclick=()=>md.remove();
   md.querySelector('[data-s]').onclick=()=>{const d=v('d')||today,k=v('k'),c=+v('c')||0;
     it.lastDate=d;it.lastKm=k;if(k&&+k>m.odo)m.odo=+k;
     m.log.push({id:uid(),name:it.name,date:d,km:k,cost:c,note:v('n').trim()});
-    if(c&&md.querySelector('[name=f]').checked)S.expense.push({id:uid(),name:'Servis motor',amount:c,date:d});
+    if(c&&md.querySelector('[name=f]').checked)S.expense.push({id:uid(),name:'Motor service',amount:c,date:d});
     save();md.remove();pMotor()};
 }
 function editPart(it){
   const m=motor(),e=it||{name:'',km:0,mo:0};
-  const md=modal(`<h1>${it?esc(it.name):'Baru'}</h1><label>Nama</label><input name="n" value="${esc(e.name)}">
-    <div class="grid2"><div><label>Interval km (0 = gak pake)</label><input type="number" name="k" value="${e.km}"></div><div><label>Interval bulan (0 = gak pake)</label><input type="number" name="b" value="${e.mo}"></div></div>
-    <div class="grid2"><div><label>Terakhir ganti</label><input type="date" name="ld" value="${esc(e.lastDate||'')}"></div><div><label>Di km</label><input type="number" name="lk" value="${esc(e.lastKm??'')}"></div></div>
-    <div class="row" style="margin-top:20px"><button class="btn" data-s>Simpan</button><button class="ghost" data-x>Batal</button>${it?`<button class="icbtn" data-del title="Hapus">${ic('trash')}</button>`:''}</div>`);
+  const md=modal(`<h1>${it?esc(it.name):'Baru'}</h1><label>Name</label><input name="n" value="${esc(e.name)}">
+    <div class="grid2"><div><label>Interval km (0 = none)</label><input type="number" name="k" value="${e.km}"></div><div><label>Interval months (0 = none)</label><input type="number" name="b" value="${e.mo}"></div></div>
+    <div class="grid2"><div><label>Last replaced</label><input type="date" name="ld" value="${esc(e.lastDate||'')}"></div><div><label>At km</label><input type="number" name="lk" value="${esc(e.lastKm??'')}"></div></div>
+    <div class="row" style="margin-top:20px"><button class="btn" data-s>Save</button><button class="ghost" data-x>Cancel</button>${it?`<button class="icbtn" data-del title="Delete">${ic('trash')}</button>`:''}</div>`);
   const v=n=>md.querySelector(`[name=${n}]`).value;
   md.querySelector('[data-x]').onclick=()=>md.remove();
-  md.querySelector('[data-del]')?.addEventListener('click',()=>{if(confirm(`Hapus ${it.name}?`)){m.items=m.items.filter(x=>x!==it);save();md.remove();pMotor()}});
+  md.querySelector('[data-del]')?.addEventListener('click',()=>{if(confirm(`Delete ${it.name}?`)){m.items=m.items.filter(x=>x!==it);save();md.remove();pMotor()}});
   md.querySelector('[data-s]').onclick=()=>{if(!v('n').trim())return;const o=it||{id:uid()};
     Object.assign(o,{name:v('n').trim(),km:+v('k')||0,mo:+v('b')||0,lastDate:v('ld'),lastKm:v('lk')});if(!it)m.items.push(o);save();md.remove();pMotor()};
 }
 
 /* ---------- finance ---------- */
 const CATS={
-  income:[['Gaji','briefcase'],['Part-time','clock'],['Freelance','laptop'],['Uang saku','coins'],['Bonus','award'],['Beasiswa','grad'],['Jualan','store'],['Investasi','trend'],['Bunga bank','bank'],['Cashback','percent'],['Refund','refund'],['Pinjaman diterima','users'],['Hadiah','gift'],['THR','sparkle'],['Lainnya','package']],
-  expense:[['Makan','utensils'],['Jajan & kopi','coffee'],['Belanja harian','cart'],['Bensin','fuel'],['Ojol & transport','scooter'],['Parkir & tol','parking'],['Servis motor','wrench'],['Kos & sewa','home'],['Listrik & air','bulb'],['Pulsa & kuota','phone'],['Langganan','tv'],['Kuliah & UKT','grad'],['Buku & alat tulis','book'],['Print & fotokopi','printer'],['Pakaian','shirt'],['Skincare & perawatan','droplet'],['Kesehatan','pulse'],['Game','game'],['Hiburan','film'],['Liburan','plane'],['Hadiah orang','gift'],['Donasi','heart'],['Bayar utang','swap'],['Pajak & admin','receipt'],['Cicilan','card'],['Hewan peliharaan','paw'],['Lainnya','package']]};
+  income:[['Salary','briefcase'],['Part-time','clock'],['Freelance','laptop'],['Allowance','coins'],['Bonus','award'],['Scholarship','grad'],['Sales','store'],['Investment','trend'],['Bank interest','bank'],['Cashback','percent'],['Refund','refund'],['Loan received','users'],['Gift','gift'],['Holiday bonus','sparkle'],['Other','package']],
+  expense:[['Food','utensils'],['Snacks & coffee','coffee'],['Groceries','cart'],['Fuel','fuel'],['Ride hailing & transport','scooter'],['Parking & tolls','parking'],['Motor service','wrench'],['Rent','home'],['Electricity & water','bulb'],['Phone & data','phone'],['Subscription','tv'],['Tuition','grad'],['Books & stationery','book'],['Printing & copies','printer'],['Clothing','shirt'],['Skincare & care','droplet'],['Health','pulse'],['Game','game'],['Entertainment','film'],['Travel','plane'],['Gifts for others','gift'],['Donations','heart'],['Debt payment','swap'],['Taxes & fees','receipt'],['Installments','card'],['Pets','paw'],['Other','package']]};
 const catName=n=>String(n).replace(/^[^A-Za-z0-9]+\s*/,'');
 const catIcon=(k,n)=>ic((CATS[k].find(c=>c[0]===catName(n))||[0,'package'])[1]);
 const rp=n=>'Rp '+Math.round(n).toLocaleString('id-ID');
 // warna tetap per kategori (income lanjut ke expense biar gak ada yang kembar)
 const catColor=(k,n)=>{const i=Math.max(0,CATS[k].findIndex(c=>c[0]===catName(n))),f=(i*.618034)%1;
-  // income: hijau sampai biru, expense: ungu, merah, oranye, kuning. Jadi di slide Cashflow masuk/keluar gampang dibedain
+  // income: hijau to biru, expense: ungu, merah, oranye, kuning. Jadi di slide Cashflow masuk/keluar gampang dibedain
   return k==='income'?`hsl(${Math.round(95+f*130)} ${i%2?55:65}% ${i%3?44:54}%)`:`hsl(${Math.round(270+f*150)%360} ${i%2?62:72}% ${i%3?50:58}%)`};
 let finSlide=0,finMonth='';
 function donut(segs,label,val,sign){
@@ -1636,92 +1657,94 @@ function donut(segs,label,val,sign){
   const hide=S.finHide,amt=hide?'Rp ••••••':(sign&&val<0?'-':'')+rp(Math.abs(val));
   const arcs=T?segs.map(x=>{const f=x.v/T,o=`<circle cx="100" cy="100" r="84" stroke="${x.c}" stroke-dasharray="${Math.max(f*C-gap,.5)} ${C}" stroke-dashoffset="${-a*C}"><title>${esc(x.n)}</title></circle>`;x.mid=a+f/2;x.f=f;a+=f;return o}).join(''):`<circle cx="100" cy="100" r="84" stroke="var(--line)"></circle>`;
   const badges=T?segs.filter(x=>x.f>=.07).map(x=>{const t=x.mid*2*Math.PI-Math.PI/2;return`<span class="dbadge" style="left:${50+Math.cos(t)*42}%;top:${50+Math.sin(t)*42}%;color:${x.c}" title="${esc(x.n)}">${x.i}</span>`}).join(''):'';
-  return`<div class="dnut"><svg viewBox="0 0 200 200">${arcs}</svg>${badges}<div class="dmid"><span class="step">${label}</span><b style="${sign&&!hide?`color:${val<0?'var(--live)':'#3f8a4a'}`:''}">${T?amt:'Belum ada data'}</b>${T?`<button class="deye" id="deye" title="${hide?'Tampilin':'Sembunyiin'} nominal">${ic(hide?'eyeoff':'eye')}</button>`:''}</div></div>`;
+  return`<div class="dnut"><svg viewBox="0 0 200 200">${arcs}</svg>${badges}<div class="dmid"><span class="step">${label}</span><b style="${sign&&!hide?`color:${val<0?'var(--live)':'#3f8a4a'}`:''}">${T?amt:'No data yet'}</b>${T?`<button class="deye" id="deye" title="${hide?'Show':'Hide'} amounts">${ic(hide?'eyeoff':'eye')}</button>`:''}</div></div>`;
 }
 function pFinance(){
   const today=todayStr();
   const sum=a=>a.reduce((t,x)=>t+x.amount,0);
   const box=(k,title)=>`<div class="card" data-k="${k}"><div class="step">${title}</div><div class="stat ${k==='income'?'pos':'neg'}">${rp(sum(S[k]))}</div>
-    <div class="frow"><select data-n><option value="">Pilih kategori</option>${CATS[k].map(c=>`<option>${c[0]}</option>`).join('')}</select><input type="number" min="0" placeholder="Jumlah" data-a><input type="date" value="${today}" data-d><button class="btn rnd" data-add title="Add">${ic('plus')}</button></div>
-    <div style="margin-top:8px">${[...S[k]].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="task" data-id="${x.id}"><span class="pic sm">${catIcon(k,x.name)}</span><span class="tt">${esc(catName(x.name))}<br><span class="muted">${fmt(x.date)}</span></span><span style="margin-left:auto;font-weight:600">${rp(x.amount)}</span><button class="x" data-del>${ic('x')}</button></div>`).join('')||'<div class="empty">Belum ada data.</div>'}</div></div>`;
+    <div class="frow"><select data-n><option value="">Choose category</option>${CATS[k].map(c=>`<option>${c[0]}</option>`).join('')}</select><input type="number" min="0" placeholder="Amount" data-a><input type="date" value="${today}" data-d><button class="btn rnd" data-add title="Add">${ic('plus')}</button></div>
+    <div style="margin-top:8px">${[...S[k]].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`<div class="task" data-id="${x.id}"><span class="pic sm">${catIcon(k,x.name)}</span><span class="tt">${esc(catName(x.name))}<br><span class="muted">${fmt(x.date)}</span></span><span style="margin-left:auto;font-weight:600">${rp(x.amount)}</span><button class="x" data-del>${ic('x')}</button></div>`).join('')||'<div class="empty">No data yet.</div>'}</div></div>`;
   const months={};[...S.income.map(x=>[x,1]),...S.expense.map(x=>[x,-1])].forEach(([x,s])=>{const m=x.date.slice(0,7);months[m]=months[m]||{i:0,e:0};s>0?months[m].i+=x.amount:months[m].e+=x.amount});
   const ms=Object.keys(months).sort().reverse(),I=sum(S.income),E=sum(S.expense),B=I-E;
   M.innerHTML=head('Money','Finance')+`<div class="fin3">${box('income','Income')}${box('expense','Expense')}</div>
   <h2>Cashflow</h2><div class="card" id="dcard"></div>
-  <div class="card" style="margin-top:12px">${ms.map(m=>{const v=months[m],n=v.i-v.e;return`<div class="task"><span class="tt"><b>${new Date(m+'-01').toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</b><br><span class="muted">In ${rp(v.i)} · Out ${rp(v.e)}</span></span><span class="dl" style="color:${n<0?'var(--live)':'#3f8a4a'}">${n<0?'-':'+'}${rp(Math.abs(n))}</span></div>`}).join('')||'<div class="empty">Belum ada data.</div>'}</div>`;
+  <div class="card" style="margin-top:12px">${ms.map(m=>{const v=months[m],n=v.i-v.e;return`<div class="task"><span class="tt"><b>${new Date(m+'-01').toLocaleDateString(LOC(),{month:'long',year:'numeric'})}</b><br><span class="muted">In ${rp(v.i)} · Out ${rp(v.e)}</span></span><span class="dl" style="color:${n<0?'var(--live)':'#3f8a4a'}">${n<0?'-':'+'}${rp(Math.abs(n))}</span></div>`}).join('')||'<div class="empty">No data yet.</div>'}</div>`;
   const drawD=()=>{if(!months[finMonth])finMonth=ms[0]||'';
     const inM=x=>!finMonth||x.date.startsWith(finMonth);
     const grp=k=>{const g={};S[k].filter(inM).forEach(x=>{const n=catName(x.name);g[n]=(g[n]||0)+x.amount});return Object.entries(g).sort((a,b)=>b[1]-a[1]).map(([n,v])=>({n,v,k,c:catColor(k,n),i:catIcon(k,n)}))};
     const gi=grp('income'),ge=grp('expense'),ti=gi.reduce((t,x)=>t+x.v,0),te=ge.reduce((t,x)=>t+x.v,0);
     const SL=[['Total Earning',gi,ti,0],['Total Spending',ge,te,0],['Total Cashflow',[...gi,...ge],ti-te,1]],[lb,sg,val,sign]=SL[finSlide];
     const tot=sg.reduce((t,x)=>t+x.v,0),row=x=>`<div class="lr"><span class="sw" style="background:${x.c}"></span><span style="flex:1">${esc(x.n)}</span><b>${S.finHide?'••••':rp(x.v)}</b><span class="pc2">${Math.round(x.v/tot*100)}%</span></div>`;
-    const leg=!tot?'<div class="empty">Belum ada data di periode ini.</div>':sign?`<h4>Masuk · ${S.finHide?'••••':rp(ti)}</h4>${gi.map(row).join('')}<h4>Keluar · ${S.finHide?'••••':rp(te)}</h4>${ge.map(row).join('')}`:sg.map(row).join('');
-    $('#dcard').innerHTML=`${ms.length?`<select id="dmon" style="max-width:260px">${ms.map(m=>`<option value="${m}" ${m===finMonth?'selected':''}>${new Date(m+'-01').toLocaleDateString('id-ID',{month:'long',year:'numeric'})}</option>`).join('')}</select>`:''}
-      <div class="dwrap"><div>${donut(sg,lb,val,sign)}<div class="dnav"><button id="dprev" ${finSlide?'':'disabled'} title="Sebelumnya">${ic('left')}</button><span class="ddots">${SL.map((_,i)=>`<i class="${i===finSlide?'on':''}" data-ds="${i}"></i>`).join('')}</span><button id="dnext" ${finSlide<2?'':'disabled'} title="Berikutnya">${ic('right')}</button></div></div><div class="dleg">${leg}</div></div>`;
+    const leg=!tot?'<div class="empty">No data in this period.</div>':sign?`<h4>In · ${S.finHide?'••••':rp(ti)}</h4>${gi.map(row).join('')}<h4>Out · ${S.finHide?'••••':rp(te)}</h4>${ge.map(row).join('')}`:sg.map(row).join('');
+    $('#dcard').innerHTML=`${ms.length?`<select id="dmon" style="max-width:260px">${ms.map(m=>`<option value="${m}" ${m===finMonth?'selected':''}>${new Date(m+'-01').toLocaleDateString(LOC(),{month:'long',year:'numeric'})}</option>`).join('')}</select>`:''}
+      <div class="dwrap"><div>${donut(sg,lb,val,sign)}<div class="dnav"><button id="dprev" ${finSlide?'':'disabled'} title="Previous">${ic('left')}</button><span class="ddots">${SL.map((_,i)=>`<i class="${i===finSlide?'on':''}" data-ds="${i}"></i>`).join('')}</span><button id="dnext" ${finSlide<2?'':'disabled'} title="Next">${ic('right')}</button></div></div><div class="dleg">${leg}</div></div>`;
     const go2=i=>{finSlide=Math.max(0,Math.min(2,i));drawD()};
     $('#dprev').onclick=()=>go2(finSlide-1);$('#dnext').onclick=()=>go2(finSlide+1);
     $('#dcard').querySelectorAll('[data-ds]').forEach(d=>d.onclick=()=>go2(+d.dataset.ds));
-    $('#dmon').onchange=e=>{finMonth=e.target.value;drawD()};
+    const dm=$('#dmon');if(dm)dm.onchange=e=>{finMonth=e.target.value;drawD()};
     const ey=$('#deye');if(ey)ey.onclick=()=>{S.finHide=!S.finHide;save();drawD()}};
   drawD();
   const byCat={};S.expense.forEach(x=>byCat[catName(x.name)]=(byCat[x.name]||0)+x.amount);
   const top=Object.entries(byCat).sort((a,b)=>b[1]-a[1]);
-  if(top.length)M.insertAdjacentHTML('beforeend',`<h2>Expense per kategori</h2><div class="card">${top.map(([c,v])=>`<div class="task" style="flex-wrap:wrap"><span class="pic sm">${catIcon('expense',c)}</span><span class="tt">${esc(c)}</span><span style="margin-left:auto;font-weight:600">${rp(v)}</span><div class="bar" style="flex-basis:100%"><div style="width:${v/E*100}%;background:var(--live)"></div></div></div>`).join('')}</div>`);
+  if(top.length)M.insertAdjacentHTML('beforeend',`<h2>Expense by category</h2><div class="card">${top.map(([c,v])=>`<div class="task" style="flex-wrap:wrap"><span class="pic sm">${catIcon('expense',c)}</span><span class="tt">${esc(c)}</span><span style="margin-left:auto;font-weight:600">${rp(v)}</span><div class="bar" style="flex-basis:100%"><div style="width:${v/E*100}%;background:var(--live)"></div></div></div>`).join('')}</div>`);
   M.querySelectorAll('.card[data-k]').forEach(c=>{const k=c.dataset.k,q=s=>c.querySelector(s);
-    const add=()=>{const a=+q('[data-a]').value;if(!q('[data-n]').value.trim()||!(a>0))return toast('Pilih kategori dan isi jumlah');S[k].push({id:uid(),name:q('[data-n]').value.trim(),amount:a,date:q('[data-d]').value||today});save();pFinance()};
+    const add=()=>{const a=+q('[data-a]').value;if(!q('[data-n]').value.trim()||!(a>0))return toast('Choose a category and enter an amount');S[k].push({id:uid(),name:q('[data-n]').value.trim(),amount:a,date:q('[data-d]').value||today});save();pFinance()};
     q('[data-add]').onclick=add;c.querySelectorAll('[data-n],[data-a]').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')add()});
-    c.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Hapus catatan ini?'))return;const id=b.closest('[data-id]').dataset.id;S[k]=S[k].filter(x=>x.id!==id);save();pFinance()})});
+    c.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{if(!confirm('Delete this entry?'))return;const id=b.closest('[data-id]').dataset.id;S[k]=S[k].filter(x=>x.id!==id);save();pFinance()})});
 }
 
 /* ---------- settings ---------- */
 let setTab='profil';
-const mbS=x=>(x/1048576).toLocaleString('id-ID',{maximumFractionDigits:x<1048576?2:1});
+const mbS=x=>(x/1048576).toLocaleString(NLOC(),{maximumFractionDigits:x<1048576?2:1});
 // cache = respons yang disimpen service worker dari luar (API, poster, font), bukan data atau cover milik user
 async function cacheSize(){if(!self.caches)return null;let t=0;for(const k of await caches.keys()){const c=await caches.open(k);for(const r of await c.keys())if(new URL(r.url).origin!==location.origin){const x=await c.match(r);t+=x?(+x.headers.get('content-length')||(x.type==='opaque'?0:(await x.clone().blob()).size)):0}}return t}
 async function clearCache(){const n=await cacheSize()||0;if(self.caches)for(const k of await caches.keys()){const c=await caches.open(k);for(const r of await c.keys())if(new URL(r.url).origin!==location.origin)await c.delete(r)}
   for(const o of [provCache,itcache])for(const k in o)delete o[k];S.songs.forEach(x=>{delete x.cvTried});save();return n}
 function pSettings(){
-  M.innerHTML=head('Punya kamu','Settings')+`<div class="row">${[['profil','notes','Profil'],['tampilan','sun','Tampilan'],['app','play','Aplikasi'],['data','down','Data']].map(([v,i,l])=>`<button class="opt ${setTab===v?'on':''}" data-st="${v}">${ic(i)} ${l}</button>`).join('')}</div>
+  M.innerHTML=head('','Settings')+`<div class="row">${[['profil','notes','Profile'],['tampilan','sun','Appearance'],['app','play','Apps'],['data','down','Data']].map(([v,i,l])=>`<button class="opt ${setTab===v?'on':''}" data-st="${v}">${ic(i)} ${l}</button>`).join('')}</div>
     <div class="stabs" data-on="${setTab}" style="max-width:460px"><section data-sec="profil">
-    <h2>Profil</h2><label>Nama</label><input id="sn" value="${esc(S.me.name)}"><label>Kelas</label><input id="sk" value="${esc(S.me.kelas)}" placeholder="TI 3A">
-    <label>Agama</label><select id="sa"><option value="">Gak diisi</option>${AGAMA.map(a=>`<option ${S.me.agama===a?'selected':''}>${a}</option>`).join('')}</select>
-    <div class="muted" style="margin-top:6px">Kalau pilih Islam, menu Pray bakal muncul.</div>
-    </section><section data-sec="tampilan"><h2>Appearance</h2><div class="row">${[['light','sun','Light'],['dark','moon','Dark'],['system','monitor','System']].map(([v,i,l])=>`<button class="opt ${S.theme===v?'on':''}" data-th="${v}">${ic(i)} ${l}</button>`).join('')}</div>
-    <h2>Sidebar</h2><div class="row"><button class="opt" id="rst">${ic('redo')} Reset urutan</button></div>
-    <div class="muted" style="margin-top:6px">Urutan menu sidebar bisa diatur dengan drag.</div>
-    </section><section data-sec="app"><h2>Movies & Series</h2><label>API key TMDB</label><input id="stm" type="password" autocomplete="off" data-lpignore data-1p-ignore value="${esc(S.tmdb||'')}" placeholder="API key atau read access token">
-    <div class="muted" style="margin-top:6px">Gratis dari themoviedb.org (Settings, API). Dipake buat cari judul, rating, poster, dan trailer. Key cuma disimpen di perangkat ini.</div>
-    <h2>Books</h2><label>Folder buku</label><input id="sbd" value="${esc(S.bookDir||'')}" placeholder="/Users/kamu/Books">
-    <div class="muted" style="margin-top:6px">Folder tempat file PDF buku kamu. Buku yang di-drop ke form disimpen sebagai folder ini ditambah nama file-nya.</div>
-    <h2>App default</h2><label>Musik</label><select id="smu"><option value="">Tanya tiap kali</option>${Object.entries(MUSIC).map(([k,[n]])=>`<option value="${k}" ${S.musicApp===k?'selected':''}>${n}</option>`).join('')}</select>
-    <label>Movies & Series</label><select id="swa"><option value="">Tanya tiap kali</option>${Object.entries(WATCH).map(([k,[n]])=>`<option value="${k}" ${S.watchApp===k?'selected':''}>${n}</option>`).join('')}</select>
-    <label>Buku</label><select id="srd"><option value="">Tanya tiap kali</option>${Object.entries(READ).map(([k,[n]])=>`<option value="${k}" ${S.readApp===k?'selected':''}>${n}</option>`).join('')}</select>
-    <div class="muted" style="margin-top:6px">Tombol Play dan Baca bakal langsung buka app ini. Kalau film atau series-nya gak ada di app pilihan, kamu tetep bisa pilih app lain.</div>
-    </section><section data-sec="data"><h2>Offline Mode</h2><label class="tgl"><input type="checkbox" id="soff" ${S.offline?'checked':''}><span class="tsw"></span><span>Matiin semua koneksi internet di diary</span></label>
-    <div class="muted" style="margin-top:6px">Gak nyari ke TMDB, Open Library, iTunes, atau jadwal sholat online, dan gak muter trailer. Semua data dan cover yang udah kesimpen tetep muncul. Cover lagu hasil import (yang cuma link) gak ditampilin.</div>
-    <h2>Data</h2><p class="muted" style="margin-bottom:6px">Semua data tersimpan offline di perangkat ini. Backup rutin biar aman.</p><p class="muted" id="stor" style="margin-bottom:12px">Ngitung ukuran data...</p>
-    <div class="row"><button class="ghost" id="exp">Export backup</button><button class="ghost" id="imp">Import backup</button><button class="ghost" id="clc">Hapus cache</button><input type="file" id="impf" accept=".json" hidden></div>
-    <div class="muted" style="margin-top:6px" id="cst">Cache: hasil pencarian online, poster dan font yang sempet di-download. Data dan cover kamu gak ikut kehapus.</div>
+    <h2>Profile</h2><label>Name</label><input id="sn" value="${esc(S.me.name)}"><label>Class</label><input id="sk" value="${esc(S.me.kelas)}" placeholder="TI 3A">
+    <label>Religion</label><select id="sa"><option value="">Not set</option>${AGAMA.map(a=>`<option ${S.me.agama===a?'selected':''}>${a}</option>`).join('')}</select>
+    <div class="muted" style="margin-top:6px">Choose Islam to show the Pray menu.</div>
+    </section><section data-sec="tampilan"><h2>Language</h2><div class="row">${[['en','English'],['id','Indonesia']].map(([v,l])=>`<button class="opt ${(S.lang||'en')===v?'on':''}" data-lang="${v}">${l}</button>`).join('')}</div>
+    <h2>Appearance</h2><div class="row">${[['light','sun','Light'],['dark','moon','Dark'],['system','monitor','System']].map(([v,i,l])=>`<button class="opt ${S.theme===v?'on':''}" data-th="${v}">${ic(i)} ${l}</button>`).join('')}</div>
+    <h2>Sidebar</h2><div class="row"><button class="opt" id="rst">${ic('redo')} Reset order</button></div>
+    <div class="muted" style="margin-top:6px">Drag sidebar items to reorder them.</div>
+    </section><section data-sec="app"><h2>Movies & Series</h2><label>API key TMDB</label><input id="stm" type="password" autocomplete="off" data-lpignore data-1p-ignore value="${esc(S.tmdb||'')}" placeholder="API key or read access token">
+    <div class="muted" style="margin-top:6px">Free from themoviedb.org (Settings, API). Used for titles, ratings, posters and trailers. The key is only stored on this device.</div>
+    <h2>Books</h2><label>Book folder</label><input id="sbd" value="${esc(S.bookDir||'')}" placeholder="/Users/kamu/Books">
+    <div class="muted" style="margin-top:6px">The folder that holds your book PDFs. Books dropped into the form are saved as this folder plus the file name.</div>
+    <h2>App default</h2><label>Music</label><select id="smu"><option value="">Ask every time</option>${Object.entries(MUSIC).map(([k,[n]])=>`<option value="${k}" ${S.musicApp===k?'selected':''}>${n}</option>`).join('')}</select>
+    <label>Movies & Series</label><select id="swa"><option value="">Ask every time</option>${Object.entries(WATCH).map(([k,[n]])=>`<option value="${k}" ${S.watchApp===k?'selected':''}>${n}</option>`).join('')}</select>
+    <label>Books</label><select id="srd"><option value="">Ask every time</option>${Object.entries(READ).map(([k,[n]])=>`<option value="${k}" ${S.readApp===k?'selected':''}>${n}</option>`).join('')}</select>
+    <div class="muted" style="margin-top:6px">Play and Read open this app directly. If a movie or series isn’t on your chosen app, you can still pick another.</div>
+    </section><section data-sec="data"><h2>Offline Mode</h2><label class="tgl"><input type="checkbox" id="soff" ${S.offline?'checked':''}><span class="tsw"></span><span>Turn off all internet connections in persona</span></label>
+    <div class="muted" style="margin-top:6px">No searches on TMDB, Open Library, iTunes or online prayer times, and no trailers. Everything you saved, covers included, still shows. Imported song covers that are only links are hidden.</div>
+    <h2>Data</h2><p class="muted" style="margin-bottom:6px">All data is stored offline on this device. Back up regularly to stay safe.</p><p class="muted" id="stor" style="margin-bottom:12px">Calculating data size...</p>
+    <div class="row"><button class="ghost" id="exp">Export backup</button><button class="ghost" id="imp">Import backup</button><button class="ghost" id="clc">Clear cache</button><input type="file" id="impf" accept=".json" hidden></div>
+    <div class="muted" style="margin-top:6px" id="cst">Cache: online search results, posters and fonts that were downloaded. Your data and covers are not deleted.</div>
     </section></div>`;stickHead();
-  cacheSize().then(n=>{const e=$('#cst');if(e&&n!=null)e.textContent=`Cache ${mbS(n)} MB: hasil pencarian online, poster dan font yang sempet di-download. Data dan cover kamu gak ikut kehapus.`});
-  $('#clc').onclick=async()=>{const n=await clearCache();toast(`Cache dihapus${n?`, ${mbS(n)} MB lega`:''}`);pSettings()};
+  cacheSize().then(n=>{const e=$('#cst');if(e&&n!=null)e.textContent=`Cache ${mbS(n)} MB: online search results, posters and fonts that were downloaded. Your data and covers are not deleted.`});
+  $('#clc').onclick=async()=>{const n=await clearCache();toast(`Cache cleared${n?`, ${mbS(n)} MB freed`:''}`);pSettings()};
   M.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{setTab=b.dataset.st;M.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b));M.querySelector('.stabs').dataset.on=setTab;M.scrollTop=0});
   const pr=()=>{S.me={...S.me,name:$('#sn').value.trim(),kelas:$('#sk').value.trim(),agama:$('#sa').value};save();renderNav()};$('#sn').oninput=pr;$('#sk').oninput=pr;$('#sa').onchange=pr;$('#stm').oninput=e=>{S.tmdb=e.target.value.trim();save()};$('#smu').onchange=e=>{S.musicApp=e.target.value;save()};$('#swa').onchange=e=>{S.watchApp=e.target.value;save()};$('#srd').onchange=e=>{S.readApp=e.target.value;save()};$('#sbd').oninput=e=>{S.bookDir=e.target.value.trim();save()};
+  M.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{if((S.lang||'en')===b.dataset.lang)return;S.lang=b.dataset.lang;save();location.reload()});
   M.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();pSettings()});
-  $('#rst').onclick=()=>{S.order=Object.keys(PAGES);save();renderNav();toast('Urutan direset')};
-  $('#soff').onchange=e=>{S.offline=e.target.checked;save();toast(S.offline?'Offline Mode nyala':'Offline Mode mati');if(!S.offline)coverQueue()};
+  $('#rst').onclick=()=>{S.order=Object.keys(PAGES);save();renderNav();toast('Order reset')};
+  $('#soff').onchange=e=>{S.offline=e.target.checked;save();toast(S.offline?'Offline Mode on':'Offline Mode off');if(!S.offline)coverQueue()};
   storStat().then(t=>{const e=$('#stor');if(e)e.textContent=t});
-  $('#exp').onclick=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await serFull()],{type:'application/json'}));a.download=`diary-backup-${todayStr()}.json`;a.click()};
+  $('#exp').onclick=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await serFull()],{type:'application/json'}));a.download=`persona-backup-${todayStr()}.json`;a.click()};
   $('#imp').onclick=()=>$('#impf').click();
-  $('#impf').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!confirm('Import akan menimpa data sekarang. Lanjut?'))return;S=Object.assign({},blank,d);save();applyTheme();renderNav();render();toast('Backup dipulihkan')}catch(_){toast('File backup tidak valid')}};
+  $('#impf').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!confirm('Importing will replace your current data. Continue?'))return;S=Object.assign({},blank,d);save();applyTheme();renderNav();render();toast('Backup restored')}catch(_){toast('Invalid backup file')}};
 }
 
-const ADZAN_TXT=['Sudah masuk waktu {s}','Waktunya adzan {s}','Adzan {s} berkumandang, yuk siap-siap sholat','{s} telah tiba, saatnya rehat sejenak','Panggilan sholat {s} sudah terdengar','Yuk tinggalin layar sebentar, waktunya {s}','Saatnya {s}, ambil wudhu dulu yuk','Waktu {s} sudah tiba','Rehat dulu, {s} sudah memanggil','{s} sudah masuk, jangan ditunda ya','Waktunya menghadap, sudah masuk {s}','Adzan {s} sudah berkumandang','Sebentar ya, waktunya sholat {s}','Pause dulu, sekarang waktu {s}','{s} dulu, lanjut nanti','Hayya alash sholah, waktunya {s}','Sudah waktunya {s}, yuk ke sajadah','Jeda sejenak untuk {s}','Waktu {s} tiba, tenangkan hati sebentar','Yuk sholat {s} tepat waktu','Adzan {s}, saatnya istirahat dari layar','Panggilan {s} sudah datang','Waktunya {s}, semoga lancar urusannya','Siapkan sajadah, waktunya {s}','Masuk waktu {s}, yuk sholat dulu','{s} memanggil, sebentar aja kok','Saatnya sholat {s}, tarik napas dulu','Sudah adzan {s}, yuk bergegas','Waktu {s} sudah masuk, jangan lupa ya','Hentikan sejenak, adzan {s} sedang berkumandang'];
+const ADZAN_TXT=["It’s time for {s}","{s} adhan is calling","The adhan for {s} has started, get ready to pray","{s} is here, take a short break","The call to {s} prayer can be heard","Step away from the screen for a bit, it’s {s}","Time for {s}, go take wudhu","{s} time has arrived","Take a break, {s} is calling","{s} has begun, don’t delay it","Time to face the qibla, it’s {s}","The {s} adhan is echoing","Just a moment, it’s time for {s}","Pause for now, it’s {s} time","{s} first, continue later","Hayya alash sholah, it’s {s}","It’s {s} time, head to your prayer mat","Take a short pause for {s}","{s} is here, calm your heart for a moment","Pray {s} on time","{s} adhan, time to rest your eyes","The call to {s} has come","It’s {s}, may your affairs go smoothly","Roll out your prayer mat, it’s {s}","{s} has started, pray first","{s} is calling, it only takes a moment","Time for {s}, take a deep breath","The {s} adhan is on, let’s hurry","{s} has started, don’t forget","Stop for a moment, the {s} adhan is calling"];
 // kata-kata diacak per hari dan per waktu sholat (tetap sama selama hari itu)
 const adzanText=(day,k,n)=>{let h=2166136261;for(const ch of day)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;
   const r=()=>(h=Math.imul(h^h>>>15,0x2c1b3c6d)>>>0,h^=h>>>12,(h>>>0)/4294967296),p=[...ADZAN_TXT.keys()];
   for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
-  return ADZAN_TXT[p[PRAYERS.findIndex(x=>x[0]===k)]].replace('{s}',n)};
+  return (isID()?ADZAN_ID:ADZAN_TXT)[p[PRAYERS.findIndex(x=>x[0]===k)]].replace('{s}',n)};
 // pemberitahuan adzan: dicek tiap 5 detik (jam perangkat = zona waktu lokal), sekali per waktu sholat, tampil 10 detik
 const ADZAN_SHOW=10000,ADZAN_FADE=1500;let adzanOn=null;const adzanSeen=new Set(JSON.parse(sessionStorage.getItem('diary.adzanSeen')||'[]'));
 function adzanCheck(){if(!isMuslim())return;const now=new Date(),t=getTimes(now),day=dkey(now);
