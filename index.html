@@ -145,6 +145,53 @@ body.sidecol main{padding-left:max(72px,clamp(24px,5vw,72px))}
   backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);-webkit-mask-image:linear-gradient(to top,transparent 0%,#000 35%);mask-image:linear-gradient(to top,transparent 0%,#000 35%)}
 .nhead::before{top:calc(100% - var(--fs,43px) - 3px);height:153px}
 .nhead::after{z-index:-2;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);-webkit-mask-image:linear-gradient(to top,transparent 40%,#000 80%);mask-image:linear-gradient(to top,transparent 40%,#000 80%)}
+/* pemberitahuan adzan: gantiin tulisan judul page selama 10 detik, fade 1,5 detik */
+main h1{transition:opacity 1.5s ease}
+main h1.adzan-off{opacity:0}
+.adzan{position:absolute;display:flex;align-items:center;gap:10px;font:600 16px/1.3 var(--f);color:var(--ink);opacity:0;transition:opacity 1.5s ease;pointer-events:none}
+.adzan.show{opacity:1}.adzan .i{width:20px;height:20px;flex:none}
+.dupg{padding:8px;margin-bottom:12px;display:grid;gap:6px;max-width:720px}
+.dupi{display:flex;align-items:center;gap:12px;width:100%;padding:10px 12px;border:1.5px solid transparent;border-radius:14px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.dupi:hover{background:color-mix(in srgb,var(--ink) 5%,transparent)}.dupi.on{border-color:var(--ink)}
+.dupi .rchk{flex:none;opacity:.35}.dupi.on .rchk{opacity:1;background:var(--ink);color:var(--on);border-color:var(--ink)}.dupi.on .rchk svg{opacity:1}
+.dcv{width:46px;height:46px;border-radius:8px;overflow:hidden;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 8%,transparent)}.dcv img{width:100%;height:100%;object-fit:cover}
+.dtx{flex:1;min-width:0;display:grid;gap:2px}.dtx b{font-size:14px}.dtx small{font-size:12px;opacity:.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dtag{font:700 10px var(--f);letter-spacing:1px;text-transform:uppercase;opacity:.55;white-space:nowrap}
+.pdrop{margin-top:10px;border:1.8px dashed color-mix(in srgb,var(--ink) 35%,transparent);border-radius:18px;padding:22px 16px;display:grid;justify-items:center;gap:6px;text-align:center;cursor:pointer;transition:background .2s,border-color .2s}
+.pdrop .i{width:26px;height:26px}.pdrop b{font:800 14px var(--f)}.pdrop span{font-size:12px;opacity:.6;max-width:320px}
+.pdrop:hover,.pdrop.over{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.dzlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.dzi{display:grid;gap:6px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;align-content:start}.dzi:hover{border-color:var(--ink)}
+.dzi b{font:800 15px var(--f)}.dzi .muted{font-size:12.5px;line-height:1.45}.dzmeta{font:700 10px var(--f);letter-spacing:1px;text-transform:uppercase;opacity:.55;margin-top:4px}
+.dzar{font:500 22px/1.7 'Amiri','Scheherazade New','Noto Naskh Arabic','Geeza Pro',serif;text-align:right}.dzar.big{font-size:clamp(28px,4vw,40px);text-align:center}
+.dztap{width:100%;min-height:52vh;display:grid;place-content:center;justify-items:center;gap:10px;text-align:center;cursor:pointer;color:var(--ink);font:inherit;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.dztap b{font:800 17px var(--f);max-width:560px}.dztap .muted{max-width:520px;font-size:13px}
+.dzn{font:900 clamp(72px,14vw,130px)/1 var(--f);font-stretch:125%;margin-top:10px}.dzn.pop{animation:dzpop .18s ease}
+@keyframes dzpop{50%{transform:scale(1.08)}}
+.dzt{font:700 11px var(--f);letter-spacing:1px;text-transform:uppercase;opacity:.6}.dztap.full .dzt{color:#3f8a4a;opacity:1}
+.dzbar{width:min(320px,70vw);height:6px;border-radius:9px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden;margin-top:6px}.dzbar i{display:block;height:100%;background:var(--ink);transition:width .15s}.dztap.full .dzbar i{background:#3f8a4a}
+.pzgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.pzd{display:grid;gap:8px;padding:14px}.pzd.now{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}.pzd.ok{background:color-mix(in srgb,#3f8a4a 12%,var(--card,transparent))}.pzd.part{background:color-mix(in srgb,#d08a2e 14%,var(--card,transparent))}
+.pzh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.pzh b{font:800 14px var(--f)}.pzt{font-size:12px}
+.pzbtns{display:flex;gap:6px;align-items:center}.pz-wait{font-size:12px}
+.pzb{height:32px;min-width:32px;border-radius:999px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:700 11px var(--f);cursor:pointer;display:grid;place-items:center;padding:0 10px}.pzb .i{width:15px;height:15px}
+.pzb.on.ok{background:#3f8a4a;border-color:#3f8a4a;color:#fff}.pzb.part.on{background:#d08a2e;border-color:#d08a2e;color:#fff}
+.pzlist{padding:4px 16px}.pzr{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13.5px;flex-wrap:wrap}.pzr:last-child{border-bottom:0}
+.pzchips{display:flex;gap:6px}.pzc{height:28px;padding:0 10px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);font:700 11px var(--f);cursor:pointer}
+.pzc:disabled{opacity:.4;cursor:default}.pzc.ok{background:#3f8a4a;border-color:#3f8a4a;color:#fff}.pzc.part{background:#d08a2e;border-color:#d08a2e;color:#fff}
+.dzok{color:#3f8a4a;font-weight:700}.pzr>.i{width:15px;height:15px;color:#3f8a4a}
+.hadj{display:inline-flex;gap:6px;margin:6px 6px 6px 0;flex-wrap:wrap;vertical-align:middle}
+.dzi.own{border-style:dashed}
+.tgl{display:flex;align-items:center;gap:12px;cursor:pointer;text-transform:none;letter-spacing:0;font:600 14px var(--f);color:var(--ink);margin:4px 0 0}
+.tgl{position:relative}.tgl input{position:absolute;left:0;top:0;width:1px;height:1px;margin:0;opacity:0;pointer-events:none}.tsw{width:44px;height:26px;border-radius:99px;background:color-mix(in srgb,var(--ink) 22%,transparent);position:relative;flex:none;transition:background .2s}
+.tsw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--bg);transition:transform .2s cubic-bezier(.34,1.4,.64,1)}
+.tgl input:checked+.tsw{background:var(--ink)}.tgl input:checked+.tsw::after{transform:translateX(18px)}.tgl input:focus-visible+.tsw{outline:2px solid var(--ink);outline-offset:2px}
+.stabs>section{display:none}.stabs[data-on=profil]>[data-sec=profil],.stabs[data-on=tampilan]>[data-sec=tampilan],.stabs[data-on=app]>[data-sec=app],.stabs[data-on=data]>[data-sec=data]{display:block}
+.stabs>section>h2:first-child{margin-top:8px}
+.recent{max-width:560px}.recent h2{margin-top:4px}
+.rq{display:flex;align-items:center;gap:12px;width:100%;padding:12px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:600 14px var(--f);text-align:left;cursor:pointer}
+.rq .i{width:16px;height:16px;opacity:.55;flex:none}.rq:hover span{text-decoration:underline}
+.link.rclr{margin-top:14px;border:0;padding:0;height:auto;text-transform:none;letter-spacing:0;font:600 13px var(--f);color:var(--mut,inherit);opacity:.7;text-decoration:underline;text-underline-offset:3px}.link.rclr:hover{opacity:1}
 .ntip{position:fixed;z-index:7;transform:translate(-50%,4px);opacity:0;pointer-events:none;white-space:nowrap;
   background:var(--ink);color:var(--on);font:600 12px/1 var(--f);padding:6px 12px;border-radius:999px;transition:opacity .15s ease,transform .2s cubic-bezier(.34,1.56,.64,1)}
 .ntip.show{opacity:1;transform:translate(-50%,0)}
@@ -378,7 +425,7 @@ body.sidecol .wsbg{width:0}.wsbg{transition:opacity .8s,width .22s ease}
   <div class="who" id="who"></div></div>
   <ul id="nav"></ul>
   <div class="navsep"></div>
-  <div class="nav" data-id="sholat"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 3c2.5 2 4.5 3.2 4.5 6.5h-9C7.5 6.2 9.5 5 12 3z"/><path d="M4 21V11.5h16V21M2 21h20M10 21v-3.5a2 2 0 0 1 4 0V21M4 11.5V7M20 11.5V7M12 3V1.5"/></svg></span><span class="lbl">Sholat</span></div>
+  <div class="nav" data-id="sholat"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 3c2.5 2 4.5 3.2 4.5 6.5h-9C7.5 6.2 9.5 5 12 3z"/><path d="M4 21V11.5h16V21M2 21h20M10 21v-3.5a2 2 0 0 1 4 0V21M4 11.5V7M20 11.5V7M12 3V1.5"/></svg></span><span class="lbl">Pray</span></div>
   <div class="nav" data-id="finance"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M6 6l9-3 1.5 3"/></svg></span><span class="lbl">Finance</span></div>
   <div class="nav" data-id="motor"><span><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M8.5 16.5h6l2.5-6h-4"/><path d="M14 5h2.5l2 11.5"/><path d="M5.5 16.5L8 11h5"/></svg></span><span class="lbl">Motor</span></div>
   <div class="navfoot"><div class="nav" data-id="settings"><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="lbl">Settings</span></div></div>
@@ -387,7 +434,7 @@ body.sidecol .wsbg{width:0}.wsbg{transition:opacity .8s,width .22s ease}
 <main id="main"></main>
 <nav id="tabbar">
   <button class="tb" data-tab="diary"><svg class="i" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7.5h6M9 11h4"/></svg>Diary</button>
-  <button class="tb" data-tab="sholat"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c2.5 2 4.5 3.2 4.5 6.5h-9C7.5 6.2 9.5 5 12 3z"/><path d="M4 21V11.5h16V21M2 21h20M10 21v-3.5a2 2 0 0 1 4 0V21M4 11.5V7M20 11.5V7M12 3V1.5"/></svg>Sholat</button>
+  <button class="tb" data-tab="sholat"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c2.5 2 4.5 3.2 4.5 6.5h-9C7.5 6.2 9.5 5 12 3z"/><path d="M4 21V11.5h16V21M2 21h20M10 21v-3.5a2 2 0 0 1 4 0V21M4 11.5V7M20 11.5V7M12 3V1.5"/></svg>Pray</button>
   <button class="tb" data-tab="finance"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M6 6l9-3 1.5 3"/></svg>Finance</button>
   <button class="tb" data-tab="motor"><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M8.5 16.5h6l2.5-6h-4"/><path d="M14 5h2.5l2 11.5"/><path d="M5.5 16.5L8 11h5"/></svg>Motor</button>
   <button class="tb" data-tab="settings"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
@@ -400,6 +447,7 @@ const IC={"quick": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L
 Object.assign(IC,{
   clockf:'<circle cx="12" cy="12" r="9"/><path class="hole" d="M12 7v5l3 2"/>',
   bookmark:'<path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/>',
+  unsave:'<path d="M19 21l-7-5-7 5V5a2 2 0 012-2h10a2 2 0 012 2z"/><path d="M3 3l18 18"/>',
   mute:'<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M23 9l-6 6M17 9l6 6"/>',vol:'<path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"/>',
   up:'<path d="M6 15l6-6 6 6"/>',down:'<path d="M6 9l6 6 6-6"/>',
   undo:'<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>',
@@ -413,6 +461,9 @@ Object.assign(IC,{
   plus:'<path d="M12 5v14M5 12h14"/>',
   eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   eyeoff:'<path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-2.4 3.3M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6M3 3l18 18M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  imp:'<path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
+  tasbih:'<circle cx="12" cy="4.5" r="2"/><circle cx="6.5" cy="8" r="2"/><circle cx="17.5" cy="8" r="2"/><circle cx="5.5" cy="14" r="2"/><circle cx="18.5" cy="14" r="2"/><path d="M12 6.5v8M12 14.5l-2.5 6h5z"/>',
+  mic:'<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/>',
   bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
   search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/>',
   dawn:'<path d="M12 2v6M9 5l3-3 3 3M4.9 10.9l1.4 1.4M19.1 10.9l-1.4 1.4M2 18h20M6 18a6 6 0 0 1 12 0M5 22h14"/>',
@@ -430,8 +481,36 @@ const MEDIA={movies:{one:'movie',sq:false},series:{one:'series',sq:false},books:
 const blank={order:Object.keys(PAGES),quick:[],notes:[],courses:[],movies:[],series:[],books:[],songs:[],income:[],expense:[],motor:null,playlists:[],reminders:[],sholat:null,me:{name:'',kelas:''},theme:'system',page:'quick'};
 let S;try{S=Object.assign({},blank,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S={...blank}}
 S.order=S.order.filter(k=>k in PAGES);Object.keys(PAGES).forEach(k=>{if(!S.order.includes(k))S.order.push(k)});
-const ser=()=>JSON.stringify(S,(k,v)=>v&&typeof v==='object'&&v.enc&&v.lock===true?Object.fromEntries(Object.entries(v).filter(([kk])=>!['title','body','text'].includes(kk))):v);
-const save=()=>{try{localStorage.setItem(KEY,ser())}catch(e){toast('Penyimpanan penuh, coba cover yang lebih kecil')}};
+// ---------- gambar (cover, logo) disimpen di IndexedDB; di S cuma referensi "idb:<key>" biar localStorage (5 MB) gak penuh ----------
+const IMGF=['cover','logo'],IMGC=['books','movies','series','songs'],imgMap=new Map(),imgPend=new Set();
+let imgDbP=null;const imgDb=()=>imgDbP||=new Promise((res,rej)=>{const r=indexedDB.open('diary-img',1);r.onupgradeneeded=()=>r.result.createObjectStore('i');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function imgTx(mode,fn){const db=await imgDb();return new Promise((res,rej)=>{const tx=db.transaction('i',mode),rq=fn(tx.objectStore('i'));tx.oncomplete=()=>res(rq?.result);tx.onerror=()=>rej(tx.error)})}
+const im=x=>typeof x==='string'&&x.startsWith('idb:')?imgMap.get(x.slice(4))||'':S.offline&&/^https?:/.test(x||'')?'':x||'';
+// Offline Mode: semua koneksi ke luar (API, cover online, trailer) dimatiin; yang kesimpen di perangkat tetep jalan
+const net=()=>navigator.onLine&&!S.offline,offMsg=()=>S.offline?'Offline Mode lagi nyala, matiin di Settings':'Lagi offline';
+{const f0=window.fetch.bind(window);window.fetch=(u,o)=>{const url=typeof u==='string'?u:u?.url||'';
+  if(S.offline&&/^https?:/.test(url)&&new URL(url,location.href).origin!==location.origin)return Promise.reject(new TypeError('Offline Mode'));return f0(u,o)}}
+// JPEG/PNG tanpa transparansi dikompres ulang jadi WebP (lebih kecil sekitar 30%), dipake kalau emang lebih kecil
+async function toWebp(bl){if(!/jpe?g/.test(bl.type))return bl;try{const b=await createImageBitmap(bl),c=document.createElement('canvas');c.width=b.width;c.height=b.height;c.getContext('2d').drawImage(b,0,0);
+  const w=await new Promise(r=>c.toBlob(r,'image/webp',.82));return w&&w.type==='image/webp'&&w.size<bl.size?w:bl}catch(_){return bl}}
+async function imgPut(key,dataUrl){try{const bl=await toWebp(await (await fetch(dataUrl)).blob());await imgTx('readwrite',st=>st.put(bl,key));imgPend.delete(key);save()}catch(_){}}
+function stashImgs(){let n=0;for(const c of IMGC)for(const it of S[c]||[])for(const f of IMGF){const v=it[f];
+    if(typeof v==='string'&&v.startsWith('data:')){const key=uid()+n;imgMap.set(key,v);imgPend.add(key);it[f]='idb:'+key;imgPut(key,v);n++}}return n}
+// selama gambar belum beres masuk IndexedDB, localStorage tetep nyimpen versi aslinya biar gak ada yang ilang
+const ser=()=>{stashImgs();return JSON.stringify(S,(k,v)=>typeof v==='string'?(v.startsWith('idb:')&&imgPend.has(v.slice(4))?imgMap.get(v.slice(4)):v)
+  :v&&typeof v==='object'&&v.enc&&v.lock===true?Object.fromEntries(Object.entries(v).filter(([kk])=>!['title','body','text'].includes(kk))):v)};
+const save=()=>{try{localStorage.setItem(KEY,ser())}catch(e){toast('Penyimpanan penuh, coba hapus beberapa data')}};
+async function imgBoot(){try{navigator.storage?.persist?.();
+    const keys=await imgTx('readonly',st=>st.getAllKeys()),vals=await imgTx('readonly',st=>st.getAll());keys.forEach((k,i)=>imgMap.set(k,URL.createObjectURL(vals[i])));
+    if(stashImgs())save(); // migrasi cover lama (dataURL) sekali jalan
+    const used=new Set();for(const c of IMGC)for(const it of S[c]||[])for(const f of IMGF)if(typeof it[f]==='string'&&it[f].startsWith('idb:'))used.add(it[f].slice(4));
+    const orphan=keys.filter(k=>!used.has(k));if(orphan.length)imgTx('readwrite',st=>{orphan.forEach(k=>st.delete(k))}).catch(()=>{})}catch(_){}}
+// backup: referensi idb diganti gambar aslinya biar file backup lengkap
+async function serFull(){const o=JSON.parse(ser());for(const c of IMGC)for(const it of o[c]||[])for(const f of IMGF){const v=it[f];if(typeof v==='string'&&v.startsWith('idb:')){
+    try{const bl=await imgTx('readonly',st=>st.get(v.slice(4)));it[f]=bl?await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(bl)}):''}catch(_){it[f]=''}}}
+  return JSON.stringify(o)}
+async function storStat(){const ls=(localStorage.getItem(KEY)||'').length*2;let n=0,sz=0;try{const v=await imgTx('readonly',st=>st.getAll());n=v.length;sz=v.reduce((t,b)=>t+b.size,0)}catch(_){}
+  const mb=x=>(x/1048576).toLocaleString('id-ID',{maximumFractionDigits:x<1048576?2:1});return`Data teks ${mb(ls)} MB dari sekitar 5 MB · Gambar ${mb(sz)} MB (${n} cover)`}
 const todayStr=()=>{const d=new Date();return new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -463,7 +542,7 @@ $('#nav').addEventListener('dragover',e=>{e.preventDefault();document.querySelec
 $('#nav').addEventListener('dragend',()=>renderNav());
 $('#nav').addEventListener('drop',e=>{e.preventDefault();const to=e.target.closest('.nav')?.dataset.id;if(to&&dragId&&to!==dragId){const o=S.order.filter(x=>x!==dragId);o.splice(o.indexOf(to)+(S.order.indexOf(dragId)<S.order.indexOf(to)?1:0),0,dragId);S.order=o;save()}renderNav()});
 document.querySelector('aside').addEventListener('click',e=>{const n=e.target.closest('.nav');if(n)go(n.dataset.id)});
-function go(p){wbgOff();if(p===S.page&&M.__wclose&&M.querySelector('.wpage'))return M.__wclose();if(S.page==='quick'&&p!=='quick')qDraft=null;if(p!==S.page&&(p==='movies'||p==='series'))delete tab[p];S.page=p;save();renderNav();render();M.scrollTop=0;scrollTo(0,0)}
+function go(p){wbgOff();if(p===S.page&&M.__wclose&&M.querySelector('.wpage'))return M.__wclose();if(S.page==='quick'&&p!=='quick')qDraft=null;if(p!==S.page&&(p==='movies'||p==='series'||p==='books'))delete tab[p];S.page=p;save();renderNav();render();M.scrollTop=0;scrollTo(0,0)}
 function toggleSide(){S.sideCol=!S.sideCol;save();applySide()}
 function applySide(){document.body.classList.toggle('sidecol',!!S.sideCol)}
 addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key==='\\'){e.preventDefault();toggleSide()}});
@@ -491,7 +570,12 @@ function openSearch(){srch.open[SK()]=true;srch.anim=true;render();srch.anim=fal
 function closeSearch(){const k=SK(),b=document.querySelector('.sbar');
   const done=()=>{if(!srch.open[k])return;srch.open[k]=false;srch.q[k]='';if(k==='notes')KEYS.clear();render();const t=$('#sbtn');if(t)t.classList.add('pop')};
   if(b&&!b.classList.contains('shrink')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){b.classList.add('shrink');setTimeout(done,330)}else done()}
-function typeSearch(i){srch.q[SK()]=i.value;findIdx=0;render();focusSearch();if(SK()==='notes'){clearTimeout(decT);decT=setTimeout(unlockBySearch,250)}}
+// riwayat pencarian per page entertainment
+function addRecent(k,q){q=(q||'').trim();if(q.length<2)return;S.recent=S.recent||{};const l=(S.recent[k]||[]).filter(x=>x.toLowerCase()!==q.toLowerCase());l.unshift(q);S.recent[k]=l.slice(0,10);save()}
+function recentBox(k){const l=(S.recent||{})[k]||[];if(!l.length)return'<div class="empty pe">Belum ada pencarian terakhir.</div>';
+  return`<div class="recent"><h2>Pencarian terakhir</h2>${l.map(q=>`<button class="rq" data-rq="${esc(q)}">${ic('clock')}<span>${esc(q)}</span></button>`).join('')}<button class="link rclr" id="rclr">Hapus riwayat pencarian</button></div>`}
+let recT=0;
+function typeSearch(i){srch.q[SK()]=i.value;if(ENT.includes(SK())){const k=SK(),v=i.value;clearTimeout(recT);recT=setTimeout(()=>addRecent(k,v),1200)}findIdx=0;render();focusSearch();if(SK()==='notes'){clearTimeout(decT);decT=setTimeout(unlockBySearch,250)}}
 let hubEdit=false;
 function pHub(){
   const cnt=k=>k==='courses'?S.courses.reduce((t,c)=>t+c.tasks.filter(x=>!x.done).length,0)+' tugas':S[k].length||'';
@@ -629,7 +713,7 @@ M.addEventListener('scroll',headScroll,{passive:true});
 function stickHead(){if(M.querySelector(':scope>.nhead,:scope>.wpage'))return;const h=M.querySelector(':scope>h1');if(!h)return;
   const w=document.createElement('div');w.className='nhead';const start=h.previousElementSibling?.matches('.back,.mhead')?h.previousElementSibling:h;
   const nx=h.nextElementSibling,end=nx&&nx.matches('.row')?nx:h;M.insertBefore(w,start);let n=start;while(n){const nn=n.nextSibling;w.append(n);if(n===end)break;n=nn}
-  if(end.matches('.row'))end.style.marginBottom=end.style.marginBottom||'18px';headScroll()}
+  if(end.matches('.row'))end.style.marginBottom=end.style.marginBottom||'18px';headScroll();window.adzanApply&&adzanApply()}
 {const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(M,'innerHTML',{get(){return d.get.call(this)},set(v){d.set.call(this,v);stickHead()}})} // langsung (sinkron) biar fokus input gak ilangaddEventListener('scroll',headScroll,{passive:true});new ResizeObserver(()=>placeTools()).observe(M);
 function wireRich(ed){if(!ed)return;const tb=$('#ntools');placeTools();setTimeout(placeTools,260);
   // riwayat undo/redo sendiri per note, biar tombolnya tau kapan bisa dipake
@@ -796,23 +880,30 @@ function pCourses(){
 const tab={};
 function stars(n){return n?'<span class="stars">'+ic('star','fill').repeat(n)+'</span>':''}
 function sub(k,it){return k==='songs'?esc(it.artist||''):k==='books'?esc(it.author||it.year||''):esc([it.year,it.watched&&fmt(it.watched)].filter(Boolean).join(' · '))}
-function pMedia(k){
-  const t=tab[k]||'history';if(t==='playlist')return pPlaylists();
-  const isW=(k==='movies'||k==='series'),list=S[k].filter(x=>(t==='fav'?x.fav:t==='watch'?x.wl:!(isW&&x.wl))&&hit(x.title,x.author,x.artist,x.album,x.year,x.note)).sort((a,b)=>b.at-a.at);
-  M.innerHTML=head(k==='books'?'Udah dibaca':k==='songs'?'Koleksi lagu':'Udah ditonton',PAGES[k][1])+`<div class="row">${isW?`<button class="opt ${t==='watch'?'on':''}" data-tab="watch">${ic('bookmark',t==='watch'?'fill':'')} Watchlist</button>`:''}<button class="opt ${t==='history'?'on':''}" data-tab="history">${isW?ic(t==='history'?'clockf':'clock',t==='history'?'fill':'')+' Watch History':'History'}</button><button class="opt ${t==='fav'?'on':''}" data-tab="fav">${ic('star',t==='fav'?'fill':'')} Favorite</button>${k==='songs'?`<button class="opt" data-tab="playlist">${ic('list')} Playlist</button>`:''}<button class="btn rnd" id="madd" style="margin-left:auto" title="Tambah ${MEDIA[k].one}">${ic('plus')}</button>${sbox()}</div>
-  <div class="mgrid">${list.map(it=>`<div class="mi" data-id="${it.id}"><div class="cover ${MEDIA[k].sq?'sq':''}">${it.cover?`<img src="${it.cover}" alt="">`:esc(it.title)}<button class="fav ${it.fav?'on':''}" data-fav title="Favorite">${ic('star',it.fav?'fill':'')}</button></div><b>${esc(it.title)}</b><span>${sub(k,it)}</span></div>`).join('')}</div>
-  ${list.length?'':`<div class="empty pe">${t==='watch'?'Watchlist masih kosong. Tambahin film yang pengen lo tonton.':t==='fav'?'Belum ada favorite. Hover cover terus klik bintangnya.':'Masih kosong.'}</div>`}`;
-  M.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab[k]=b.dataset.tab;pMedia(k)});
-  $('#madd').onclick=()=>form(k);
+// tab Songs: Songs, Podcast, Playlist, Favorite
+function songTabs(t){return[['history','music','Songs'],['pod','mic','Podcast'],['playlist','list','Playlist'],['fav','star','Favorite']].map(([v,i,l])=>`<button class="opt ${t===v?'on':''}" data-tab="${v}">${ic(i,t===v&&v==='fav'?'fill':'')} ${l}</button>`).join('')}
+function pMedia(k){if(k==='songs'&&dupRev)return pDup();
+  const sOn=!!srch.open[k],sQ=sOn&&Q();
+  const t=sOn?'':tab[k]||'history';if(t==='playlist')return pPlaylists();
+  const isW=(k==='movies'||k==='series'),hasWL=isW||k==='books',list=(sOn&&!sQ)?[]:S[k].filter(x=>(sOn||(t==='fav'?x.fav:t==='watch'?x.wl:t==='pod'?x.pod:!(hasWL&&x.wl)&&!(k==='songs'&&x.pod)))&&hit(x.title,x.author,x.artist,x.album,x.year,x.note)).sort((a,b)=>b.at-a.at);
+  M.innerHTML=head(k==='books'?'Udah dibaca':k==='songs'?'Koleksi lagu':'Udah ditonton',PAGES[k][1])+`<div class="row">${hasWL?`<button class="opt ${t==='watch'?'on':''}" data-tab="watch">${ic('bookmark',t==='watch'?'fill':'')} ${isW?'Watchlist':'To Be Read'}</button>`:''}${k==='songs'?songTabs(t):`<button class="opt ${t==='history'?'on':''}" data-tab="history">${ic(t==='history'?'clockf':'clock',t==='history'?'fill':'')+(isW?' Watch History':' Read')}</button><button class="opt ${t==='fav'?'on':''}" data-tab="fav">${ic('star',t==='fav'?'fill':'')} Favorite</button>`}${k==='songs'?`<button class="icbtn" id="mimp" style="margin-left:auto" title="Import lagu">${ic('imp')}</button>`:''}<button class="btn rnd" id="madd" style="${k==='songs'?'':'margin-left:auto'}" title="Tambah ${MEDIA[k].one}">${ic('plus')}</button>${sbox()}</div>
+  <div class="mgrid">${list.map(it=>`<div class="mi" data-id="${it.id}"><div class="cover ${MEDIA[k].sq?'sq':''}">${im(it.cover)?`<img src="${im(it.cover)}" alt="">`:esc(it.title)}<button class="fav ${it.fav?'on':''}" data-fav title="Favorite">${ic('star',it.fav?'fill':'')}</button></div><b>${esc(it.title)}</b><span>${sub(k,it)}</span></div>`).join('')}</div>
+  ${sOn&&!sQ?recentBox(k):sOn?(list.length?'':'<div class="empty pe" id="snone">Gak ada yang cocok di koleksi kamu.</div>'):list.length?'':`<div class="empty pe">${t==='watch'?(isW?'Watchlist masih kosong. Tambahin film yang pengen lo tonton.':'To Be Read masih kosong. Tambahin buku yang pengen lo baca.'):t==='pod'?'Belum ada podcast. Tambahin podcast yang lo dengerin.':t==='fav'?'Belum ada favorite. Hover cover terus klik bintangnya.':'Masih kosong.'}</div>`}`;
+  M.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab[k]=b.dataset.tab;if(srch.open[k]){srch.open[k]=false;srch.q[k]=''}curPl=null;render()});
+  $('#madd').onclick=()=>form(k);$('#mimp')?.addEventListener('click',importMenu);
+  M.querySelectorAll('[data-rq]').forEach(b=>b.onclick=()=>{srch.q[k]=b.dataset.rq;addRecent(k,b.dataset.rq);render();focusSearch()});
+  $('#rclr')?.addEventListener('click',()=>{S.recent[k]=[];save();render();focusSearch()});
   M.querySelectorAll('.mi').forEach(el=>{const it=S[k].find(x=>x.id===el.dataset.id);
     el.onclick=e=>{if(e.target.closest('[data-fav]')){it.fav=!it.fav;save();pMedia(k);return}detail(k,it)}});
   if(k==='movies'||k==='series')tmdbPage(k);
+  if(k==='books'){gbPage();fixCovers()}
+  if(k==='songs')itPage();
 }
 let curPl=null;
-function plCover(pl){const cv=pl.songs.map(id=>S.songs.find(x=>x.id===id)?.cover).filter(Boolean).slice(0,4);
+function plCover(pl){const cv=pl.songs.map(id=>im(S.songs.find(x=>x.id===id)?.cover)).filter(Boolean).slice(0,4);
   return cv.length>=4?`<div style="position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr">${cv.map(c=>`<img src="${c}" style="position:static;width:100%;height:100%;object-fit:cover">`).join('')}</div>`:cv.length?`<img src="${cv[0]}">`:ic('list','big')}
 function pPlaylists(){
-  const tabs=`<div class="row"><button class="opt" data-tab="history">History</button><button class="opt" data-tab="fav">${ic('star')} Favorite</button><button class="opt on" data-tab="playlist">${ic('list')} Playlist</button>`;
+  const tabs=`<div class="row">${songTabs('playlist')}`;
   const pl=S.playlists.find(x=>x.id===curPl);
   if(!pl){curPl=null;
     M.innerHTML=head('Koleksi lagu','Songs')+tabs+`<button class="btn rnd" id="pnew" style="margin-left:auto" title="Playlist baru">${ic('plus')}</button>${sbox()}</div>
@@ -825,7 +916,7 @@ function pPlaylists(){
   }else{
     const songs=pl.songs.map(id=>S.songs.find(x=>x.id===id)).filter(Boolean).filter(x=>hit(x.title,x.artist,x.album));
     M.innerHTML=head('Playlist',pl.name)+tabs+`<span style="margin-left:auto"></span>${sbox()}</div><div class="row" style="margin-top:14px"><button class="ghost" id="pback">${ic('left')} Semua playlist</button><button class="btn rnd" id="padd" title="Tambah lagu">${ic('plus')}</button><button class="link" id="pren">Rename</button><button class="link" id="pdel">Hapus playlist</button></div>
-    <div class="card" style="margin-top:18px">${songs.map((it,i)=>`<div class="task" data-id="${it.id}"><span class="muted" style="width:18px">${i+1}</span><div class="cover sq" style="width:44px;padding:0;border-radius:8px;font-size:9px;flex:none">${it.cover?`<img src="${it.cover}">`:ic('music')}</div><span class="tt"><b>${esc(it.title)}</b><br><span class="muted">${esc(it.artist||'')}</span></span>
+    <div class="card" style="margin-top:18px">${songs.map((it,i)=>`<div class="task" data-id="${it.id}"><span class="muted" style="width:18px">${i+1}</span><div class="cover sq" style="width:44px;padding:0;border-radius:8px;font-size:9px;flex:none">${im(it.cover)?`<img src="${im(it.cover)}">`:ic('music')}</div><span class="tt"><b>${esc(it.title)}</b><br><span class="muted">${esc(it.artist||'')}</span></span>
       <span style="margin-left:auto;display:flex;gap:6px"><button class="link" data-mv="-1" ${i?'':'disabled'}>${ic('up')}</button><button class="link" data-mv="1" ${i<songs.length-1?'':'disabled'}>${ic('down')}</button><button class="link" data-rm>Keluarin</button></span></div>`).join('')||'<div class="empty" style="padding:10px 0">Playlist masih kosong.</div>'}</div>`;
     $('#pback').onclick=()=>{curPl=null;pPlaylists()};
     $('#pdel').onclick=()=>{if(confirm(`Hapus playlist ${pl.name}? Lagunya tetep ada di koleksi.`)){S.playlists=S.playlists.filter(x=>x!==pl);curPl=null;save();pPlaylists()}};
@@ -845,14 +936,17 @@ function modal(html){const m=document.createElement('div');m.className='modal';m
   const esck=e=>{if(e.key==='Escape'){m.remove();removeEventListener('keydown',esck)}};addEventListener('keydown',esck);return m}
 function shrink(file){return new Promise(r=>{const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const w=360,h=Math.round(im.height*w/im.width),c=document.createElement('canvas');c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);r(c.toDataURL('image/jpeg',.82))};im.src=fr.result};fr.readAsDataURL(file)})}
 function form(k,it,preset){
-  const e=it||{},isW=k==='movies'||k==='series';
+  const e=it||{},isW=k==='movies'||k==='series',isPod=k==='songs'&&(it?it.pod:preset?preset.pod:tab.songs==='pod');
   const extra=k==='books'?`<div class="grid2"><div><label>Penulis</label><input name="author" value="${esc(e.author)}"></div><div><label>Tahun</label><input name="year" value="${esc(e.year)}"></div></div>
     <label>File path buku</label><input name="path" value="${esc(e.path)}" placeholder="/Users/kamu/Books/judul.pdf"><div class="muted" style="margin-top:6px">Tip: di Finder, klik kanan file sambil tahan Option, pilih "Copy as Pathname".</div>`
-   :k==='songs'?`<div class="grid2"><div><label>Artis</label><input name="artist" value="${esc(e.artist)}"></div><div><label>Album</label><input name="album" value="${esc(e.album)}"></div></div>`
+   :k==='songs'?(isPod?`<label>Host</label><input name="artist" value="${esc(e.artist)}">`:`<div class="grid2"><div><label>Artis</label><input name="artist" value="${esc(e.artist)}"></div><div><label>Album</label><input name="album" value="${esc(e.album)}"></div></div>`)
    :`<div class="grid2"><div><label>Tahun</label><input name="year" value="${esc(e.year)}"></div><div><label>Ditonton tanggal</label><input type="date" name="watched" value="${esc(e.watched)}"></div></div>
     <label>Link trailer YouTube (opsional)</label><input name="trailer" value="${esc(e.trailer)}" placeholder="https://youtu.be/...">`;
   const m=modal(`<h1>${it?esc(e.title):'Baru'}</h1>
     ${isW&&!it?`<label>Cari di TMDB</label><input name="tq" placeholder="${S.tmdb?'Ketik judul, misal Interstellar':'Isi API key TMDB dulu di Settings'}" ${S.tmdb?'':'disabled'} autocomplete="off"><div class="tres" id="tres"></div>`:''}
+    ${k==='songs'&&!it?`<label>${isPod?'Cari podcast':'Cari lagu'}</label><input name="sq2" placeholder="${isPod?'Ketik nama podcast, misal Rapot':'Ketik judul atau artis, misal Evaluasi Hindia'}" autocomplete="off"><div class="tres" id="sres"></div>`:''}
+    ${k==='books'&&!it?`<div class="pdrop" id="pdrop">${ic('imp')}<b>Drop file PDF di sini</b><span>atau klik buat pilih, bisa banyak sekaligus. Judul, penulis, dan cover diisi otomatis${S.bookDir?'':'. Isi Folder buku di Settings biar tombol Buka buku jalan'}.</span><input type="file" accept="application/pdf,.pdf" multiple hidden></div>`:''}
+    ${k==='books'&&!it?`<label>Cari di Open Library</label><input name="gq" placeholder="Ketik judul atau penulis, misal Laskar Pelangi" autocomplete="off"><div class="tres" id="gres"></div>`:''}
     <label>Judul</label><input name="title" value="${esc(e.title)}" required>${extra}
     <div class="grid2"><div><label>Rating</label><select name="rating">${[0,1,2,3,4,5].map(n=>`<option value="${n}" ${+e.rating===n?'selected':''}>${n?n+' bintang':'Belum dinilai'}</option>`).join('')}</select></div>
     <div><label>Cover</label><input type="file" name="cover" accept="image/*"></div></div>
@@ -860,19 +954,25 @@ function form(k,it,preset){
     <div class="row" style="margin-top:20px"><button class="btn" data-save>Simpan</button><button class="ghost" data-cancel>Batal</button>${it&&isW?`<button class="icbtn" data-del title="Hapus" style="margin-left:auto">${ic('trash')}</button>`:''}</div>`);
   const v=n=>m.querySelector(`[name=${n}]`)?.value.trim()??'';
   m.querySelector('[data-cancel]').onclick=()=>m.remove();
-  m.querySelector('[data-del]')?.addEventListener('click',()=>{if(confirm(`Hapus ${it.title}?`)){S[k]=S[k].filter(x=>x!==it);save();m.remove();pMedia(k)}});
+  m.querySelector('[data-del]')?.addEventListener('click',()=>{if(confirm(`Hapus ${it.title}?`)){S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);save();m.remove();pMedia(k)}});
   m.querySelector('[data-save]').onclick=async()=>{if(!v('title'))return m.querySelector('[name=title]').focus();
-    const o=it||{id:uid(),at:Date.now(),fav:false,...(tab[k]==='watch'&&(k==='movies'||k==='series')?{wl:true}:{})};['title','author','year','path','artist','album','watched','trailer','note'].forEach(n=>{if(m.querySelector(`[name=${n}]`))o[n]=v(n)});
+    if(m.__song?.ready){const sb=m.querySelector('[data-save]');sb.textContent='Ngambil cover...';sb.disabled=true;await Promise.race([m.__song.ready,new Promise(r=>setTimeout(r,15000))])}
+    if(m.__gb?.ready){const sb=m.querySelector('[data-save]');sb.textContent='Ngambil data...';sb.disabled=true;await Promise.race([m.__gb.ready,new Promise(r=>setTimeout(r,15000))])}
+    const o=it||{id:uid(),at:Date.now(),fav:false,...(k!=='songs'?{wl:true}:{})};['title','author','year','path','artist','album','watched','trailer','note'].forEach(n=>{if(m.querySelector(`[name=${n}]`))o[n]=v(n)});
     o.rating=+v('rating');const f=m.querySelector('[name=cover]').files[0];if(f)o.cover=await shrink(f);else if(m.__pick?.cover&&!o.cover)o.cover=m.__pick.cover;
+    if(m.__gb){o.olKey=m.__gb.id;o.ebook=m.__gb.ebook;o.ia=m.__gb.ia;if(m.__gb.rating)o.gbRating=m.__gb.rating;if(m.__gb.pages)o.pages=m.__gb.pages;if(!f&&!o.cover&&m.__gb.cover)o.cover=m.__gb.cover}
+    if(k==='songs'&&!it&&isPod)o.pod=true;
+    if(m.__song){o.itunesId=m.__song.id;o.appleUrl=m.__song.url;if(m.__song.year&&!o.year)o.year=m.__song.year;if(!f&&!o.cover&&m.__song.cover)o.cover=m.__song.cover}
     if(m.__pick){o.tmdbId=m.__pick.id;o.tmdbRating=m.__pick.rating;o.tmdbVotes=m.__pick.votes}
-    if(!it)S[k].push(o);save();m.remove();M.querySelector('.wpage')&&it?watchDetail(k,it):pMedia(k)};
+    if(!it&&k==='songs'){const ex=S.songs.filter(e=>songSim(e,o));if(ex.length){m.remove();tab.songs=o.pod?'pod':'history';dupRev={src:'manual',fresh:[],total:1,groups:[{items:[...ex.map(e=>({o:e,isNew:false,sel:true})),{o,isNew:true,sel:true}]}]};pMedia('songs');return}}
+    if(!it){S[k].push(o);if(k==='songs')tab.songs=o.pod?'pod':'history';if(k!=='songs'){tab[k]='watch';if(!M.querySelector('.wpage'))toast(k==='books'?'Masuk ke To Be Read':'Masuk ke Watchlist')}}save();m.remove();M.querySelector('.wpage')&&it?watchDetail(k,it):pMedia(k)};
   const tq=m.querySelector('[name=tq]');
   if(tq){tq.focus();let tm=0;const box=m.querySelector('#tres'),kind=k==='movies'?'movie':'tv';
     tq.oninput=()=>{clearTimeout(tm);const q=tq.value.trim();if(!q){box.innerHTML='';return}
       tm=setTimeout(async()=>{try{const d=await tmdb(`/search/${kind}`,{query:q,language:'id-ID'});
         box.innerHTML=(d.results||[]).slice(0,6).map((x,i)=>`<button class="tr" data-i="${i}">${x.poster_path?`<img src="https://image.tmdb.org/t/p/w92${x.poster_path}" alt="">`:'<span class="np"></span>'}<span><b>${esc(x.title||x.name)}</b><span class="muted">${esc((x.release_date||x.first_air_date||'').slice(0,4))} · ${ic('star','fill')} ${(x.vote_average||0).toFixed(1)}</span></span></button>`).join('')||'<div class="muted">Gak ketemu.</div>';
         box.querySelectorAll('.tr').forEach(b=>b.onclick=()=>choose(d.results[+b.dataset.i]))}
-        catch(err){box.innerHTML=`<div class="muted">${navigator.onLine?'Gagal nyambung ke TMDB, cek API key di Settings.':'Lagi offline.'}</div>`}},350)}
+        catch(err){box.innerHTML=`<div class="muted">${net()?'Gagal nyambung ke TMDB, cek API key di Settings.':'Lagi offline.'}</div>`}},350)}
     var choose=async x=>{box.innerHTML='<div class="muted">Ngambil detail...</div>';
           const set=(n,val)=>{const el=m.querySelector(`[name=${n}]`);if(el&&val)el.value=val};
           set('title',x.title||x.name);set('year',(x.release_date||x.first_air_date||'').slice(0,4));
@@ -882,8 +982,102 @@ function form(k,it,preset){
           if(x.poster_path)try{const bl=await (await fetch(`https://image.tmdb.org/t/p/w342${x.poster_path}`)).blob();pick.cover=await shrink(bl)}catch(_){}
           m.__pick=pick;box.innerHTML=`<div class="muted">Diisi dari TMDB. Rating TMDB ${(x.vote_average||0).toFixed(1)}/10.</div>`};
     if(preset){tq.value=preset.title||preset.name;choose(preset)}}
+  else if(m.querySelector('[name=sq2]')){const sq=m.querySelector('[name=sq2]'),box=m.querySelector('#sres');let tm=0,res=[];sq.focus();
+    const set=(n,val)=>{const el=m.querySelector(`[name=${n}]`);if(el&&val)el.value=val};
+    sq.oninput=()=>{clearTimeout(tm);const q=sq.value.trim();if(!q){box.innerHTML='';return}
+      tm=setTimeout(async()=>{try{res=await itunes(q,isPod);
+        box.innerHTML=res.map((x,i)=>`<button class="tr" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="" style="aspect-ratio:1;object-fit:cover">`:'<span class="np"></span>'}<span><b>${esc(x.title)}</b><span class="muted">${esc([x.artist,x.album,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('')||'<div class="muted">Gak ketemu.</div>';
+        box.querySelectorAll('.tr').forEach(b=>b.onclick=()=>choose(res[+b.dataset.i]))}
+        catch(_){box.innerHTML=`<div class="muted">${net()?'Gagal nyambung ke iTunes, coba lagi.':'Lagi offline.'}</div>`}},350)};
+    const choose=async x=>{set('title',x.title);set('artist',x.artist);set('album',x.album);
+      const sg={id:x.id,url:x.url,year:x.year};m.__song=sg;box.innerHTML='<div class="muted">Ngambil cover...</div>';
+      sg.ready=x.img?fetch(x.img.replace('100x100bb','600x600bb')).then(r=>r.blob()).then(shrink).then(c=>{sg.cover=c}).catch(()=>{}):Promise.resolve();
+      await sg.ready;if(m.__song===sg)box.innerHTML='<div class="muted">Diisi dari iTunes.</div>'};
+    if(preset){sq.value=preset.title;choose(preset)}}
+  const pd=m.querySelector('#pdrop');
+  if(pd){const fi=pd.querySelector('input'),take=fl=>{const pdfs=[...fl].filter(f=>f.type==='application/pdf'||/\.pdf$/i.test(f.name));
+      if(!pdfs.length)return toast('Cuma bisa file PDF');if(pdfs.length<fl.length)toast(`${fl.length-pdfs.length} file bukan PDF, dilewati`);m.remove();importPDFs(pdfs)};
+    pd.onclick=()=>fi.click();fi.onchange=()=>take(fi.files);
+    pd.ondragover=e=>{e.preventDefault();pd.classList.add('over')};pd.ondragleave=()=>pd.classList.remove('over');
+    pd.ondrop=e=>{e.preventDefault();pd.classList.remove('over');take(e.dataTransfer.files)};
+    // drop di mana aja di form juga diterima
+    m.addEventListener('dragover',e=>{e.preventDefault();pd.classList.add('over')});m.addEventListener('drop',e=>{if(e.target.closest('#pdrop'))return;e.preventDefault();take(e.dataTransfer.files)})}
+  if(false){}
+  else if(m.querySelector('[name=gq]')){const gq=m.querySelector('[name=gq]'),box=m.querySelector('#gres');let tm=0;gq.focus();
+    const set=(n,val)=>{const el=m.querySelector(`[name=${n}]`);if(el&&val)el.value=val};
+    const choose=async x=>{set('title',x.title);set('author',x.author);set('year',x.year);
+      // data Open Library langsung ditempel; deskripsi dan cover bisa makan beberapa detik, jadi tombol Simpan nungguin promise-nya
+      const gb={id:x.id,rating:x.rating,pages:x.pages,ebook:x.ebook,ia:x.ia};m.__gb=gb;box.innerHTML='<div class="muted">Ngambil deskripsi dan cover...</div>';
+      const descP=v('note')?Promise.resolve():olDesc(x.id).then(ds=>{if(ds&&!v('note'))set('note',ds)});
+      const coverP=x.img?gbCover(x.img).then(c=>{gb.cover=c}):Promise.resolve();
+      gb.ready=Promise.all([descP,coverP]);await gb.ready;if(m.__gb===gb)box.innerHTML=`<div class="muted">Diisi dari Open Library${x.rating?`. Rating ${x.rating}/5`:''}.</div>`};
+    gq.oninput=()=>{clearTimeout(tm);const q=gq.value.trim();if(!q){box.innerHTML='';return}
+      tm=setTimeout(async()=>{try{const res=await gbooks(q);
+        box.innerHTML=res.slice(0,6).map((x,i)=>`<button class="tr" data-i="${i}">${x.img?`<img src="${esc(x.img)}" alt="">`:'<span class="np"></span>'}<span><b>${esc(x.title)}</b><span class="muted">${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></span></button>`).join('')||'<div class="muted">Gak ketemu.</div>';
+        box.querySelectorAll('.tr').forEach(b=>b.onclick=()=>choose(res[+b.dataset.i]))}
+        catch(err){box.innerHTML=`<div class="muted">${gbErr(err)}</div>`}},350)};
+    if(preset){gq.value=preset.title;choose(preset)}}
   else m.querySelector('[name=title]').focus();
 }
+const gcache={};let gpT=0;
+// Open Library: gratis, tanpa API key
+const gbErr=e=>!net()?'Lagi offline.':'Gagal nyambung ke Open Library, coba lagi bentar.';
+async function gbooks(q){if(gcache[q])return gcache[q];const u=new URL('https://openlibrary.org/search.json');
+  u.searchParams.set('q',q);u.searchParams.set('limit','20');u.searchParams.set('fields','key,title,subtitle,author_name,first_publish_year,cover_i,number_of_pages_median,ratings_average,ebook_access,ia');
+  const r=await fetch(u);if(!r.ok)throw new Error(r.status);const d=await r.json();
+  return gcache[q]=(d.docs||[]).map(x=>({id:x.key,title:x.title+(x.subtitle?': '+x.subtitle:''),author:(x.author_name||[]).slice(0,3).join(', '),year:x.first_publish_year?String(x.first_publish_year):'',
+    rating:x.ratings_average?Math.round(x.ratings_average*10)/10:0,pages:x.number_of_pages_median||0,ebook:x.ebook_access||'',ia:(x.ia||[])[0]||'',img:x.cover_i?`https://covers.openlibrary.org/b/id/${x.cover_i}-M.jpg`:''}))}
+// deskripsi gak ada di hasil search, diambil dari data work-nya
+async function olDesc(key){try{const d=await (await fetch(`https://openlibrary.org${key}.json`)).json();const t=typeof d.description==='string'?d.description:d.description?.value||'';return t.replace(/\r/g,'').split(/\n-{3,}|\(\[source\]/)[0].trim()}catch(_){return''}}
+async function gbCover(src){try{const bl=await (await fetch(src.replace('-M.jpg','-L.jpg'))).blob();if(!bl.type.startsWith('image'))throw 0;return await shrink(bl)}catch(_){return src}}
+// buku dari Open Library yang kesimpen tanpa cover (misal Simpan dipencet sebelum cover kelar): ambil ulang di belakang
+const coverTried=new Set();
+// buku tanpa ID Open Library: dicari pake judul + penulis, cuma dipake kalau judulnya sama persis dan penulisnya cocok
+const norm=t=>String(t||'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+async function olCoverId(it){if(it.olKey){const d=await (await fetch(`https://openlibrary.org${it.olKey}.json`)).json();return(d.covers||[]).find(c=>c>0)}
+  if(!it.author)return;const u=new URL('https://openlibrary.org/search.json');u.searchParams.set('title',it.title);u.searchParams.set('author',it.author);u.searchParams.set('limit','5');u.searchParams.set('fields','key,title,author_name,cover_i');
+  const d=await (await fetch(u)).json();const a=norm(it.author);
+  const hit=(d.docs||[]).find(x=>x.cover_i&&norm(x.title)===norm(it.title)&&(x.author_name||[]).some(n=>norm(n).includes(a)||a.includes(norm(n))));if(hit){it.olKey=hit.key;return hit.cover_i}}
+async function fixCovers(){const miss=S.books.filter(x=>!x.cover&&!coverTried.has(x.id));if(!miss.length||!net())return;
+  for(const it of miss){coverTried.add(it.id);try{const id=await olCoverId(it);if(!id)continue;
+    const c=await gbCover(`https://covers.openlibrary.org/b/id/${id}-M.jpg`);if(c){it.cover=c;save();if(S.page==='books'&&!document.querySelector('.modal'))render()}}catch(_){}}}
+// Baca/Pinjam: buka halaman buku di Open Library (dia yang milihin edisi yang bisa dibaca). public = gratis, borrowable = pinjam pake akun archive.org
+// app baca buku: cari judul + penulis di toko/perpustakaan digital pilihan
+const READ={gplay:['Google Play Books',q=>'https://play.google.com/store/search?c=books&q='+q],gramedia:['Gramedia',q=>'https://www.gramedia.com/search?q='+q],openlib:['Open Library',q=>'https://openlibrary.org/search?q='+q]};
+function bookRead(it){if(!net())return toast(offMsg());const q=encodeURIComponent([it.title,it.author].filter(Boolean).join(' '));
+  const open=k=>window.open(READ[k][1](q),'_blank','noopener');if(READ[S.readApp])return open(S.readApp);
+  const md=modal(`<h1>Baca di</h1><div class="row">${Object.entries(READ).map(([k,[n]])=>`<button class="ghost" data-r="${k}">${n}</button>`).join('')}</div><div class="muted" style="margin-top:12px">App default bisa diatur di Settings.</div>`);
+  md.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{md.remove();open(b.dataset.r)})}
+async function ebookBtn(it,m){const slot=m.querySelector('#ebk');if(!slot)return;
+  if(it.ebook===undefined&&it.olKey&&net()){try{const d=await (await fetch(`https://openlibrary.org/search.json?q=key:${encodeURIComponent(it.olKey)}&fields=ebook_access,ia&limit=1`)).json();const x=(d.docs||[])[0]||{};it.ebook=x.ebook_access||'no_ebook';it.ia=(x.ia||[])[0]||'';save()}catch(_){return}}
+  if(!document.body.contains(slot))return;
+  if(!it.olKey||!['public','borrowable'].includes(it.ebook)){if(!it.wl)return;
+    slot.innerHTML=`<button class="btn live" data-ebook>${ic('book')} Baca</button>`;slot.querySelector('[data-ebook]').onclick=()=>bookRead(it);return}
+  const pub=it.ebook==='public';
+  slot.innerHTML=`<button class="${it.wl?'btn live':'ghost'}" data-ebook title="${pub?'Gratis, dibuka di Open Library':'Dipinjam gratis di Open Library, butuh akun archive.org'}">${ic(pub?'book':'clock')} ${pub?'Baca':'Pinjam'}</button>`;
+  slot.querySelector('[data-ebook]').onclick=()=>{if(!net())return toast(offMsg());window.open(`https://openlibrary.org${it.olKey}`,'_blank','noopener')}}
+// hasil iTunes di search page Songs, klik buat langsung nambah
+function itPage(){const q=(srch.q.songs||'').trim();if(!q||!srch.open.songs)return;
+  M.querySelector('.empty.pe')?.remove();
+  const sec=document.createElement('div');sec.className='tsec';sec.innerHTML=`<h2>Dari iTunes</h2><div class="mgrid" id="igrid"></div>`;M.append(sec);
+  const g=sec.querySelector('#igrid');
+  const show=res=>{g.innerHTML=res.length?res.map((x,i)=>`<div class="mi" data-it="${i}"><div class="cover sq">${x.img?`<img src="${esc(x.img.replace('100x100bb','300x300bb'))}" alt="">`:esc(x.title)}</div><b>${esc(x.title)}</b><span>${esc(x.artist)}</span></div>`).join(''):'<div class="muted">Gak ketemu di iTunes.</div>';
+    g.querySelectorAll('[data-it]').forEach(el=>el.onclick=()=>form('songs',null,res[+el.dataset.it]))};
+  if(itcache[q])return show(itcache[q]);
+  if(!net()){g.innerHTML='<div class="muted">Lagi offline.</div>';return}
+  g.innerHTML='<div class="muted">Nyari...</div>';clearTimeout(itT);
+  itT=setTimeout(async()=>{try{await itunes(q);if(S.page==='songs'&&(srch.q.songs||'').trim()===q){const f=document.activeElement?.id==='sq';render();if(f)focusSearch()}}
+    catch(_){if(g.isConnected)g.innerHTML='<div class="muted">Gagal nyambung ke iTunes, coba lagi.</div>'}},400)}
+function gbPage(){const q=(srch.q.books||'').trim();if(!q)return;
+  if(M.querySelector('.empty.pe'))M.querySelector('.empty.pe').remove();
+  const sec=document.createElement('div');sec.className='tsec';sec.innerHTML=`<h2>Dari Open Library</h2><div class="mgrid" id="ggrid"></div>`;M.append(sec);
+  const g=sec.querySelector('#ggrid');
+  const show=res=>{g.innerHTML=res.length?res.slice(0,12).map((x,i)=>`<div class="mi" data-g="${i}"><div class="cover">${x.img?`<img src="${esc(x.img)}" alt="">`:esc(x.title)}</div><b>${esc(x.title)}</b><span>${esc([x.author,x.year].filter(Boolean).join(' · '))}</span></div>`).join(''):'<div class="muted">Gak ketemu di Open Library.</div>';
+    g.querySelectorAll('[data-g]').forEach(el=>el.onclick=()=>form('books',null,res[+el.dataset.g]))};
+  if(gcache[q])return show(gcache[q]);
+  g.innerHTML='<div class="muted">Nyari...</div>';clearTimeout(gpT);
+  gpT=setTimeout(async()=>{try{await gbooks(q);if(S.page==='books'&&(srch.q.books||'').trim()===q){const f=document.activeElement?.id==='sq';render();if(f)focusSearch()}}
+    catch(err){const el=M.querySelector('#ggrid');if(el)el.innerHTML=`<div class="muted">${gbErr(err)}</div>`}},400)}
 // search bar di page Movies/Series juga nyari ke TMDB
 const tcache={};let tpT=0;
 function tmdbPage(k){const q=(srch.q[k]||'').trim();if(!q)return;const kind=k==='movies'?'movie':'tv',ck=kind+':'+q;
@@ -896,7 +1090,7 @@ function tmdbPage(k){const q=(srch.q[k]||'').trim();if(!q)return;const kind=k===
   if(tcache[ck])return show(tcache[ck]);
   g.innerHTML='<div class="muted">Nyari...</div>';clearTimeout(tpT);
   tpT=setTimeout(async()=>{try{const d=await tmdb(`/search/${kind}`,{query:q,language:'id-ID'});tcache[ck]=d.results||[];if(S.page===k&&(srch.q[k]||'').trim()===q){const f=document.activeElement?.id==='sq';render();if(f)focusSearch()}}
-    catch(_){const el=M.querySelector('#tgrid');if(el)el.innerHTML=`<div class="muted">${navigator.onLine?'Gagal nyambung ke TMDB, cek API key di Settings.':'Lagi offline.'}</div>`}},400)}
+    catch(_){const el=M.querySelector('#tgrid');if(el)el.innerHTML=`<div class="muted">${net()?'Gagal nyambung ke TMDB, cek API key di Settings.':'Lagi offline.'}</div>`}},400)}
 async function tmdb(path,params){const k=S.tmdb||'',u=new URL('https://api.themoviedb.org/3'+path);Object.entries(params).forEach(([a,b])=>u.searchParams.set(a,b));
   const h={accept:'application/json'};if(k.length>40)h.Authorization='Bearer '+k;else u.searchParams.set('api_key',k);
   const r=await fetch(u,{headers:h});if(!r.ok)throw new Error(r.status);return r.json()}
@@ -905,22 +1099,29 @@ function detail(k,it){
   if(k==='movies'||k==='series'){const c=M.querySelector(`.mi[data-id="${it.id}"] .cover`);
     return morph(c,()=>watchDetail(k,it),()=>M.querySelector('.wbanner'))}
   const isW=k==='movies'||k==='series',yt=ytId(it.trailer);
-  const meta=[k==='books'&&it.author,k==='songs'&&it.artist,k==='songs'&&it.album,it.year,it.watched&&'Ditonton '+fmt(it.watched)].filter(Boolean).map(esc).join(' · ');
-  const m=modal(`<div class="detail"><div class="cover ${MEDIA[k].sq?'sq':''}">${it.cover?`<img src="${it.cover}" alt="">`:esc(it.title)}</div>
+  const meta=[k==='books'&&it.author,k==='songs'&&it.artist,k==='songs'&&it.album,it.year,it.watched&&'Ditonton '+fmt(it.watched),it.readAt&&'Dibaca '+fmt(it.readAt)].filter(Boolean).map(esc).join(' · ');
+  const m=modal(`<div class="detail"><div class="cover ${MEDIA[k].sq?'sq':''}">${im(it.cover)?`<img src="${im(it.cover)}" alt="">`:esc(it.title)}</div>
     <div><h1>${esc(it.title)}</h1><div class="muted">${meta}</div><div style="margin:8px 0">${stars(it.rating)}</div>${it.tmdbRating!=null?`<div class="muted" style="margin-bottom:8px">TMDB ${ic('star','fill')} ${(+it.tmdbRating).toFixed(1)}/10${it.tmdbVotes?` · ${it.tmdbVotes} vote`:''}</div>`:''}
     ${it.note?`<p style="font-size:14px;line-height:1.5;white-space:pre-wrap">${esc(it.note)}</p>`:''}
-    ${k==='books'&&it.path?`<div class="muted" style="margin-top:10px;word-break:break-all">${esc(it.path)}</div>`:''}</div></div>
+    ${k==='books'&&(bookPath(it)||it.fileName)?`<div class="muted" style="margin-top:10px;word-break:break-all">${esc(bookPath(it)||it.fileName+' (isi Folder buku di Settings biar bisa dibuka)')}</div>`:''}</div></div>
     <div id="vid"></div>
     <div class="row" style="margin-top:20px">
-      ${k==='books'?`<button class="btn" data-open ${it.path?'':'disabled'}>Buka buku</button>`:''}
+      ${k==='books'?'<span id="ebk" style="display:contents"></span>':''}
+      ${k==='books'&&it.wl?`<button class="btn" data-read>${ic('check')} Udah dibaca</button>`:''}
+      ${k==='books'&&(bookPath(it)||it.fileId)?`<button class="${it.wl?'ghost':'btn'}" data-open>Buka buku</button>`:''}
+      ${k==='songs'?`<button class="btn live" data-song>${ic('play','fill')} Play</button>`:''}
       ${isW&&yt?`<button class="btn live" data-play>${ic('play','fill')} Play trailer</button>`:''}
-      <button class="ghost" data-fv>${ic('star',it.fav?'fill':'')} ${it.fav?'Unfavorite':'Favorite'}</button><button class="icbtn" data-edit title="Edit">${ic('quick')}</button><button class="icbtn" data-del title="Hapus">${ic('trash')}</button></div>`);
-  m.querySelector('[data-play]')?.addEventListener('click',()=>{if(!navigator.onLine)return toast('Lagi offline, trailer butuh internet');
+      ${it.wl?'':`<button class="ghost" data-fv>${ic('star',it.fav?'fill':'')} ${it.fav?'Unfavorite':'Favorite'}</button>`}${it.wl?'':`<button class="icbtn" data-edit title="Edit">${ic('quick')}</button>`}${it.wl?`<button class="icbtn" data-unsave title="Hapus dari To Be Read">${ic('unsave')}</button>`:`<button class="icbtn" data-del title="Hapus">${ic('trash')}</button>`}</div>`);
+  m.querySelector('[data-play]')?.addEventListener('click',()=>{if(!net())return toast('Lagi offline, trailer butuh internet');
     m.querySelector('#vid').innerHTML=`<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1" allow="autoplay;encrypted-media;fullscreen" allowfullscreen></iframe></div>`});
-  m.querySelector('[data-open]')?.addEventListener('click',()=>openBook(it.path));
-  m.querySelector('[data-fv]').onclick=()=>{it.fav=!it.fav;save();m.remove();pMedia(k);detail(k,it)};
-  m.querySelector('[data-edit]').onclick=()=>{m.remove();form(k,it)};
-  m.querySelector('[data-del]').onclick=()=>{if(confirm(`Hapus ${it.title}?`)){S[k]=S[k].filter(x=>x!==it);S.playlists.forEach(p=>p.songs=p.songs.filter(id=>id!==it.id));save();m.remove();pMedia(k)}};
+  m.querySelector('[data-open]')?.addEventListener('click',()=>it.fileId?openBookFile(it):openBook(bookPath(it)));
+  m.querySelector('[data-song]')?.addEventListener('click',()=>songPlay(it));
+  if(k==='books')ebookBtn(it,m);
+  m.querySelector('[data-read]')?.addEventListener('click',()=>{it.wl=false;if(!it.readAt)it.readAt=todayStr();it.at=Date.now();save();toast('Pindah ke Read');m.remove();pMedia(k);detail(k,it)});
+  m.querySelector('[data-fv]')?.addEventListener('click',()=>{it.fav=!it.fav;save();m.remove();pMedia(k);detail(k,it)});
+  m.querySelector('[data-unsave]')?.addEventListener('click',()=>{S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);save();m.remove();pMedia(k);toast('Dihapus dari To Be Read')});
+  m.querySelector('[data-edit]')?.addEventListener('click',()=>{m.remove();form(k,it)});
+  const dl=m.querySelector('[data-del]');if(dl)dl.onclick=()=>{if(confirm(`Hapus ${it.title}?`)){S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);S.playlists.forEach(p=>p.songs=p.songs.filter(id=>id!==it.id));save();m.remove();pMedia(k)}};
 }
 // tampilan detail ala streaming: banner trailer autoplay (mute) + info di bawahnya
 // animasi cover <-> banner pakai View Transitions (fallback: langsung ganti)
@@ -932,14 +1133,126 @@ function morph(from,update,to){
 // Play: cuma ke layanan streaming legal (data Where to Watch TMDB, region Indonesia)
 const PROV={8:'https://www.netflix.com/search?q=',119:'https://www.primevideo.com/search?phrase=',9:'https://www.primevideo.com/search?phrase=',2:'https://tv.apple.com/search?term=',350:'https://tv.apple.com/search?term=',3:'https://play.google.com/store/search?c=movies&q=',192:'https://www.youtube.com/results?search_query=',122:'https://www.hotstar.com/id/explore?search_query=',337:'https://www.hotstar.com/id/explore?search_query=',1820:'https://www.vidio.com/search?q='};
 const provCache={};
+// lagu: iTunes Search API (gratis, tanpa key). Play cuma buka app musik pilihan, bukan muter di sini
+const itcache={};let itT=0;
+async function itunes(q,pod){const ck=(pod?'p:':'')+q;if(itcache[ck])return itcache[ck];
+  const d=await (await fetch(`https://itunes.apple.com/search?media=${pod?'podcast&entity=podcast':'music&entity=song'}&limit=8&country=ID&term=${encodeURIComponent(q)}`)).json();
+  return itcache[ck]=(d.results||[]).map(x=>pod?{id:x.collectionId,title:x.collectionName,artist:x.artistName,album:'',year:'',img:x.artworkUrl100||'',url:x.collectionViewUrl||'',pod:true}
+    :{id:x.trackId,title:x.trackName,artist:x.artistName,album:(x.collectionName||'').replace(/ - Single$/,''),year:(x.releaseDate||'').slice(0,4),img:x.artworkUrl100||'',url:x.trackViewUrl||''})}
+const MUSIC={spotify:['Spotify',(q,it)=>it.spotifyUrl||'https://open.spotify.com/search/'+q],apple:['Apple Music',(q,it)=>it.appleUrl||'https://music.apple.com/search?term='+q],ytmusic:['YouTube Music',q=>'https://music.youtube.com/search?q='+q],soundcloud:['SoundCloud',q=>'https://soundcloud.com/search/sounds?q='+q]};
+// ---------- import lagu dari file export Apple Music (Library.xml) dan Spotify (CSV Exportify) ----------
+function parseAppleXML(txt){const doc=new DOMParser().parseFromString(txt,'application/xml');if(doc.querySelector('parsererror'))throw new Error('xml');
+  const root=doc.querySelector('plist>dict');let tracks=null;for(let n=root?.firstElementChild;n;n=n.nextElementSibling)if(n.tagName==='key'&&n.textContent==='Tracks'){tracks=n.nextElementSibling;break}
+  if(!tracks)throw new Error('notracks');const out=[];
+  for(const d of tracks.children){if(d.tagName!=='dict')continue;const o={};for(let n=d.firstElementChild;n;n=n.nextElementSibling)if(n.tagName==='key'){const v=n.nextElementSibling;o[n.textContent]=v.tagName==='true'?true:v.tagName==='false'?false:v.textContent}
+    if(!o.Name||o.Podcast||o.Movie||o['TV Show']||o['Music Video']||/video/i.test(o.Kind||''))continue;
+    out.push({tid:o['Track ID'],title:o.Name,artist:o.Artist||o['Album Artist']||'',album:o.Album||'',year:o.Year||'',fav:!!(o.Loved||o.Favorited)})}
+  // playlist buatan user (bukan Library utama, folder, atau playlist bawaan kayak Music/Purchased)
+  out.playlists=[];let pls=null;for(let n=root.firstElementChild;n;n=n.nextElementSibling)if(n.tagName==='key'&&n.textContent==='Playlists'){pls=n.nextElementSibling;break}
+  for(const d of pls?.children||[]){if(d.tagName!=='dict')continue;const o={};let items=[];
+    for(let n=d.firstElementChild;n;n=n.nextElementSibling)if(n.tagName==='key'){const v=n.nextElementSibling;
+      if(n.textContent==='Playlist Items')items=[...v.querySelectorAll('dict')].map(x=>{const k=[...x.children].find(c=>c.tagName==='key'&&c.textContent==='Track ID');return k?.nextElementSibling.textContent}).filter(Boolean);
+      else o[n.textContent]=v.tagName==='true'?true:v.tagName==='false'?false:v.textContent}
+    if(o.Master||o.Folder||o['Distinguished Kind']||o.Visible===false||!o.Name||!items.length)continue;out.playlists.push({name:o.Name,tids:items})}
+  return out}
+function parseCSV(txt){const rows=[];let r=[],f='',q=false;for(let i=0;i<txt.length;i++){const c=txt[i];
+    if(q){if(c==='"'){if(txt[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"')q=true;else if(c===','){r.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&txt[i+1]==='\n')i++;r.push(f);f='';if(r.length>1||r[0])rows.push(r);r=[]}else f+=c}
+  if(f||r.length){r.push(f);rows.push(r)}return rows}
+function parseSpotifyCSV(txt){const rows=parseCSV(txt.replace(/^\ufeff/,''));const h=(rows.shift()||[]).map(x=>x.trim().toLowerCase());
+  const col=re=>h.findIndex(x=>re.test(x)),ti=col(/^track name$|^name$|^title$/),ar=col(/^artist name|^artist/),al=col(/^album name$|^album$/),yr=col(/release date/),im=col(/image url/),ur=col(/^track uri$|^spotify uri$/);
+  if(ti<0)throw new Error('cols');
+  return rows.map(r=>{const id=(r[ur]||'').split(':').pop();return{title:r[ti],artist:(r[ar]||'').split(/[,;]/)[0].replace(/\\/g,'').trim(),album:al>=0?r[al]:'',year:yr>=0?(r[yr]||'').slice(0,4):'',cover:im>=0&&/^https:/.test(r[im]||'')?r[im]:'',spotifyUrl:id&&ur>=0?'https://open.spotify.com/track/'+id:''}}).filter(x=>x.title)}
+// ---------- cek duplikat: judul + artis yang mirip (abaikan huruf besar, aksen, tanda baca, isi kurung, feat, "- Remastered") ----------
+const dnorm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const normT=t=>dnorm(t).replace(/[\(\[].*?[\)\]]/g,' ').replace(/\s+-\s+.*$/,' ').replace(/\b(feat|ft)\.?\s.*$/,' ').replace(/[^a-z0-9]+/g,' ').trim();
+const normA=a=>dnorm(a).split(/,|&|\bfeat\.?|\bft\.?|\bx\b|\band\b|\bdan\b/)[0].replace(/[^a-z0-9]+/g,' ').trim();
+function songSim(a,b){if(!!a.pod!==!!b.pod)return false;const ta=normT(a.title),tb=normT(b.title);if(!ta||ta!==tb)return false;
+  const x=normA(a.artist),y=normA(b.artist);return !x||!y||x===y||x.includes(y)||y.includes(x)}
+let dupRev=null;
+// hasil import: yang gak mirip apa-apa langsung masuk, yang mirip dikumpulin per grup buat dipilih user
+function importSongs(list,src){const now=Date.now(),seen=[],fresh=[],groups=[],ref={};
+  list.forEach((x,i)=>{const o={id:uid(),at:now-i,fav:!!x.fav,title:x.title,artist:x.artist,album:x.album,year:String(x.year||''),rating:0,src:'import'};if(x.cover)o.cover=x.cover;if(x.spotifyUrl)o.spotifyUrl=x.spotifyUrl;
+    const dup=seen.find(y=>normT(y.title)===normT(o.title)&&normA(y.artist)===normA(o.artist));if(dup){if(x.tid)ref[x.tid]=ref[dup.__tid]||{o:dup};return} // dobel di file yang sama
+    o.__tid=x.tid;seen.push(o);const ex=S.songs.filter(e=>songSim(e,o));if(!ex.length){fresh.push(o);if(x.tid)ref[x.tid]={o};return}
+    let g=groups.find(g=>g.items.some(it=>!it.isNew&&ex.includes(it.o)));
+    if(g)g.items.push({o,isNew:true,sel:false});else groups.push(g={items:[...ex.map(e=>({o:e,isNew:false,sel:true})),{o,isNew:true,sel:false}]});if(x.tid)ref[x.tid]={o,g}});
+  seen.forEach(o=>delete o.__tid);
+  return{fresh,groups,src,total:list.length,ref,playlists:list.playlists||[]}}
+// bikin playlist hasil import setelah duplikat beres; lagu yang dilewati diganti versi yang disimpen
+function importPlaylists(r){if(!r.playlists?.length)return 0;const has=o=>S.songs.includes(o);
+  const pick=x=>{if(!x)return null;if(has(x.o))return x.o.id;const k=x.g?.items.find(it=>has(it.o));return k?k.o.id:null};
+  let n=0;r.playlists.forEach(pl=>{const ids=[...new Set(pl.tids.map(t=>pick(r.ref[t])).filter(Boolean))];if(!ids.length)return;
+    const ex=S.playlists.find(p=>p.name.toLowerCase()===pl.name.toLowerCase());if(ex)ex.songs=[...new Set([...ex.songs,...ids])];else S.playlists.push({id:uid(),name:pl.name,songs:ids});n++});
+  save();return n}
+const plMsg=n=>n?`, ${n} playlist`:'';
+function finishImport(r){S.songs.push(...r.fresh);save();if(r.groups.length){dupRev=r;tab.songs='history';go('songs');return}
+  const pn=importPlaylists(r);toast(`${r.fresh.length} lagu masuk${plMsg(pn)}${r.total-r.fresh.length?`, ${r.total-r.fresh.length} dobel di file-nya dilewati`:''}`);render();coverQueue()}
+function pDup(){const r=dupRev,man=r.src==='manual';
+  M.innerHTML=head('','Cek duplikat')+`<p class="muted" style="margin:-8px 0 18px;max-width:620px">${man?'Udah ada yang mirip di koleksi kamu.':`${r.fresh.length} lagu baru dari ${esc(r.src)} udah masuk. ${r.groups.length} lagi mirip sama yang udah ada.`} Pilih mana yang mau disimpen, boleh lebih dari satu.</p>
+  ${r.groups.length>1?`<div class="row" style="margin-bottom:16px"><button class="ghost" data-all="old">Pilih yang lama semua</button><button class="ghost" data-all="both">Simpen semuanya</button></div>`:''}
+  ${r.groups.map((g,gi)=>`<div class="card dupg">${g.items.map((it,ii)=>`<button class="dupi ${it.sel?'on':''}" data-g="${gi}" data-i="${ii}"><span class="rchk">${ic('check')}</span>
+    <span class="dcv">${im(it.o.cover)?`<img src="${esc(im(it.o.cover))}" alt="">`:ic(it.o.pod?'mic':'music')}</span>
+    <span class="dtx"><b>${esc(it.o.title)}</b><small>${esc([it.o.artist,it.o.album,it.o.year].filter(Boolean).join(' · '))}</small></span>
+    <span class="dtag">${it.isNew?(man?'Baru':'Dari '+esc(r.src)):'Udah ada'}</span></button>`).join('')}</div>`).join('')}
+  <div class="row" style="margin-top:22px"><button class="btn" id="dsave">Simpan pilihan</button><button class="ghost" id="dcancel">${man?'Batal':'Lewati semua yang mirip'}</button></div>`;
+  M.querySelectorAll('.dupi').forEach(b=>b.onclick=()=>{const it=r.groups[+b.dataset.g].items[+b.dataset.i];it.sel=!it.sel;b.classList.toggle('on',it.sel)});
+  M.querySelectorAll('[data-all]').forEach(b=>b.onclick=()=>{r.groups.forEach(g=>g.items.forEach(it=>it.sel=b.dataset.all==='both'||!it.isNew));pDup()});
+  $('#dcancel').onclick=()=>{dupRev=null;const pn=man?0:importPlaylists(r);toast(man?'Gak jadi ditambah':`${r.fresh.length} lagu masuk${plMsg(pn)}, yang mirip dilewati`);render();coverQueue()};
+  $('#dsave').onclick=()=>{if(r.groups.some(g=>!g.items.some(it=>it.sel)))return toast('Pilih minimal satu di tiap grup');
+    let add=0,del=0;r.groups.forEach(g=>g.items.forEach(it=>{if(it.isNew&&it.sel){S.songs.push(it.o);add++}
+      if(!it.isNew&&!it.sel){S.songs=S.songs.filter(x=>x!==it.o);S.playlists.forEach(p=>p.songs=p.songs.filter(id=>id!==it.o.id));del++}}));
+    save();dupRev=null;const pn=man?0:importPlaylists(r);toast(man?(add?'Disimpen':'Pake yang lama'):`${r.fresh.length+add} lagu masuk${plMsg(pn)}${del?`, ${del} yang lama diganti`:''}`);render();coverQueue()}}
+// cover lagu hasil import: diambil dari iTunes satu per satu (batas iTunes sekitar 20 request per menit), disimpen sebagai link biar gak menuhin storage
+let cvRun=false;
+async function coverQueue(){if(cvRun)return;cvRun=true;
+  try{while(net()){const it=S.songs.find(x=>!x.cover&&!x.cvTried&&!x.pod&&x.src==='import');if(!it)break;
+      try{const d=await (await fetch(`https://itunes.apple.com/search?media=music&entity=song&limit=1&country=ID&term=${encodeURIComponent(it.title+' '+it.artist)}`)).json();
+        const x=(d.results||[])[0];if(x&&x.artworkUrl100){it.cover=x.artworkUrl100.replace('100x100bb','300x300bb');if(!it.appleUrl)it.appleUrl=x.trackViewUrl||''}else it.cvTried=1}
+      catch(_){await new Promise(r=>setTimeout(r,30000));continue}
+      save();if(S.page==='songs'&&!document.querySelector('.modal')&&!srch.open.songs&&!document.activeElement?.matches('input,textarea')){const y=M.scrollTop;render();M.scrollTop=y}
+      const el=$('#cvstat');if(el)el.textContent=cvStat();
+      await new Promise(r=>setTimeout(r,3200))}}
+  finally{cvRun=false}}
+function cvStat(){const im=S.songs.filter(x=>x.src==='import'),left=im.filter(x=>!x.cover&&!x.cvTried).length;return im.length?(left?`Cover: ${im.length-left} dari ${im.length} lagu, sisanya diambil pelan-pelan selama diary kebuka.`:`Cover: semua ${im.length} lagu hasil import udah dicek.`):''}
+function importMenu(){const st=cvStat();const md=modal(`<h1>Import lagu</h1><p style="font-size:14px">Masukin semua lagu yang udah lo save, sekaligus.</p>
+    <div class="pdrop" id="idrop" style="margin-top:16px">${ic('imp')}<b>Drop file export di sini</b><span>File .xml dari Apple Music atau .csv dari Spotify (Exportify). Jenisnya dikenali otomatis.</span></div>
+    <div class="row" style="margin-top:14px"><button class="ghost" data-k="apple">Dari Apple Music</button><button class="ghost" data-k="spotify">Dari Spotify</button></div>
+    ${st?`<div class="muted" id="cvstat" style="margin-top:12px">${st}</div>`:''}`);
+  md.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{md.remove();importDlg(b.dataset.k)});
+  const dz=md.querySelector('#idrop'),fi=Object.assign(document.createElement('input'),{type:'file',multiple:true,accept:'.xml,.csv'});
+  dz.onclick=()=>fi.click();fi.onchange=()=>{md.remove();importFiles(fi.files)};
+  md.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('over')});dz.ondragleave=()=>dz.classList.remove('over');
+  md.addEventListener('drop',e=>{e.preventDefault();md.remove();importFiles(e.dataTransfer.files)})}
+// file .xml = Apple Music, .csv = Spotify; boleh dicampur
+async function importFiles(fl){let all=[],srcs=new Set(),bad=0;all.playlists=[];
+  for(const f of fl){const t=await f.text();try{if(/\.xml$/i.test(f.name)){const r=parseAppleXML(t);all.push(...r);all.playlists.push(...r.playlists);srcs.add('Apple Music')}
+      else if(/\.csv$/i.test(f.name)){all.push(...parseSpotifyCSV(t));srcs.add('Spotify')}else bad++}catch(_){bad++}}
+  if(bad)toast(`${bad} file gak dikenali, dilewati`);if(!all.length)return;finishImport(importSongs(all,[...srcs].join(' dan ')))}
+function importDlg(kind){const ap=kind==='apple';
+  const md=modal(`<h1>Import dari ${ap?'Apple Music':'Spotify'}</h1>
+    <p style="font-size:14px;line-height:1.6">${ap?'Di Mac, buka app <b>Music</b>, pilih menu <b>File</b>, <b>Library</b>, <b>Export Library...</b>, simpan filenya, terus pilih file <b>.xml</b> itu di sini. Playlist kamu ikut masuk ke tab Playlist.'
+      :'Buka <b>exportify.net</b>, login pake akun Spotify, export <b>Liked Songs</b> atau playlist yang lo mau. Hasilnya file <b>.csv</b>, pilih di sini (bisa beberapa file sekaligus).'}</p>
+    <div class="muted" style="margin-top:8px">Lagu yang udah ada gak bakal dobel. Cover diambil otomatis setelahnya.</div>
+    <div class="row" style="margin-top:20px"><button class="btn" data-pick>Pilih file</button><button class="ghost" data-x>Batal</button></div><input type="file" hidden data-f accept="${ap?'.xml':'.csv'}" ${ap?'':'multiple'}>`);
+  const f=md.querySelector('[data-f]');md.querySelector('[data-x]').onclick=()=>md.remove();md.querySelector('[data-pick]').onclick=()=>f.click();
+  f.onchange=async()=>{let all=[];try{for(const file of f.files){const t=await file.text();all=all.concat(ap?parseAppleXML(t):parseSpotifyCSV(t))}}
+    catch(_){return toast(ap?'File-nya bukan export Library dari app Music':'Format CSV-nya gak dikenal')}
+    md.remove();finishImport(importSongs(all,ap?'Apple Music':'Spotify'))}}
+function songPlay(it){if(!net())return toast(offMsg());const q=encodeURIComponent([it.title,it.artist].filter(Boolean).join(' '));
+  const open=k=>window.open(MUSIC[k][1](q,it),'_blank','noopener');if(MUSIC[S.musicApp])return open(S.musicApp);
+  const md=modal(`<h1>Putar di</h1><div class="row">${Object.entries(MUSIC).map(([k,[n]])=>`<button class="ghost" data-m="${k}">${n}</button>`).join('')}</div><div class="muted" style="margin-top:12px">App default bisa diatur di Settings.</div>`);
+  md.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{md.remove();open(b.dataset.m)})}
+const WATCH={netflix:['Netflix',[8]],prime:['Prime Video',[9,119]],hotstar:['Disney+ Hotstar',[122,337]],vidio:['Vidio',[1820]],appletv:['Apple TV',[2,350]],youtube:['YouTube',[192]],gplay:['Google Play',[3]]};
 async function legalPlay(k,it,btn){
-  if(!navigator.onLine)return toast('Lagi offline');if(!S.tmdb)return toast('Isi API key TMDB dulu di Settings');
+  if(!net())return toast(offMsg());if(!S.tmdb)return toast('Isi API key TMDB dulu di Settings');
   const key=k+it.tmdbId;let d=provCache[key];
-  if(!d){btn.disabled=true;try{d=provCache[key]=(await tmdb(`/${k==='movies'?'movie':'tv'}/${it.tmdbId}/watch/providers`,{})).results?.ID||null}catch(_){btn.disabled=false;return toast('Gagal nyambung ke TMDB')}btn.disabled=false}
+  if(!(key in provCache)){btn.disabled=true;try{d=provCache[key]=(await tmdb(`/${k==='movies'?'movie':'tv'}/${it.tmdbId}/watch/providers`,{})).results?.ID||null}catch(_){btn.disabled=false;return toast('Gagal nyambung ke TMDB')}btn.disabled=false}
   const seen=new Set(),list=[];[['flatrate','Langganan'],['free','Gratis'],['ads','Gratis'],['rent','Sewa'],['buy','Beli']].forEach(([t,l])=>(d?.[t]||[]).forEach(p=>{if(!seen.has(p.provider_id)){seen.add(p.provider_id);list.push({...p,kind:l})}}));
   if(!list.length)return toast('Belum tersedia di layanan streaming legal di Indonesia');
   const url=p=>PROV[p.provider_id]?PROV[p.provider_id]+encodeURIComponent(it.title):d.link;
   if(list.length===1)return window.open(url(list[0]),'_blank','noopener');
+  const fav=WATCH[S.watchApp]&&list.find(p=>WATCH[S.watchApp][1].includes(p.provider_id));if(fav)return window.open(url(fav),'_blank','noopener');
   const md=modal(`<h1>Nonton di</h1><div class="plist">${list.map((p,i)=>`<a class="pv" href="${esc(url(p))}" target="_blank" rel="noopener"><img src="https://image.tmdb.org/t/p/w92${p.logo_path}" alt=""><span><b>${esc(p.provider_name)}</b><small>${p.kind}</small></span></a>`).join('')}</div>
     <div class="muted" style="margin-top:12px;font-size:12px">Data dari TMDB dan JustWatch.</div>`);
   md.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>md.remove()))}
@@ -957,24 +1270,24 @@ function wbgFit(){const d=document.querySelector('.wsbg'),b=M.querySelector('.wb
 addEventListener('resize',wbgFit);
 {const a=document.querySelector('aside'),h=document.querySelector('.shead');if(a&&h)a.addEventListener('scroll',()=>h.classList.toggle('scrolled',a.scrollTop>2),{passive:true})}addEventListener('scroll',wbgFit,{passive:true});M.addEventListener('scroll',wbgFit,{passive:true});
 function watchDetail(k,it){
-  const yt=ytId(it.trailer),on=navigator.onLine;
+  const yt=ytId(it.trailer),on=net();
   const meta=[it.year,it.watched&&'Ditonton '+fmt(it.watched)].filter(Boolean).map(esc).join(' · ');
-  M.innerHTML=`<div class="wpage"><div class="wbanner">${it.cover?`<img class="wbg" src="${it.cover}" alt="">`:''}
+  M.innerHTML=`<div class="wpage"><div class="wbanner">${im(it.cover)?`<img class="wbg" src="${im(it.cover)}" alt="">`:''}
       ${yt&&on?`<iframe id="wyt" src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt}&playsinline=1&modestbranding=1&rel=0&iv_load_policy=3&disablekb=1&enablejsapi=1" allow="autoplay;encrypted-media" tabindex="-1"></iframe>`:''}
       <div class="wshade"></div>
       ${yt&&on?`<button class="wmute" id="wmute" title="Nyalain suara">${ic('mute')}</button>`:''}
       <button class="wclose" data-x title="Tutup">${ic('x')}</button>
-      <h1 class="wtitle">${it.logo?`<img class="wlogo" src="${it.logo}" alt="${esc(it.title)}">`:esc(it.title)}</h1></div>
+      <h1 class="wtitle">${im(it.logo)?`<img class="wlogo" src="${im(it.logo)}" alt="${esc(it.title)}">`:esc(it.title)}</h1></div>
     <div class="wbody">
       <div class="wcols"><div>
       <div class="wmeta">${meta?`<span>${meta}</span>`:''}<span id="wextra"></span></div>
       <div class="wrate">${it.tmdbRating!=null?`<span class="wtm">TMDB ${ic('star','fill')} ${(+it.tmdbRating).toFixed(1)}<small>/10${it.tmdbVotes?` · ${it.tmdbVotes} vote`:''}</small></span>`:''}${it.rating?`<span class="wmine">Rating lo ${stars(it.rating)}</span>`:''}</div>
       <p class="wdesc" id="wdesc" title="${esc(it.note||'')}">${esc(it.note||'')}</p>
-      <div class="row" style="margin-top:18px">${it.wl?`<button class="btn" data-seen>${ic('check')} Udah ditonton</button>`:''}${it.tmdbId?`<button class="btn live" data-play>${ic('play','fill')} Play</button>`:''}<button class="icbtn" data-fv title="${it.fav?'Hapus dari favorite':'Favorite'}">${ic('star',it.fav?'fill':'')}</button><button class="icbtn" data-edit title="Edit">${ic('quick')}</button></div>
+      <div class="row" style="margin-top:18px">${it.tmdbId?`<button class="btn live" data-play>${ic('play','fill')} Play</button>`:''}${it.wl?`<button class="btn" data-seen>${ic('check')} Udah ditonton</button>`:''}${it.wl?'':`<button class="icbtn" data-fv title="${it.fav?'Hapus dari favorite':'Favorite'}">${ic('star',it.fav?'fill':'')}</button>`}${it.wl?`<button class="icbtn" data-unsave title="Hapus dari Watchlist">${ic('unsave')}</button>`:`<button class="icbtn" data-edit title="Edit">${ic('quick')}</button>`}</div>
       </div><div class="wside" id="wside"></div></div>
     </div></div>`;
   M.scrollTop=0;scrollTo(0,0);const m=M.querySelector('.wpage');
-  wbgOn(yt&&on?yt:null,it.cover);document.body.classList.add('wforce','wbg-dark');document.documentElement.classList.add('dark');
+  wbgOn(yt&&on?yt:null,im(it.cover));document.body.classList.add('wforce','wbg-dark');document.documentElement.classList.add('dark');
   {const c=getComputedStyle(M);m.style.margin=`-${c.paddingTop} -${c.paddingRight} 0 -${c.paddingLeft}`;m.style.setProperty('--px',c.paddingLeft)}
   const close=()=>{if(m.__closing)return;m.__closing=1;removeEventListener('keydown',ek);m.removeEventListener('wheel',wh);wbgOff();morph(M.querySelector('.wbanner'),()=>pMedia(k),()=>M.querySelector(`.mi[data-id="${it.id}"] .cover`))};const ek=e=>{if(e.key==='Escape'&&M.contains(m))close()};addEventListener('keydown',ek);
   m.querySelector('[data-x]').onclick=close;M.__wclose=close;
@@ -986,10 +1299,15 @@ function watchDetail(k,it){
     const cmd=fn=>f.contentWindow?.postMessage(JSON.stringify({event:'command',func:fn,args:[]}),'*');
     f.onload=()=>setTimeout(()=>f.classList.add('on'),3500);
     b.onclick=()=>{muted=!muted;cmd(muted?'mute':'unMute');b.innerHTML=ic(muted?'mute':'vol');b.title=muted?'Nyalain suara':'Matiin suara'}}
-  m.querySelector('[data-fv]').onclick=e=>{it.fav=!it.fav;save();const b=e.currentTarget;b.innerHTML=ic('star',it.fav?'fill':'');b.title=it.fav?'Hapus dari favorite':'Favorite'}; // update di tempat, trailer gak reload
+  const fvClick=e=>{it.fav=!it.fav;save();const b=e.currentTarget;b.innerHTML=ic('star',it.fav?'fill':'');b.title=it.fav?'Hapus dari favorite':'Favorite'}; // update di tempat, trailer gak reload
+  m.querySelector('[data-fv]')?.addEventListener('click',fvClick);
   m.querySelector('[data-play]')?.addEventListener('click',e=>legalPlay(k,it,e.currentTarget));
+  // ambil daftar layanan dari awal, biar pas Play dipencet link-nya langsung kebuka (gak keblok popup blocker)
+  if(it.tmdbId&&S.tmdb&&net()&&!(k+it.tmdbId in provCache))tmdb(`/${k==='movies'?'movie':'tv'}/${it.tmdbId}/watch/providers`,{}).then(d=>{provCache[k+it.tmdbId]=d.results?.ID||null}).catch(()=>{});
   m.querySelector('[data-seen]')?.addEventListener('click',()=>{it.wl=false;if(!it.watched)it.watched=todayStr();it.at=Date.now();save();toast('Pindah ke Watch History');m.querySelector('[data-seen]')?.remove();const mt=m.querySelector('.wmeta>span:first-child:not(#wextra)'),txt=[it.year,'Ditonton '+fmt(it.watched)].filter(Boolean).join(' · ');if(mt)mt.textContent=txt;else m.querySelector('.wmeta')?.insertAdjacentHTML('afterbegin',`<span>${esc(txt)}</span>`)});
-  m.querySelector('[data-edit]').onclick=()=>form(k,it);
+  m.querySelector('[data-edit]')?.addEventListener('click',()=>form(k,it));
+  m.querySelector('[data-unsave]')?.addEventListener('click',()=>{S[k]=S[k].filter(x=>x!==it);if(it.fileId)fileDel(it.fileId);save();m.remove();render();toast('Dihapus dari Watchlist')});
+  m.querySelector('[data-seen]')?.addEventListener('click',()=>{const u=m.querySelector('[data-unsave]');if(u)u.outerHTML=`<button class="icbtn" data-fv title="Favorite">${ic('star')}</button><button class="icbtn" data-edit title="Edit">${ic('quick')}</button>`;m.querySelector('[data-fv]')?.addEventListener('click',fvClick);m.querySelector('[data-edit]')?.addEventListener('click',()=>form(k,it))});
   // info tambahan dari TMDB (genre, durasi, sinopsis) kalau online
   // logo judul resmi dari TMDB (font khas tiap film), disimpen biar tetep ada pas offline
   if(it.tmdbId&&S.tmdb&&on&&it.logo==null)tmdb(`/${k==='movies'?'movie':'tv'}/${it.tmdbId}/images`,{include_image_language:'en,id,null'}).then(async d=>{
@@ -997,7 +1315,7 @@ function watchDetail(k,it){
     if(!L){it.logo='';save();return}
     const bl=await (await fetch(`https://image.tmdb.org/t/p/w500${L.file_path}`)).blob();
     it.logo=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(bl)});save();
-    const h=m.querySelector('.wtitle');if(h&&M.contains(m)){h.innerHTML=`<img class="wlogo" src="${it.logo}" alt="${esc(it.title)}">`;h.querySelector('img').animate([{opacity:0},{opacity:1}],{duration:500})}}).catch(()=>{});
+    const h=m.querySelector('.wtitle');if(h&&M.contains(m)){h.innerHTML=`<img class="wlogo" src="${im(it.logo)}" alt="${esc(it.title)}">`;h.querySelector('img').animate([{opacity:0},{opacity:1}],{duration:500})}}).catch(()=>{});
   if(it.tmdbId&&S.tmdb&&on)tmdb(`/${k==='movies'?'movie':'tv'}/${it.tmdbId}`,{language:'id-ID',append_to_response:'credits'}).then(d=>{
     const cast=(d.credits?.cast||[]).slice(0,5).map(x=>x.name).join(', '),dir=(d.credits?.crew||[]).filter(x=>x.job==='Director').map(x=>x.name).join(', ')||(d.created_by||[]).map(x=>x.name).join(', ');
     const sd=m.querySelector('#wside');if(sd)sd.innerHTML=[['Pemeran',cast],[k==='movies'?'Sutradara':'Kreator',dir],['Genre',(d.genres||[]).map(x=>x.name).join(', ')]].filter(x=>x[1]).map(([a,b])=>`<p><span>${a}:</span> ${esc(b)}</p>`).join('');
@@ -1005,10 +1323,40 @@ function watchDetail(k,it){
     const ex=m.querySelector('#wextra');if(ex)ex.textContent=[rt,g].filter(Boolean).join(' · ');
     const ds=m.querySelector('#wdesc');if(ds&&!it.note&&d.overview){ds.textContent=d.overview;ds.title=d.overview}}).catch(()=>{});
 }
-function openBook(p){
+// ---------- file PDF buku: disimpen di IndexedDB (localStorage kekecilan), dibuka sebagai blob ----------
+const fdb=()=>new Promise((res,rej)=>{const r=indexedDB.open('diary-files',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+async function fileOp(mode,fn){const db=await fdb();return new Promise((res,rej)=>{const tx=db.transaction('f',mode),st=tx.objectStore('f'),rq=fn(st);tx.oncomplete=()=>res(rq?.result);tx.onerror=()=>rej(tx.error)})}
+const filePut=(id,b)=>fileOp('readwrite',st=>st.put(b,id)),fileGet=id=>fileOp('readonly',st=>st.get(id)),fileDel=id=>fileOp('readwrite',st=>st.delete(id)).catch(()=>{});
+// judul dari nama file: buang ekstensi, garis bawah, tag kayak (z-lib.org), [PDF], tahun, dsb
+function pdfTitle(n){return n.replace(/\.pdf$/i,'').replace(/[\(\[][^\)\]]*[\)\]]/g,' ').replace(/[_+]+/g,' ').replace(/\b(ebook|e-book|pdf|z-lib|zlib|libgen|scan)\b/gi,' ').replace(/\s+/g,' ').trim()}
+let pdfjsP=null;
+const pdfjs=()=>pdfjsP||=import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs').then(m=>{m.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';return m});
+// baca metadata (judul, penulis) + render halaman pertama jadi cover cadangan
+async function pdfInfo(file){try{const lib=await pdfjs(),doc=await lib.getDocument({data:await file.arrayBuffer()}).promise;
+    const md=(await doc.getMetadata().catch(()=>null))?.info||{},pg=await doc.getPage(1),vp0=pg.getViewport({scale:1}),sc=360/vp0.width,vp=pg.getViewport({scale:sc});
+    const c=document.createElement('canvas');c.width=vp.width;c.height=vp.height;await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
+    const r={title:(md.Title||'').trim(),author:(md.Author||'').trim(),pages:doc.numPages,cover:c.toDataURL('image/jpeg',.8)};doc.destroy();return r}catch(_){return{}}}
+const tok=t=>normT(t).split(' ').filter(w=>w.length>1);
+function titleMatch(a,b){const x=tok(a),y=tok(b);if(!x.length||!y.length)return false;const hit=x.filter(w=>y.includes(w)).length;return hit/Math.min(x.length,y.length)>=.8&&hit/Math.max(x.length,y.length)>=.5}
+async function importPDFs(files){go('books');tab.books='watch';let done=0,skip=0,ol=0;const tt=document.createElement('div');tt.className='toast';document.body.append(tt);
+  for(const f of files){tt.textContent=`Memproses ${done+skip+1} dari ${files.length}: ${f.name}`;
+    const info=await pdfInfo(f),guess=info.title&&info.title.length>2&&!/^(untitled|microsoft word|document)/i.test(info.title)?info.title:pdfTitle(f.name);
+    const o={id:uid(),at:Date.now(),fav:false,wl:true,title:guess,author:info.author||'',year:'',rating:0,note:'',fileName:f.name};if(info.pages)o.pages=info.pages;
+    // validasi ke Open Library: cuma dipake kalau judulnya beneran cocok
+    if(net())try{const res=await gbooks([guess,o.author].filter(Boolean).join(' '));const x=res.find(r=>titleMatch(r.title,guess)||titleMatch(r.title,pdfTitle(f.name)));
+      if(x){o.title=x.title;o.author=x.author||o.author;o.year=x.year||'';o.olKey=x.id;o.ebook=x.ebook;if(x.rating)o.gbRating=x.rating;if(x.pages&&!o.pages)o.pages=x.pages;
+        const ds=await olDesc(x.id).catch(()=>'');if(ds)o.note=ds;if(x.img){const c=await Promise.race([gbCover(x.img),new Promise(r=>setTimeout(()=>r(''),15000))]);if(c)o.cover=c}ol++}}catch(_){}
+    if(!o.cover&&info.cover)o.cover=info.cover;
+    if(S.books.some(b=>normT(b.title)===normT(o.title)&&(!b.author||!o.author||normA(b.author)===normA(o.author)))){skip++;continue}
+    S.books.push(o);save();done++;if(S.page==='books'&&!document.querySelector('.modal'))render()}
+  tt.remove();toast(`${done} buku masuk ke To Be Read${ol?`, ${ol} dicocokin ke Open Library`:''}${skip?`, ${skip} udah ada jadi dilewati`:''}`);render()}
+async function openBookFile(it){const w=window.open('','_blank');try{const b=await fileGet(it.fileId);if(!b)throw 0;const u=URL.createObjectURL(b);if(w)w.location=u;else window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),6e4)}
+  catch(_){w?.close();toast('File PDF-nya gak ketemu di perangkat ini')}}
+const bookPath=it=>it.path||(it.fileName&&S.bookDir?S.bookDir.replace(/[\/\\]+$/,'')+'/'+it.fileName:'');
+function openBook(p){navigator.clipboard?.writeText(p).catch(()=>{});
   if(window.diaryNative?.openPath)return window.diaryNative.openPath(p); // kalau nanti dibungkus Electron/Tauri
   const url=/^[a-z]+:\/\//i.test(p)?p:'file://'+encodeURI(p.startsWith('/')?p:'/'+p.replace(/\\/g,'/'));
-  const w=window.open(url,'_blank');if(!w)toast('Popup diblokir browser, izinkan dulu ya');
+  window.open(url,'_blank');toast('Path disalin. Kalau gak kebuka, di Finder tekan Cmd+Shift+G terus tempel');
 }
 
 /* ---------- sholat ---------- */
@@ -1044,7 +1392,7 @@ function getTimes(d){const c=sholatCfg(),day=c.mqId&&c.mq[c.mqId+'|'+ymOf(d)]?.d
     ['imsak','subuh','terbit','dhuha','dzuhur','ashar','maghrib','isya'].forEach(k=>{const [h,mi]=day[k].split(':').map(Number);o[k]=new Date(y,m-1,dd,h,mi)});return o}
   return Object.assign(prayerTimes(d,c.lat,c.lng),{src:'hitung'})}
 let mqBusy=false;
-async function syncSholat(){const c=sholatCfg();if(!c.mqId||mqBusy||!navigator.onLine)return;
+async function syncSholat(){const c=sholatCfg();if(!c.mqId||mqBusy||!net())return;
   const now=new Date(),months=[ymOf(now)];if(now.getDate()>=25){const n=new Date(now.getFullYear(),now.getMonth()+1,1);months.push(ymOf(n))}
   const need=months.filter(m=>{const e=c.mq[c.mqId+'|'+m];return !e||Date.now()-e.at>3*864e5});if(!need.length)return;
   mqBusy=true;let changed=false;
@@ -1059,7 +1407,7 @@ function pickCity(){const c=sholatCfg();
   const list=items=>res.innerHTML=items.map(([id,n,lat,lng])=>`<div class="task" style="cursor:pointer" data-id="${id||''}" data-n="${esc(n)}" ${lat!=null?`data-lat="${lat}" data-lng="${lng}"`:''}><span class="tt">${esc(n)}</span><span class="muted" style="margin-left:auto">${id?'Kemenag':'Offline'}</span></div>`).join('')||'<div class="empty" style="padding:10px 0">Gak ketemu.</div>';
   const offline=t=>list(CITIES.filter(x=>x[0].toLowerCase().includes(t.toLowerCase())).map(x=>[null,x[0],x[1],x[2]]));
   let tm;q.oninput=()=>{clearTimeout(tm);const t=q.value.trim();if(t.length<3)return res.innerHTML='';
-    if(!navigator.onLine)return offline(t);
+    if(!net())return offline(t);
     tm=setTimeout(async()=>{try{const j=await (await fetch(MQ+'kabkota/cari/'+encodeURIComponent(t))).json();list((j.data||[]).map(x=>[x.id,x.lokasi]))}catch(_){offline(t)}},350)};
   res.onclick=e=>{const el=e.target.closest('[data-n]');if(!el)return;const n=el.dataset.n;
     if(el.dataset.id){c.mqId=el.dataset.id;c.mqName=n;const base=n.replace(/^(KOTA|KAB\.)\s+/,'').toLowerCase(),f=CITIES.find(x=>x[0].toLowerCase()===base);if(f){c.lat=f[1];c.lng=f[2]}c.city=f?f[0]:c.city}
@@ -1068,15 +1416,133 @@ function pickCity(){const c=sholatCfg();
   md.querySelector('[data-geo]').onclick=()=>{if(!navigator.geolocation)return toast('Lokasi gak didukung di perangkat ini');
     navigator.geolocation.getCurrentPosition(p=>{c.mqId='';c.mqName='';c.city='Lokasi saya';c.lat=p.coords.latitude;c.lng=p.coords.longitude;save();md.remove();pSholat();toast('Pakai hitungan dari lokasi kamu')},()=>toast('Gagal ambil lokasi'))};
 }
+let prayTab='sholat';
+function prayTabs(extra=''){return`<div class="row">${[['sholat','dawn','Sholat'],['dzikir','tasbih','Dzikir'],['puasa','moon','Puasa']].map(([v,i,l])=>`<button class="opt ${prayTab===v?'on':''}" data-pt="${v}">${ic(i)} ${l}</button>`).join('')}${extra}</div>`}
+function prayWire(){M.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{prayTab=b.dataset.pt;dzCur=null;pSholat()})}
+/* ---------- dzikir + counter tasbih ---------- */
+const DZ=[
+ ['paket','Dzikir setelah sholat','سُبْحَانَ اللّٰهِ · اَلْحَمْدُ لِلّٰهِ · اَللّٰهُ أَكْبَرُ','Tasbih, tahmid, takbir masing-masing 33 kali, ditutup tahlil',0],
+ ['tasbih','Subhanallah','سُبْحَانَ اللّٰهِ','Maha Suci Allah',33],
+ ['tahmid','Alhamdulillah','اَلْحَمْدُ لِلّٰهِ','Segala puji bagi Allah',33],
+ ['takbir','Allahu Akbar','اَللّٰهُ أَكْبَرُ','Allah Maha Besar',33],
+ ['tahlil','La ilaha illallah','لَا إِلٰهَ إِلَّا اللّٰهُ','Tiada Tuhan selain Allah',100],
+ ['istighfar','Astaghfirullah','أَسْتَغْفِرُ اللّٰهَ','Aku memohon ampun kepada Allah',100],
+ ['istighfar2','Astaghfirullahal \'azhim','أَسْتَغْفِرُ اللّٰهَ الْعَظِيْمَ','Aku memohon ampun kepada Allah Yang Maha Agung',100],
+ ['tasbihbihamdih','Subhanallahi wa bihamdihi','سُبْحَانَ اللّٰهِ وَبِحَمْدِهِ','Maha Suci Allah dan segala puji bagi-Nya',100],
+ ['tasbihazhim','Subhanallahil \'azhim','سُبْحَانَ اللّٰهِ الْعَظِيْمِ','Maha Suci Allah Yang Maha Agung',33],
+ ['baqiyat','Subhanallah wal hamdulillah wa la ilaha illallah wallahu akbar','سُبْحَانَ اللّٰهِ وَالْحَمْدُ لِلّٰهِ وَلَا إِلٰهَ إِلَّا اللّٰهُ وَاللّٰهُ أَكْبَرُ','Maha Suci Allah, segala puji bagi Allah, tiada Tuhan selain Allah, Allah Maha Besar',33],
+ ['hauqalah','La hawla wa la quwwata illa billah','لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللّٰهِ','Tiada daya dan kekuatan kecuali dengan pertolongan Allah',33],
+ ['hasbunallah','Hasbunallah wa ni\'mal wakil','حَسْبُنَا اللّٰهُ وَنِعْمَ الْوَكِيْلُ','Cukuplah Allah bagi kami, dan Dia sebaik-baik pelindung',33],
+ ['yunus','La ilaha illa anta subhanaka inni kuntu minazh zhalimin','لَا إِلٰهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِيْنَ','Tiada Tuhan selain Engkau, Maha Suci Engkau, sungguh aku termasuk orang yang zalim',33],
+ ['shalawat','Allahumma shalli \'ala sayyidina Muhammad','اَللّٰهُمَّ صَلِّ عَلٰى سَيِّدِنَا مُحَمَّدٍ','Ya Allah, limpahkan shalawat kepada junjungan kami Nabi Muhammad',100],
+ ['bebas','Hitung bebas','','Counter tanpa target, buat dzikir apa aja',0]];
+const DZPAKET=[['tasbih',33],['tahmid',33],['takbir',33],['tahlil_akhir',1]];
+const DZEND=['La ilaha illallahu wahdahu la syarika lah, lahul mulku wa lahul hamdu wa huwa \'ala kulli syai\'in qadir','لَا إِلٰهَ إِلَّا اللّٰهُ وَحْدَهُ لَا شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلٰى كُلِّ شَيْءٍ قَدِيْرٌ','Tiada Tuhan selain Allah Yang Maha Esa, tiada sekutu bagi-Nya. Milik-Nya kerajaan dan pujian, dan Dia Maha Kuasa atas segala sesuatu'];
+// dzikir buatan user disimpen di S.dzCustom, formatnya sama kayak DZ
+const dzAll=()=>[...DZ.slice(0,-1),...(S.dzCustom||[]).map(x=>[x.id,x.l,x.a,x.m,x.t]),DZ[DZ.length-1]];
+function dzForm(c){const md=modal(`<h1>${c?'Edit dzikir':'Dzikir baru'}</h1>
+    <label>Bacaan (latin)</label><input name="l" value="${esc(c?.l||'')}" placeholder="Misal Ya Hayyu Ya Qayyum">
+    <label>Teks Arab (opsional)</label><input name="a" dir="rtl" lang="ar" value="${esc(c?.a||'')}" placeholder="يَا حَيُّ يَا قَيُّوْمُ">
+    <label>Arti (opsional)</label><input name="m" value="${esc(c?.m||'')}" placeholder="Wahai Yang Maha Hidup, wahai Yang Maha Berdiri Sendiri">
+    <label>Target</label><input name="t" type="number" min="0" inputmode="numeric" value="${c?c.t:33}"><div class="muted" style="margin-top:6px">Isi 0 kalau gak pake target.</div>
+    <div class="row" style="margin-top:20px"><button class="btn" data-s>Simpan</button><button class="ghost" data-x>Batal</button>${c?`<button class="icbtn" data-d title="Hapus" style="margin-left:auto">${ic('trash')}</button>`:''}</div>`);
+  const v=n=>md.querySelector(`[name=${n}]`).value.trim();md.querySelector('[name=l]').focus();md.querySelector('[data-x]').onclick=()=>md.remove();
+  md.querySelector('[data-s]').onclick=()=>{if(!v('l'))return md.querySelector('[name=l]').focus();S.dzCustom=S.dzCustom||[];
+    const o=c||{id:'c_'+uid()};Object.assign(o,{l:v('l'),a:v('a'),m:v('m'),t:Math.max(0,parseInt(v('t'))||0)});if(!c)S.dzCustom.push(o);save();md.remove();pSholat();toast(c?'Dzikir diubah':'Dzikir ditambah')};
+  md.querySelector('[data-d]')?.addEventListener('click',()=>{if(!confirm(`Hapus ${c.l}?`))return;S.dzCustom=S.dzCustom.filter(x=>x!==c);save();md.remove();dzCur=null;pSholat()})}
+let dzCur=null,dzSaveT=0,dzDay='',dzTick=0;
+// hitungan per dzikir per hari (zona waktu perangkat); ganti hari = mulai dari 0 lagi, hari sebelumnya jadi riwayat
+const dzGet=(id,d=todayStr())=>((S.dzlog||{})[d]||{})[id]||0;
+// counter = total hari ini dikurangi titik reset; riwayat selalu pake total, jadi "Ulang dari 0" gak ngurangin riwayat
+const dzCnt=()=>Math.max(0,dzGet(dzCur)-dzGet('_b_'+dzCur));
+function dzSet(id,n){const d=todayStr();S.dzlog=S.dzlog||{};const l=S.dzlog[d]=S.dzlog[d]||{};l[id]=n;
+  const cut=dkey(new Date(Date.now()-366*864e5));for(const k in S.dzlog)if(k<cut)delete S.dzlog[k];clearTimeout(dzSaveT);dzSaveT=setTimeout(save,600)}
+const DZCUM=DZPAKET.reduce((a,[,n])=>[...a,(a[a.length-1]||0)+n],[]);
+// paket: total tap dipecah jadi bagian ke berapa + hitungan di bagian itu
+function dzPos(T){for(let i=0;i<DZCUM.length;i++)if(T<=DZCUM[i]){const prev=DZCUM[i-1]||0;if(T===DZCUM[i]&&i<DZCUM.length-1&&T>0)return{step:i,n:T-prev};return{step:i,n:T-prev}}return{step:DZCUM.length-1,n:DZPAKET[DZPAKET.length-1][1]}}
+function pDzikir(){if(dzCur)return dzCounter();const tl=(S.dzlog||{})[todayStr()]||{};
+  M.innerHTML=head('','Pray')+prayTabs(`<button class="btn rnd" id="dzadd" style="margin-left:auto" title="Tambah dzikir">${ic('plus')}</button>`)+`<div class="dzlist">${dzAll().map(([id,l,a,m,t])=>`<button class="card dzi ${id.startsWith('c_')?'own':''}" data-dz="${id}">
+    ${a?`<div class="dzar" dir="rtl" lang="ar">${a}</div>`:''}<b>${esc(l)}</b><span class="muted">${esc(m)}</span>
+    <span class="dzmeta">${t?t+'x':id==='paket'?'33 · 33 · 33 · 1':'Tanpa target'}${tl[id]?` · hari ini ${tl[id]}`:''}</span></button>`).join('')}</div>
+    <div class="muted" style="margin-top:14px">Teks Arab dan artinya ditulis ulang manual. Kalau ada yang keliru, bilang ya biar dibenerin.</div>`;
+  prayWire();$('#dzadd').onclick=()=>dzForm();M.querySelectorAll('[data-dz]').forEach(b=>b.onclick=()=>{dzCur=b.dataset.dz;pSholat()})}
+function dzCounter(){dzDay=todayStr();const d=dzAll().find(x=>x[0]===dzCur),pk=dzCur==='paket',T=dzCnt(),pos=pk?dzPos(T):{step:0,n:T},st=pk?DZPAKET[pos.step]:null;
+  const cur=pk?(st[0]==='tahlil_akhir'?['',DZEND[0],DZEND[1],DZEND[2]]:dzAll().find(x=>x[0]===st[0])):d,target=pk?st[1]:d[4],dzN=pos.n,total=pk?DZCUM[DZCUM.length-1]:target,doneAll=pk&&T>=total;
+  const hist=[...Array(366)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-i);return{x,k:dkey(x),n:dzGet(dzCur,dkey(x))}}).filter(h=>h.n);
+  M.innerHTML=head('','Pray')+prayTabs()+`<div class="row" style="margin:-4px 0 14px"><button class="ghost" id="dzback">${ic('left')} Semua dzikir</button>${pk?`<span class="muted">Bagian ${pos.step+1} dari ${DZPAKET.length}</span>`:''}${dzCur.startsWith('c_')?`<button class="icbtn" id="dzedit" title="Edit dzikir" style="margin-left:auto">${ic('quick')}</button>`:''}</div>
+  <button class="card dztap ${target&&dzN>=target?'full':''}" id="dztap">
+    ${cur[2]?`<div class="dzar big" dir="rtl" lang="ar">${cur[2]}</div>`:''}<b>${esc(cur[1])}</b><span class="muted">${esc(cur[3])}</span>
+    <div class="dzn">${dzN}</div><div class="dzt">${target?(dzN>=target?(doneAll?'Selesai, alhamdulillah':pk?'Tap lagi buat lanjut ke bagian berikutnya':'Target tercapai, boleh lanjut'):'dari '+target):'Tap di mana aja buat ngitung'}</div>
+    ${target?`<div class="dzbar"><i style="width:${Math.min(100,dzN/target*100)}%"></i></div>`:''}</button>
+  <div class="row" style="margin-top:14px"><button class="ghost" id="dzreset">Ulang dari 0</button><span class="muted">Bisa juga pake Spasi atau Enter. Ulang dari 0 cuma ngereset counter, riwayat hari ini tetep nambah. Counter mulai dari 0 lagi jam 00.00.</span></div>
+  <h2>Riwayat</h2>${hist.length?'':'<div class="muted">Belum ada riwayat buat dzikir ini.</div>'}<div class="card pzlist" ${hist.length?'':'hidden'}>${hist.map(h=>`<div class="pzr" ${h.k===dzDay?'data-today':''}><span style="flex:1"><b>${h.k===dzDay?'Hari ini':h.x.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'short'})}</b></span>
+    <span class="${total&&h.n>=total?'dzok':'muted'}">${h.n?`${h.n}${total?' / '+total:''} kali`:'Belum'}</span>${total&&h.n>=total?ic('check'):''}</div>`).join('')}</div>`;
+  prayWire();$('#dzback').onclick=()=>{dzCur=null;pSholat()};$('#dzedit')?.addEventListener('click',()=>dzForm((S.dzCustom||[]).find(x=>x.id===dzCur)));
+  $('#dzreset').onclick=()=>{dzSet('_b_'+dzCur,dzGet(dzCur));dzCounter()};
+  $('#dztap').onclick=dzTap;
+  clearInterval(dzTick);dzTick=setInterval(()=>{if(S.page!=='sholat'||prayTab!=='dzikir'||!dzCur)return clearInterval(dzTick);if(todayStr()!==dzDay)dzCounter()},30000)}
+function dzTap(){if(todayStr()!==dzDay)return dzCounter();
+  const pk=dzCur==='paket',T=dzCnt(),tot=dzGet(dzCur);if(pk&&T>=DZCUM[DZCUM.length-1])return;
+  dzSet(dzCur,tot+1);const target=pk?DZPAKET[dzPos(T+1).step][1]:dzAll().find(x=>x[0]===dzCur)[4],n=pk?dzPos(T+1).n:T+1;
+  if(target&&n===target)navigator.vibrate?.([60,40,60]);else navigator.vibrate?.(12);
+  if(pk&&dzPos(T+1).step!==dzPos(T).step||target&&n===target)return dzCounter();
+  const el=$('.dzn');if(el){el.textContent=n;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+  const b=$('.dzbar i');if(b&&target)b.style.width=Math.min(100,n/target*100)+'%';
+  const hr=$('.pzlist .pzr[data-today] span:nth-child(2)');if(!hr)return dzCounter();hr.textContent=`${tot+1}${(pk?DZCUM[DZCUM.length-1]:target)?' / '+(pk?DZCUM[DZCUM.length-1]:target):''} kali`}
+addEventListener('keydown',e=>{if(S.page!=='sholat'||prayTab!=='dzikir'||!dzCur||document.querySelector('.modal'))return;if(e.target?.matches?.('input,textarea,select,button'))return;
+  if(e.key===' '||e.key==='Enter'){e.preventDefault();dzTap()}});
+/* ---------- puasa: jadwal dari kalender Hijriah (Umm al-Qura), catatan lancar / tidak sempurna ---------- */
+const HM=['Muharram','Safar','Rabiul Awal','Rabiul Akhir','Jumadil Awal','Jumadil Akhir','Rajab','Syaban','Ramadan','Syawal','Dzulqaidah','Dzulhijjah'];
+const hfmt=new Intl.DateTimeFormat('en-u-ca-islamic-umalqura-nu-latn',{day:'numeric',month:'numeric',year:'numeric'});
+const hij=d=>{d=new Date(d.getTime()-(S.hijriAdj||0)*864e5);const p=Object.fromEntries(hfmt.formatToParts(d).map(x=>[x.type,x.value]));return[parseInt(p.year),+p.month,+p.day]};
+function yearDays(Y){const out=[];for(let d=new Date(Y,0,1);d.getFullYear()===Y;d.setDate(d.getDate()+1)){const x=new Date(d);out.push({d:x,k:dkey(x),h:hij(x)})}return out}
+let puasaYear=0;
+function pPuasa(){const today=todayStr(),now=new Date();
+  if(!puasaYear){const ram=yearDays(now.getFullYear()).filter(x=>x.h[1]===9);puasaYear=ram.length&&ram[ram.length-1].k<today?now.getFullYear()+1:now.getFullYear()}
+  const Y=puasaYear,days=yearDays(Y),log=S.puasa=S.puasa||{},rg={};days.filter(x=>x.h[1]===9).forEach(x=>(rg[x.h[0]]=rg[x.h[0]]||[]).push(x));
+  // kadang ada 2 Ramadan di satu tahun Masehi (misal 2030): pakai yang paling banyak harinya di tahun ini
+  const ram=Object.values(rg).sort((a,b)=>b.length-a.length)[0]||[],hy=ram[0]?.h[0];
+  const f=d=>d.toLocaleDateString('id-ID',{weekday:'short',day:'numeric',month:'short'});
+  const past=ram.filter(x=>x.k<=today),ok=past.filter(x=>log[x.k]==='ok').length,pt=past.filter(x=>log[x.k]==='part').length,un=past.length-ok-pt;
+  const btns=x=>x.k>today?'<span class="muted pz-wait">Belum waktunya</span>':`<button class="pzb ${log[x.k]==='ok'?'on ok':''}" data-pz="${x.k}" data-v="ok" title="Puasa lancar">${ic('check')}</button><button class="pzb part ${log[x.k]==='part'?'on':''}" data-pz="${x.k}" data-v="part">Tidak sempurna</button>`;
+  // ringkasan
+  const segs=[{n:'Lancar',v:ok,c:'#3f8a4a'},{n:'Tidak sempurna',v:pt,c:'#d08a2e'},{n:'Belum dicatat',v:un,c:'color-mix(in srgb,var(--ink) 18%,transparent)'}].filter(x=>x.v);
+  const T=past.length,C=2*Math.PI*84;let a=0;const arcs=T?segs.map(x=>{const fr=x.v/T,o=`<circle cx="100" cy="100" r="84" stroke="${x.c}" stroke-dasharray="${Math.max(fr*C-(segs.length>1?C*.012:0),.5)} ${C}" stroke-dashoffset="${-a*C}"></circle>`;a+=fr;return o}).join(''):`<circle cx="100" cy="100" r="84" stroke="color-mix(in srgb,var(--ink) 12%,transparent)"></circle>`;
+  const toStart=ram[0]?Math.ceil((ram[0].d-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5):0;
+  const debt=past.filter(x=>log[x.k]==='part');
+  const summary=`<div class="card"><div class="dwrap"><div class="dnut"><svg viewBox="0 0 200 200">${arcs}</svg><div class="dmid"><span class="step">Ramadan ${hy||''} H</span><b>${T?Math.round(ok/ram.length*100)+'%':toStart>0?toStart+' hari lagi':'-'}</b><span class="muted" style="font-size:11px">${T?`${ok} dari ${ram.length} hari lancar`:'Belum mulai'}</span></div></div>
+    <div class="dleg">${[['Lancar',ok,'#3f8a4a'],['Tidak sempurna',pt,'#d08a2e'],['Belum dicatat',un,'color-mix(in srgb,var(--ink) 25%,transparent)'],['Belum waktunya',ram.length-past.length,'transparent']].map(([n,v,c])=>`<div class="lr"><span class="sw" style="background:${c};${c==='transparent'?'border:1.5px solid var(--line)':''}"></span><span style="flex:1">${n}</span><b>${v} hari</b><span class="pc2">${ram.length?Math.round(v/ram.length*100):0}%</span></div>`).join('')}
+    ${debt.length?`<h4>Tidak sempurna (perlu qadha)</h4><div class="muted" style="font-size:13px;line-height:1.6">${debt.map(x=>f(x.d)).join(', ')}</div>`:''}</div></div></div>`;
+  // sunnah & hari penting
+  const pick=(m,dd)=>days.filter(x=>x.h[1]===m&&x.h[2]===dd);
+  const ev=[...pick(10,1).map(x=>[x,'Idul Fitri','haram']),...pick(12,9).map(x=>[x,'Puasa Arafah','sunnah']),...pick(12,10).map(x=>[x,'Idul Adha','haram']),...[11,12,13].flatMap(dd=>pick(12,dd)).map(x=>[x,'Hari Tasyrik','haram']),
+    ...pick(1,9).map(x=>[x,'Puasa Tasu\'a','sunnah']),...pick(1,10).map(x=>[x,'Puasa Asyura','sunnah'])].sort((p,q)=>p[0].k<q[0].k?-1:1);
+  const bidh=[];days.forEach(x=>{if(x.h[2]>=13&&x.h[2]<=15&&x.h[1]!==9&&!(x.h[1]===12&&x.h[2]===13)){const key=x.h[0]+'-'+x.h[1];let g=bidh.find(b=>b.key===key);if(!g)bidh.push(g={key,m:x.h[1],y:x.h[0],d:[]});g.d.push(x)}});
+  const chip=x=>`<button class="pzc ${log[x.k]||''}" data-pzc="${x.k}" ${x.k>today?'disabled':''} title="${x.k>today?'Belum waktunya':'Klik: lancar, klik lagi: tidak sempurna, klik lagi: hapus'}">${x.d.getDate()} ${x.d.toLocaleDateString('id-ID',{month:'short'})}</button>`;
+  const sunnahN=Object.entries(log).filter(([k,v])=>k.startsWith(Y+'-')&&v==='ok'&&!ram.some(r=>r.k===k)).length;
+  M.innerHTML=head('','Pray')+prayTabs()+`<div class="row" style="margin:-4px 0 14px"><button class="icbtn" id="pzprev" title="Tahun sebelumnya">${ic('left')}</button><b style="font:900 18px var(--f)">${Y}</b><button class="icbtn" id="pznext" title="Tahun berikutnya" style="transform:scaleX(-1)">${ic('left')}</button></div>
+  ${summary}
+  <h2>Ramadan ${hy||''} H</h2><div class="muted" style="margin:-6px 0 12px">${ram.length?`${f(ram[0].d)} sampai ${f(ram[ram.length-1].d)} ${Y}. `:''}Dihitung otomatis dari kalender Hijriah Umm al-Qura, jadi jalan buat tahun berapa pun. Kalau hasil sidang isbat Kemenag beda, geser di sini:
+  <span class="hadj">${[[-1,'Mundur 1 hari'],[0,'Sesuai kalender'],[1,'Maju 1 hari']].map(([v,l])=>`<button class="pzc ${(S.hijriAdj||0)===v?'ok':''}" data-adj="${v}">${l}</button>`).join('')}</span> Imsak dan Maghrib ikut lokasi di tab Sholat.</div>
+  <div class="pzgrid">${ram.map((x,i)=>{const t=getTimes(x.d);return`<div class="card pzd ${x.k===today?'now':''} ${log[x.k]||''}"><div class="pzh"><b>Hari ke-${i+1}</b><span class="muted">${f(x.d)}</span></div>
+    <div class="muted pzt">Imsak ${hm(t.imsak)} · Maghrib ${hm(t.maghrib)}</div><div class="pzbtns">${btns(x)}</div></div>`}).join('')}</div>
+  <h2>Puasa sunnah ${Y}</h2><div class="muted" style="margin:-6px 0 12px">Klik tanggal yang udah lewat: sekali lancar, dua kali tidak sempurna, tiga kali dihapus. Puasa sunnah lancar tahun ini: ${sunnahN} hari. Senin Kamis juga sunnah setiap minggu.</div>
+  <div class="card pzlist">${ev.filter(e=>e[2]==='sunnah').map(([x,n])=>`<div class="pzr"><span style="flex:1"><b>${n}</b><span class="muted"> · ${x.h[2]} ${HM[x.h[1]-1]} ${x.h[0]} H</span></span>${chip(x)}</div>`).join('')}
+    ${bidh.map(g=>`<div class="pzr"><span style="flex:1"><b>Ayyamul Bidh</b><span class="muted"> · 13-15 ${HM[g.m-1]} ${g.y} H</span></span><span class="pzchips">${g.d.map(chip).join('')}</span></div>`).join('')}</div>
+  <h2>Haram berpuasa</h2><div class="card pzlist">${ev.filter(e=>e[2]==='haram').map(([x,n])=>`<div class="pzr"><span style="flex:1"><b>${n}</b><span class="muted"> · ${x.h[2]} ${HM[x.h[1]-1]} ${x.h[0]} H</span></span><span class="muted">${f(x.d)}</span></div>`).join('')}</div>`;
+  M.querySelectorAll('[data-adj]').forEach(b=>b.onclick=()=>{S.hijriAdj=+b.dataset.adj;save();const y=M.scrollTop;pPuasa();M.scrollTop=y;toast(S.hijriAdj?`Semua tanggal Hijriah digeser ${S.hijriAdj>0?'maju':'mundur'} 1 hari`:'Balik ke kalender asli')});
+  prayWire();$('#pzprev').onclick=()=>{puasaYear--;pPuasa()};$('#pznext').onclick=()=>{puasaYear++;pPuasa()};
+  M.querySelectorAll('[data-pz]').forEach(b=>b.onclick=()=>{const k=b.dataset.pz,v=b.dataset.v;if(log[k]===v)delete log[k];else log[k]=v;save();const y=M.scrollTop;pPuasa();M.scrollTop=y});
+  M.querySelectorAll('[data-pzc]').forEach(b=>b.onclick=()=>{const k=b.dataset.pzc;log[k]=!log[k]?'ok':log[k]==='ok'?'part':undefined;if(!log[k])delete log[k];save();const y=M.scrollTop;pPuasa();M.scrollTop=y})}
 function pSholat(){
-  clearInterval(sholatTimer);
+  clearInterval(sholatTimer);if(prayTab==='dzikir')return pDzikir();if(prayTab==='puasa')return pPuasa();
   const c=sholatCfg(),now=new Date(),t=getTimes(now),today=dkey(now),done=c.log[today]||[];
   let next=PRAYERS.find(([k])=>t[k]>now),nextT;
   if(next)nextT=t[next[0]];else{next=PRAYERS[0];const tm=new Date(now);tm.setDate(tm.getDate()+1);nextT=getTimes(tm).subuh}
   const cur=[...PRAYERS].reverse().find(([k])=>t[k]<=now);
   const left=Math.max(0,Math.round((nextT-now)/6e4)),lh=Math.floor(left/60),lm=left%60;
   const week=[...Array(7)].map((_,i)=>{const d=new Date(now);d.setDate(d.getDate()-6+i);const k=dkey(d);return{k,d,n:(c.log[k]||[]).length}});
-  M.innerHTML=head(now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'}),'Sholat')+`
+  M.innerHTML=head('','Pray')+prayTabs()+`
   <div class="card shnext"><div><div class="step">Berikutnya</div><div class="stat">${next[1]} · ${hm(nextT)}</div><div class="muted">${lh?lh+' jam ':''}${lm} menit lagi</div></div>
     <div class="shloc"><button class="ghost" id="shcity">${ic('pin')} ${esc(c.mqId?c.mqName:c.city)}</button></div></div>
   <div class="shgrid">${PRAYERS.map(([k,n,i])=>`<div class="card sh ${cur&&cur[0]===k?'now':''} ${done.includes(k)?'done':''}" data-k="${k}">
@@ -1084,9 +1550,9 @@ function pSholat(){
     <button class="opt ${done.includes(k)?'on':''}" data-done style="margin-top:12px;width:100%">${ic('check')} ${done.includes(k)?'Udah':'Tandai'}</button></div>`).join('')}</div>
   <div class="muted" style="margin-top:12px">Imsak ${hm(t.imsak)} · Terbit ${hm(t.terbit)}${t.dhuha?' · Dhuha '+hm(t.dhuha):''} · ${t.src==='kemenag'?'Sumber: jadwal resmi Kemenag RI (MyQuran)':c.mqId?'Hitungan offline sementara, jadwal resmi diambil pas online':'Hitungan offline metode Kemenag dari koordinat '+esc(c.city)}</div>
   <h2>7 hari terakhir</h2><div class="card shweek">${week.map(w=>`<div class="shday ${w.k===today?'today':''}"><span class="step">${w.d.toLocaleDateString('id-ID',{weekday:'short'})}</span><div class="dots">${PRAYERS.map((_,i)=>`<i class="${i<w.n?'on':''}"></i>`).join('')}</div><b>${w.n}/5</b></div>`).join('')}</div>`;
-  $('#shcity').onclick=pickCity;syncSholat();
+  prayWire();$('#shcity').onclick=pickCity;syncSholat();
   M.querySelectorAll('.sh').forEach(el=>el.querySelector('[data-done]').onclick=()=>{const k=el.dataset.k,l=c.log[today]||[];c.log[today]=l.includes(k)?l.filter(x=>x!==k):[...l,k];save();pSholat()});
-  sholatTimer=setInterval(()=>{if(S.page==='sholat'&&!document.querySelector('.modal'))pSholat();else clearInterval(sholatTimer)},30000);
+  sholatTimer=setInterval(()=>{if(S.page==='sholat'&&prayTab==='sholat'&&!document.querySelector('.modal'))pSholat();else clearInterval(sholatTimer)},30000);
 }
 
 /* ---------- motor ---------- */
@@ -1208,26 +1674,71 @@ function pFinance(){
 }
 
 /* ---------- settings ---------- */
+let setTab='profil';
+const mbS=x=>(x/1048576).toLocaleString('id-ID',{maximumFractionDigits:x<1048576?2:1});
+// cache = respons yang disimpen service worker dari luar (API, poster, font), bukan data atau cover milik user
+async function cacheSize(){if(!self.caches)return null;let t=0;for(const k of await caches.keys()){const c=await caches.open(k);for(const r of await c.keys())if(new URL(r.url).origin!==location.origin){const x=await c.match(r);t+=x?(+x.headers.get('content-length')||(x.type==='opaque'?0:(await x.clone().blob()).size)):0}}return t}
+async function clearCache(){const n=await cacheSize()||0;if(self.caches)for(const k of await caches.keys()){const c=await caches.open(k);for(const r of await c.keys())if(new URL(r.url).origin!==location.origin)await c.delete(r)}
+  for(const o of [provCache,itcache])for(const k in o)delete o[k];S.songs.forEach(x=>{delete x.cvTried});save();return n}
 function pSettings(){
-  M.innerHTML=head('Punya kamu','Settings')+`<div style="max-width:460px">
+  M.innerHTML=head('Punya kamu','Settings')+`<div class="row">${[['profil','notes','Profil'],['tampilan','sun','Tampilan'],['app','play','Aplikasi'],['data','down','Data']].map(([v,i,l])=>`<button class="opt ${setTab===v?'on':''}" data-st="${v}">${ic(i)} ${l}</button>`).join('')}</div>
+    <div class="stabs" data-on="${setTab}" style="max-width:460px"><section data-sec="profil">
     <h2>Profil</h2><label>Nama</label><input id="sn" value="${esc(S.me.name)}"><label>Kelas</label><input id="sk" value="${esc(S.me.kelas)}" placeholder="TI 3A">
     <label>Agama</label><select id="sa"><option value="">Gak diisi</option>${AGAMA.map(a=>`<option ${S.me.agama===a?'selected':''}>${a}</option>`).join('')}</select>
-    <div class="muted" style="margin-top:6px">Kalau pilih Islam, menu Sholat bakal muncul.</div>
-    <h2>Appearance</h2><div class="row">${[['light','sun','Light'],['dark','moon','Dark'],['system','monitor','System']].map(([v,i,l])=>`<button class="opt ${S.theme===v?'on':''}" data-th="${v}">${ic(i)} ${l}</button>`).join('')}</div>
-    <h2>Movies & Series</h2><label>API key TMDB</label><input id="stm" type="password" autocomplete="off" data-lpignore data-1p-ignore value="${esc(S.tmdb||'')}" placeholder="API key atau read access token">
+    <div class="muted" style="margin-top:6px">Kalau pilih Islam, menu Pray bakal muncul.</div>
+    </section><section data-sec="tampilan"><h2>Appearance</h2><div class="row">${[['light','sun','Light'],['dark','moon','Dark'],['system','monitor','System']].map(([v,i,l])=>`<button class="opt ${S.theme===v?'on':''}" data-th="${v}">${ic(i)} ${l}</button>`).join('')}</div>
+    <h2>Sidebar</h2><div class="row"><button class="opt" id="rst">${ic('redo')} Reset urutan</button></div>
+    <div class="muted" style="margin-top:6px">Urutan menu sidebar bisa diatur dengan drag.</div>
+    </section><section data-sec="app"><h2>Movies & Series</h2><label>API key TMDB</label><input id="stm" type="password" autocomplete="off" data-lpignore data-1p-ignore value="${esc(S.tmdb||'')}" placeholder="API key atau read access token">
     <div class="muted" style="margin-top:6px">Gratis dari themoviedb.org (Settings, API). Dipake buat cari judul, rating, poster, dan trailer. Key cuma disimpen di perangkat ini.</div>
-    <h2>Data</h2><p class="muted" style="margin-bottom:12px">Semua data tersimpan offline di perangkat ini. Backup rutin biar aman.</p>
-    <div class="row"><button class="ghost" id="exp">Export backup</button><button class="ghost" id="imp">Import backup</button><input type="file" id="impf" accept=".json" hidden></div>
-    <p class="muted" style="margin-top:14px">Urutan menu sidebar bisa diatur dengan drag. <button class="link" id="rst">Reset urutan</button></p></div>`;
-  const pr=()=>{S.me={...S.me,name:$('#sn').value.trim(),kelas:$('#sk').value.trim(),agama:$('#sa').value};save();renderNav()};$('#sn').oninput=pr;$('#sk').oninput=pr;$('#sa').onchange=pr;$('#stm').oninput=e=>{S.tmdb=e.target.value.trim();save()};
+    <h2>Books</h2><label>Folder buku</label><input id="sbd" value="${esc(S.bookDir||'')}" placeholder="/Users/kamu/Books">
+    <div class="muted" style="margin-top:6px">Folder tempat file PDF buku kamu. Buku yang di-drop ke form disimpen sebagai folder ini ditambah nama file-nya.</div>
+    <h2>App default</h2><label>Musik</label><select id="smu"><option value="">Tanya tiap kali</option>${Object.entries(MUSIC).map(([k,[n]])=>`<option value="${k}" ${S.musicApp===k?'selected':''}>${n}</option>`).join('')}</select>
+    <label>Movies & Series</label><select id="swa"><option value="">Tanya tiap kali</option>${Object.entries(WATCH).map(([k,[n]])=>`<option value="${k}" ${S.watchApp===k?'selected':''}>${n}</option>`).join('')}</select>
+    <label>Buku</label><select id="srd"><option value="">Tanya tiap kali</option>${Object.entries(READ).map(([k,[n]])=>`<option value="${k}" ${S.readApp===k?'selected':''}>${n}</option>`).join('')}</select>
+    <div class="muted" style="margin-top:6px">Tombol Play dan Baca bakal langsung buka app ini. Kalau film atau series-nya gak ada di app pilihan, kamu tetep bisa pilih app lain.</div>
+    </section><section data-sec="data"><h2>Offline Mode</h2><label class="tgl"><input type="checkbox" id="soff" ${S.offline?'checked':''}><span class="tsw"></span><span>Matiin semua koneksi internet di diary</span></label>
+    <div class="muted" style="margin-top:6px">Gak nyari ke TMDB, Open Library, iTunes, atau jadwal sholat online, dan gak muter trailer. Semua data dan cover yang udah kesimpen tetep muncul. Cover lagu hasil import (yang cuma link) gak ditampilin.</div>
+    <h2>Data</h2><p class="muted" style="margin-bottom:6px">Semua data tersimpan offline di perangkat ini. Backup rutin biar aman.</p><p class="muted" id="stor" style="margin-bottom:12px">Ngitung ukuran data...</p>
+    <div class="row"><button class="ghost" id="exp">Export backup</button><button class="ghost" id="imp">Import backup</button><button class="ghost" id="clc">Hapus cache</button><input type="file" id="impf" accept=".json" hidden></div>
+    <div class="muted" style="margin-top:6px" id="cst">Cache: hasil pencarian online, poster dan font yang sempet di-download. Data dan cover kamu gak ikut kehapus.</div>
+    </section></div>`;stickHead();
+  cacheSize().then(n=>{const e=$('#cst');if(e&&n!=null)e.textContent=`Cache ${mbS(n)} MB: hasil pencarian online, poster dan font yang sempet di-download. Data dan cover kamu gak ikut kehapus.`});
+  $('#clc').onclick=async()=>{const n=await clearCache();toast(`Cache dihapus${n?`, ${mbS(n)} MB lega`:''}`);pSettings()};
+  M.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{setTab=b.dataset.st;M.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b));M.querySelector('.stabs').dataset.on=setTab;M.scrollTop=0});
+  const pr=()=>{S.me={...S.me,name:$('#sn').value.trim(),kelas:$('#sk').value.trim(),agama:$('#sa').value};save();renderNav()};$('#sn').oninput=pr;$('#sk').oninput=pr;$('#sa').onchange=pr;$('#stm').oninput=e=>{S.tmdb=e.target.value.trim();save()};$('#smu').onchange=e=>{S.musicApp=e.target.value;save()};$('#swa').onchange=e=>{S.watchApp=e.target.value;save()};$('#srd').onchange=e=>{S.readApp=e.target.value;save()};$('#sbd').oninput=e=>{S.bookDir=e.target.value.trim();save()};
   M.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();pSettings()});
   $('#rst').onclick=()=>{S.order=Object.keys(PAGES);save();renderNav();toast('Urutan direset')};
-  $('#exp').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([ser()],{type:'application/json'}));a.download=`diary-backup-${todayStr()}.json`;a.click()};
+  $('#soff').onchange=e=>{S.offline=e.target.checked;save();toast(S.offline?'Offline Mode nyala':'Offline Mode mati');if(!S.offline)coverQueue()};
+  storStat().then(t=>{const e=$('#stor');if(e)e.textContent=t});
+  $('#exp').onclick=async()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([await serFull()],{type:'application/json'}));a.download=`diary-backup-${todayStr()}.json`;a.click()};
   $('#imp').onclick=()=>$('#impf').click();
   $('#impf').onchange=async e=>{try{const d=JSON.parse(await e.target.files[0].text());if(!confirm('Import akan menimpa data sekarang. Lanjut?'))return;S=Object.assign({},blank,d);save();applyTheme();renderNav();render();toast('Backup dipulihkan')}catch(_){toast('File backup tidak valid')}};
 }
 
-renderNav();render();
+const ADZAN_TXT=['Sudah masuk waktu {s}','Waktunya adzan {s}','Adzan {s} berkumandang, yuk siap-siap sholat','{s} telah tiba, saatnya rehat sejenak','Panggilan sholat {s} sudah terdengar','Yuk tinggalin layar sebentar, waktunya {s}','Saatnya {s}, ambil wudhu dulu yuk','Waktu {s} sudah tiba','Rehat dulu, {s} sudah memanggil','{s} sudah masuk, jangan ditunda ya','Waktunya menghadap, sudah masuk {s}','Adzan {s} sudah berkumandang','Sebentar ya, waktunya sholat {s}','Pause dulu, sekarang waktu {s}','{s} dulu, lanjut nanti','Hayya alash sholah, waktunya {s}','Sudah waktunya {s}, yuk ke sajadah','Jeda sejenak untuk {s}','Waktu {s} tiba, tenangkan hati sebentar','Yuk sholat {s} tepat waktu','Adzan {s}, saatnya istirahat dari layar','Panggilan {s} sudah datang','Waktunya {s}, semoga lancar urusannya','Siapkan sajadah, waktunya {s}','Masuk waktu {s}, yuk sholat dulu','{s} memanggil, sebentar aja kok','Saatnya sholat {s}, tarik napas dulu','Sudah adzan {s}, yuk bergegas','Waktu {s} sudah masuk, jangan lupa ya','Hentikan sejenak, adzan {s} sedang berkumandang'];
+// kata-kata diacak per hari dan per waktu sholat (tetap sama selama hari itu)
+const adzanText=(day,k,n)=>{let h=2166136261;for(const ch of day)h=Math.imul(h^ch.charCodeAt(0),16777619)>>>0;
+  const r=()=>(h=Math.imul(h^h>>>15,0x2c1b3c6d)>>>0,h^=h>>>12,(h>>>0)/4294967296),p=[...ADZAN_TXT.keys()];
+  for(let i=p.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[p[i],p[j]]=[p[j],p[i]]}
+  return ADZAN_TXT[p[PRAYERS.findIndex(x=>x[0]===k)]].replace('{s}',n)};
+// pemberitahuan adzan: dicek tiap 5 detik (jam perangkat = zona waktu lokal), sekali per waktu sholat, tampil 10 detik
+const ADZAN_SHOW=10000,ADZAN_FADE=1500;let adzanOn=null;const adzanSeen=new Set(JSON.parse(sessionStorage.getItem('diary.adzanSeen')||'[]'));
+function adzanCheck(){if(!isMuslim())return;const now=new Date(),t=getTimes(now),day=dkey(now);
+  const hit=PRAYERS.find(([k])=>t[k]<=now&&now-t[k]<60000);if(!hit)return;const key=day+'|'+hit[0];if(adzanSeen.has(key))return;
+  adzanSeen.add(key);sessionStorage.setItem('diary.adzanSeen',JSON.stringify([...adzanSeen]));
+  adzanOn={icon:hit[2],text:adzanText(day,hit[0],hit[1]),until:Date.now()+ADZAN_SHOW};adzanApply();
+  setTimeout(adzanEnd,ADZAN_SHOW)}
+function adzanApply(){if(!adzanOn||Date.now()>adzanOn.until)return;const h=M.querySelector('h1');if(!h||h.dataset.adz)return;h.dataset.adz=1;
+  const n=document.createElement('div');n.className='adzan';n.innerHTML=ic(adzanOn.icon)+`<span>${esc(adzanOn.text)}</span>`;
+  const box=h.parentElement;if(getComputedStyle(box).position==='static')box.style.position='relative';
+  const hr=h.getBoundingClientRect(),br=box.getBoundingClientRect(),x=hr.left-br.left-box.clientLeft;n.style.left=x+'px';n.style.top=(hr.top-br.top-box.clientTop)+'px';n.style.height=hr.height+'px';n.style.maxWidth=(box.clientWidth-x)+'px';box.append(n);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{h.classList.add('adzan-off');n.classList.add('show')}))}
+function adzanEnd(){adzanOn=null;M.querySelectorAll('.adzan').forEach(n=>{n.classList.remove('show');setTimeout(()=>n.remove(),ADZAN_FADE)});
+  M.querySelectorAll('h1[data-adz]').forEach(h=>{h.classList.remove('adzan-off');delete h.dataset.adz})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)adzanCheck()});
+setInterval(adzanCheck,5000);
+imgBoot().finally(()=>{renderNav();render()});adzanCheck();setTimeout(coverQueue,4000);addEventListener('online',coverQueue);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
