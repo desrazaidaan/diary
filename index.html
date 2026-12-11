@@ -531,13 +531,16 @@ const ID_RX=[[/^(\d+) days late$/,'Telat $1 hari'],[/^(\d+) days left$/,'$1 hari
   [/^All Hijri dates shifted 1 day (later|earlier)$/,(m,a)=>`Semua tanggal Hijriah digeser ${a==='later'?'maju':'mundur'} 1 hari`],[/^(\d+) h (\d+) min left$/,'$1 jam $2 menit lagi'],[/^(\d+) min left$/,'$1 menit lagi'],[/^Day (\d+)$/,'Hari ke-$1']];
 const ID_SEG=Object.keys(ID_TX).filter(k=>(/^\s|\s$/.test(k)&&k.trim().length>2)||k.length>24).sort((a,b)=>b.length-a.length);
 const ADZAN_ID=['Sudah masuk waktu {s}','Waktunya adzan {s}','Adzan {s} berkumandang, yuk siap-siap sholat','{s} telah tiba, saatnya rehat sejenak','Panggilan sholat {s} sudah terdengar','Yuk tinggalin layar sebentar, waktunya {s}','Saatnya {s}, ambil wudhu dulu yuk','Waktu {s} sudah tiba','Rehat dulu, {s} sudah memanggil','{s} sudah masuk, jangan ditunda ya','Waktunya menghadap, sudah masuk {s}','Adzan {s} sudah berkumandang','Sebentar ya, waktunya sholat {s}','Pause dulu, sekarang waktu {s}','{s} dulu, lanjut nanti','Hayya alash sholah, waktunya {s}','Sudah waktunya {s}, yuk ke sajadah','Jeda sejenak untuk {s}','Waktu {s} tiba, tenangkan hati sebentar','Yuk sholat {s} tepat waktu','Adzan {s}, saatnya istirahat dari layar','Panggilan {s} sudah datang','Waktunya {s}, semoga lancar urusannya','Siapkan sajadah, waktunya {s}','Masuk waktu {s}, yuk sholat dulu','{s} memanggil, sebentar aja kok','Saatnya sholat {s}, tarik napas dulu','Sudah adzan {s}, yuk bergegas','Waktu {s} sudah masuk, jangan lupa ya','Hentikan sejenak, adzan {s} sedang berkumandang'];
-const isID=()=>S.lang==='id',LOC=()=>isID()?'id-ID':LOC(),NLOC=()=>isID()?'id-ID':'en-US';
+const isID=()=>S.lang==='id',LOC=()=>isID()?'id-ID':'en-GB',NLOC=()=>isID()?'id-ID':'en-US';
 function tr(t){if(!isID()||!t||typeof t!=='string')return t;const k=t.trim();if(!k)return t;
   if(ID_TX[k]!=null)return t.replace(k,ID_TX[k]);for(const [r,v] of ID_RX)if(r.test(k))return t.replace(k,k.replace(r,v));
   let o=t;for(const sg of ID_SEG)if(o.includes(sg))o=o.split(sg).join(ID_TX[sg]);return o.replace(/(\d+ [A-Za-z]{3}) to ([A-Za-z]{3},)/g,'$1 sampai $2')}
-function trNode(n){if(n.nodeType===3){if(n.parentElement?.closest('[contenteditable],textarea,script,style,.nbody,.rin,.dzwrap'))return;if(n.parentElement?.closest('aside,#tabbar,h1,.wtitle')&&!['Courses','Motorbike'].includes(n.nodeValue.trim()))return;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v;return}
-  if(n.nodeType!==1||n.closest('[contenteditable],.nbody'))return;for(const a of ['title','placeholder'])if(n.hasAttribute?.(a)){const v=tr(n.getAttribute(a));if(v!==n.getAttribute(a))n.setAttribute(a,v)}
-  const w=document.createTreeWalker(n,5);let x;while(x=w.nextNode())if(x!==n)trNode(x)}
+const trSkip=el=>!!el?.closest('[contenteditable],textarea,script,style,.nbody,.rin,.dzwrap');
+function trText(n){const pe=n.parentElement;if(!pe||trSkip(pe))return;const k=n.nodeValue.trim();if(pe.closest('aside,#tabbar,h1,.wtitle')&&!['Courses','Motorbike'].includes(k))return;const v=tr(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v}
+function trAttr(e){for(const a of ['title','placeholder']){const o=e.getAttribute?.(a);if(o){const v=tr(o);if(v!==o)e.setAttribute(a,v)}}}
+// tiap node cuma dicek sekali (dulu rekursif bertingkat, bikin halaman gede nge-hang)
+function trNode(n){if(n.nodeType===3)return trText(n);if(n.nodeType!==1||trSkip(n))return;trAttr(n);
+  const w=document.createTreeWalker(n,5,{acceptNode:x=>x.nodeType===1&&trSkip(x)?2:1});let x;while(x=w.nextNode())x.nodeType===3?trText(x):trAttr(x)}
 const trObs=new MutationObserver(ms=>{if(!isID())return;for(const m of ms){if(m.type==='characterData')trNode(m.target);else if(m.type==='attributes')trNode(m.target);else m.addedNodes.forEach(trNode)}});
 trObs.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['title','placeholder']});
 {const c0=window.confirm.bind(window);window.confirm=m=>c0(tr(m))}
