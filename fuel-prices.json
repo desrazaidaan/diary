@@ -1,0 +1,15 @@
+{
+ "date": "2026-12-09",
+ "source": "Harga resmi SPBU Pertamina, Shell, BP-AKR, Vivo",
+ "prices": {
+  "Pertalite": 10000,
+  "Pertamax": 15950,
+  "BP 92": 16130,
+  "Vivo Revvo 92": 16130,
+  "Pertamax Green": 19150,
+  "BP Ultimate": 19330,
+  "Vivo Revvo 95": 19330,
+  "Pertamax Turbo": 19600,
+  "Shell V-Power Nitro+": 19600
+ }
+}

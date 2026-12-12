@@ -1,8 +1,8 @@
 // Service worker: bikin app bisa dibuka offline.
-// Halaman app: ambil versi terbaru kalau online, pakai cache kalau offline.
+// Halaman app: selalu cek versi terbaru ke server kalau online (no-cache), pakai cache kalau offline.
 // Font: pakai cache dulu, update di belakang.
 // Lainnya (trailer YouTube, dll): gak disentuh, tetap butuh internet.
-const CACHE = 'diary-v1';
+const CACHE = 'diary-v2';
 const APP = ['./', './index.html'];
 
 self.addEventListener('install', e => {
@@ -24,7 +24,7 @@ self.addEventListener('fetch', e => {
 
   if (url.origin === location.origin) {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then(res => {
           if (res.ok) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
           return res;
