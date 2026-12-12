@@ -1399,6 +1399,18 @@ async function coverQueue(){if(cvRun)return;cvRun=true;let gap=400,lastR=0;const
     finally{busy.delete(it)}
     await sleep(gap)}};
   try{await Promise.all([worker(),worker(),worker()])}finally{save();paint();cvRun=false}}
+// poster film/series yang ilang (misal abis hapus data situs) diambil ulang otomatis: TMDB kalau ada key, kalau gak ada pakai iTunes (gratis tanpa key)
+let pvRun=false;
+async function posterQueue(){if(pvRun||!net())return;pvRun=true;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+  try{for(const c of ['movies','series'])for(const it of S[c]||[]){if(!net())break;if(im(it.cover)||it.pvTried===it.title)continue;
+    let url='';const q=encodeURIComponent(it.title),y=String(it.year||'').slice(0,4);
+    try{if(S.tmdb){const d=await (await fetch(`https://api.themoviedb.org/3/search/${c==='movies'?'movie':'tv'}?api_key=${encodeURIComponent(S.tmdb)}&query=${q}${y?`&${c==='movies'?'year':'first_air_date_year'}=${y}`:''}`)).json();
+        const x=(d.results||[]).find(r=>r.poster_path);if(x)url=`https://image.tmdb.org/t/p/w342${x.poster_path}`}
+      if(!url){const d=await (await fetch(`https://itunes.apple.com/search?media=${c==='movies'?'movie&entity=movie':'tvShow&entity=tvSeason'}&limit=5&country=US&term=${q}`)).json();
+        const rs=d.results||[],x=rs.find(r=>y&&String(r.releaseDate||'').startsWith(y))||rs[0];if(x?.artworkUrl100)url=x.artworkUrl100.replace('100x100bb','400x600bb')}
+      if(url){it.cover=await shrink(await (await fetch(url)).blob());save();if(S.page===c&&!document.querySelector('.modal')){const y2=M.scrollTop;render();M.scrollTop=y2}}else{it.pvTried=it.title;save()}}
+    catch(_){}
+    await sleep(700)}}finally{pvRun=false}}
 function cvStat(){const im=S.songs.filter(x=>x.src==='import'),left=im.filter(x=>!x.cover&&!x.cvTried).length;return im.length?(left?`Covers: ${im.length-left} of ${im.length} songs, the rest are fetched slowly while persona is open.`:`Covers: all ${im.length} imported songs checked.`):''}
 function importMenu(){const st=cvStat();const md=modal(`<h1>Import songs</h1><p style="font-size:14px">Bring in all your saved songs at once.</p>
     <div class="pdrop" id="idrop" style="margin-top:16px">${ic('imp')}<b>Drop export files here</b><span>.xml from Apple Music or .csv from Spotify (Exportify). The type is detected automatically.</span></div>
@@ -2087,7 +2099,7 @@ function pSettings(){
   cacheSize().then(n=>{const e=$('#cst');if(e&&n!=null)e.textContent=`Cache ${mbS(n)} MB: online search results, posters and fonts that were downloaded. Your data and covers are not deleted.`});
   $('#clc').onclick=async()=>{const n=await clearCache();toast(`Cache cleared${n?`, ${mbS(n)} MB freed`:''}`);pSettings()};
   M.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{setTab=b.dataset.st;M.querySelectorAll('[data-st]').forEach(x=>x.classList.toggle('on',x===b));M.querySelector('.stabs').dataset.on=setTab;M.scrollTop=0});
-  const pr=()=>{S.me={...S.me,name:$('#sn').value.trim(),kelas:$('#sk').value.trim(),agama:$('#sa').value};save();renderNav()};$('#sn').oninput=pr;$('#sk').oninput=pr;$('#sa').onchange=pr;$('#stm').oninput=e=>{S.tmdb=e.target.value.trim();save()};$('#smu').onchange=e=>{S.musicApp=e.target.value;save()};$('#swa').onchange=e=>{S.watchApp=e.target.value;save()};$('#srd').onchange=e=>{S.readApp=e.target.value;save()};$('#sbd').oninput=e=>{S.bookDir=e.target.value.trim();save()};
+  const pr=()=>{S.me={...S.me,name:$('#sn').value.trim(),kelas:$('#sk').value.trim(),agama:$('#sa').value};save();renderNav()};$('#sn').oninput=pr;$('#sk').oninput=pr;$('#sa').onchange=pr;$('#stm').oninput=e=>{S.tmdb=e.target.value.trim();save();clearTimeout(window.__pvT);if(S.tmdb.length>20)window.__pvT=setTimeout(()=>{['movies','series'].forEach(c=>(S[c]||[]).forEach(x=>delete x.pvTried));posterQueue()},1500)};$('#smu').onchange=e=>{S.musicApp=e.target.value;save()};$('#swa').onchange=e=>{S.watchApp=e.target.value;save()};$('#srd').onchange=e=>{S.readApp=e.target.value;save()};$('#sbd').oninput=e=>{S.bookDir=e.target.value.trim();save()};
   M.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{if((S.lang||'en')===b.dataset.lang)return;S.lang=b.dataset.lang;save();location.reload()});
   M.querySelectorAll('[data-th]').forEach(b=>b.onclick=()=>{S.theme=b.dataset.th;save();applyTheme();pSettings()});
   $('#rst').onclick=()=>{S.order=Object.keys(PAGES);save();renderNav();toast('Order reset')};
@@ -2125,7 +2137,7 @@ function adzanEnd(){adzanOn=null;M.querySelectorAll('.adzan').forEach(n=>{n.clas
   M.querySelectorAll('h1[data-adz]').forEach(h=>{h.classList.remove('adzan-off');delete h.dataset.adz})}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)adzanCheck()});
 setInterval(adzanCheck,5000);
-stateBoot().then(imgBoot).finally(()=>{renderNav();render()});adzanCheck();setTimeout(coverQueue,4000);addEventListener('online',coverQueue);
+stateBoot().then(imgBoot).finally(()=>{renderNav();render()});adzanCheck();setTimeout(coverQueue,4000);setTimeout(posterQueue,3000);addEventListener('online',()=>posterQueue());addEventListener('online',coverQueue);
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
