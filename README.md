@@ -7,7 +7,7 @@ An offline, all-in-one personal app that runs in your browser. Notes, media libr
 ### Diary
 - **Quick Notes** and **Notes** with rich text, locking and search
 - **Reminders** for the small things you shouldn't forget
-- **Preview**: drag and drop a `.md` file (or `.txt`, `.json`, `.yml`, `.csv`) to read it in a clean, README-style layout. Files are read locally and never uploaded
+- **Preview**: drag and drop a `.md` file (or `.txt`, `.json`, `.yml`, `.csv`) to read it in a clean, README-style layout. Open several files at once, each with its own tab. Files are saved with the rest of your data (and in Cloud sync if it's on), and deleted automatically 30 days after you last open them
 - **Courses** with tasks per subject
 
 ### Entertainment
@@ -31,6 +31,7 @@ An offline, all-in-one personal app that runs in your browser. Notes, media libr
 - Vehicle documents, tax and license expiry reminders
 
 ### App
+- Reorder the sidebar by dragging, including Pray, Finance and Vehicle
 - English or Indonesian interface
 - Light and dark theme
 - Works offline (service worker), with an **Offline Mode** toggle that blocks all internet use
@@ -38,7 +39,7 @@ An offline, all-in-one personal app that runs in your browser. Notes, media libr
 
 ## Your data
 
-Everything is stored in your browser (localStorage, with a copy in IndexedDB). Nothing is sent to a server.
+Everything is stored in your browser (localStorage, with a copy in IndexedDB). Nothing leaves your device unless you turn on Cloud sync.
 
 Clearing your browser's site data deletes it, so keep it safe with one of these:
 

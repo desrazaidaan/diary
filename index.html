@@ -296,7 +296,7 @@ body.mddrag main{outline:2px dashed var(--ink);outline-offset:-10px}
 .bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;display:flex}
 @media(max-width:900px){.fin3,.frow{align-items:center;grid-template-columns:1fr}}
 .navfoot{margin-top:auto;border-top:1.5px solid var(--line);padding-top:12px;position:relative}
-aside>.nav[data-id=motor]{margin-bottom:12px}
+#nav2{margin-bottom:12px}
 /* main */
 main{flex:1;min-width:0;padding:44px clamp(24px,5vw,72px);overflow:auto;height:100vh}
 .step{font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
@@ -474,9 +474,11 @@ body.sidecol .wsbg{width:0}.wsbg{transition:opacity .8s,width .22s ease}
   <div class="who" id="who"></div></div>
   <ul id="nav"></ul>
   <div class="navsep"></div>
-  <div class="nav" data-id="sholat"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 3c2.5 2 4.5 3.2 4.5 6.5h-9C7.5 6.2 9.5 5 12 3z"/><path d="M4 21V11.5h16V21M2 21h20M10 21v-3.5a2 2 0 0 1 4 0V21M4 11.5V7M20 11.5V7M12 3V1.5"/></svg></span><span class="lbl">Pray</span></div>
-  <div class="nav" data-id="finance"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M6 6l9-3 1.5 3"/></svg></span><span class="lbl">Finance</span></div>
-  <div class="nav" data-id="motor"><span><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M8.5 16.5h6l2.5-6h-4"/><path d="M14 5h2.5l2 11.5"/><path d="M5.5 16.5L8 11h5"/></svg></span><span class="lbl">Vehicle</span></div>
+  <div id="nav2">
+  <div class="nav" draggable="true" data-id="sholat"><span><svg class="i" viewBox="0 0 24 24"><path d="M12 3c2.5 2 4.5 3.2 4.5 6.5h-9C7.5 6.2 9.5 5 12 3z"/><path d="M4 21V11.5h16V21M2 21h20M10 21v-3.5a2 2 0 0 1 4 0V21M4 11.5V7M20 11.5V7M12 3V1.5"/></svg></span><span class="lbl">Pray</span></div>
+  <div class="nav" draggable="true" data-id="finance"><span><svg class="i" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M16 15h2"/><path d="M6 6l9-3 1.5 3"/></svg></span><span class="lbl">Finance</span></div>
+  <div class="nav" draggable="true" data-id="motor"><span><svg class="i" viewBox="0 0 24 24"><circle cx="5.5" cy="16.5" r="3"/><circle cx="18.5" cy="16.5" r="3"/><path d="M8.5 16.5h6l2.5-6h-4"/><path d="M14 5h2.5l2 11.5"/><path d="M5.5 16.5L8 11h5"/></svg></span><span class="lbl">Vehicle</span></div>
+  </div>
   <div class="navfoot"><div class="nav" data-id="settings"><span><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><span class="lbl">Settings</span></div></div>
 </aside>
 <button class="sidetg sideopen" onclick="toggleSide()" title="Open sidebar (Cmd/Ctrl + \)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M9.5 4v16M5.5 8h1.5M5.5 11h1.5"/></svg></button>
@@ -611,7 +613,7 @@ mq.addEventListener('change',applyTheme);applyTheme();
 /* ---------- sidebar ---------- */
 const AGAMA=['Islam','Protestant','Catholic','Hindu','Buddhist','Confucian'];
 const isMuslim=()=>S.me.agama==='Islam';
-function renderNav(){
+function renderNav(){applySorder();
   document.body.classList.toggle('nosholat',!isMuslim());
   if(S.page==='sholat'&&!isMuslim())S.page=S.order[0];
   $('#who').textContent=[S.me.name,S.me.kelas].filter(Boolean).join(' · ');
@@ -625,6 +627,15 @@ let dragId=null;
 $('#nav').addEventListener('dragstart',e=>{const li=e.target.closest('.nav');dragId=li.dataset.id;li.classList.add('drag');e.dataTransfer.effectAllowed='move'});
 $('#nav').addEventListener('dragover',e=>{e.preventDefault();document.querySelectorAll('#nav .over').forEach(x=>x.classList.remove('over'));e.target.closest('.nav')?.classList.add('over')});
 $('#nav').addEventListener('dragend',()=>renderNav());
+// Pray, Finance, Vehicle juga bisa diatur urutannya (S.sorder)
+const SORD=['sholat','finance','motor'];
+function applySorder(){const o=(S.sorder||[]).filter(x=>SORD.includes(x));SORD.forEach(x=>o.includes(x)||o.push(x));S.sorder=o;
+  const w=$('#nav2');o.forEach(id=>w.append(w.querySelector(`.nav[data-id=${id}]`)));const tb=$('#tabbar');const st=tb.querySelector('.tb[data-tab=settings]');o.forEach(id=>{const b=tb.querySelector(`.tb[data-tab=${id}]`);if(b)tb.insertBefore(b,st)})}
+let drag2=null;
+$('#nav2').addEventListener('dragstart',e=>{const li=e.target.closest('.nav');drag2=li.dataset.id;li.classList.add('drag');e.dataTransfer.effectAllowed='move'});
+$('#nav2').addEventListener('dragover',e=>{if(!drag2)return;e.preventDefault();document.querySelectorAll('#nav2 .over').forEach(x=>x.classList.remove('over'));e.target.closest('.nav')?.classList.add('over')});
+$('#nav2').addEventListener('dragend',()=>{drag2=null;document.querySelectorAll('#nav2 .drag,#nav2 .over').forEach(x=>x.classList.remove('drag','over'))});
+$('#nav2').addEventListener('drop',e=>{if(!drag2)return;e.preventDefault();const to=e.target.closest('.nav')?.dataset.id;const o=[...S.sorder];if(to&&to!==drag2){const a=o.indexOf(drag2),b=o.indexOf(to);o.splice(a,1);o.splice(b,0,drag2);S.sorder=o;save()}drag2=null;applySorder();renderNav()});
 $('#nav').addEventListener('drop',e=>{e.preventDefault();const to=e.target.closest('.nav')?.dataset.id;if(to&&dragId&&to!==dragId){const o=S.order.filter(x=>x!==dragId);o.splice(o.indexOf(to)+(S.order.indexOf(dragId)<S.order.indexOf(to)?1:0),0,dragId);S.order=o;save()}renderNav()});
 // menu Vehicle selalu kebuka di Fuel Check
 document.querySelector('aside').addEventListener('click',e=>{const n=e.target.closest('.nav');if(n)go(n.dataset.id==='motor'?'fuel':n.dataset.id)});
