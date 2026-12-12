@@ -38,8 +38,6 @@ body.wbg-on .shead::before{background:linear-gradient(to bottom,color-mix(in srg
 .nav{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;font:600 13px var(--f);cursor:pointer;border:1.5px solid transparent;user-select:none}
 .nav:hover{background:var(--soft)}
 .nav.on{background:var(--ink);color:var(--on)}
-.nav .grip{margin-left:auto;opacity:0;font-size:12px;cursor:grab}
-.nav:hover .grip{opacity:.5}
 .nav.drag{opacity:.35}.nav.over{border-color:var(--ink);border-style:dashed}
 .pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .pc{display:flex;flex-direction:column}.pc>.row:last-child{margin-top:auto!important;padding-top:12px}
@@ -617,7 +615,7 @@ function renderNav(){applySorder();
   document.body.classList.toggle('nosholat',!isMuslim());
   if(S.page==='sholat'&&!isMuslim())S.page=S.order[0];
   $('#who').textContent=[S.me.name,S.me.kelas].filter(Boolean).join(' · ');
-  $('#nav').innerHTML=groups().map(([g,ks])=>(g?`<li class="navlbl">${g}</li>`:'')+ks.map(k=>`<li class="nav ${S.page===k?'on':''}" draggable="true" data-id="${k}"><span>${ic(PAGES[k][0])}</span><span class="lbl">${PAGES[k][1]}</span><span class="grip">${ic('grip')}</span></li>`).join('')).join('');
+  $('#nav').innerHTML=groups().map(([g,ks])=>(g?`<li class="navlbl">${g}</li>`:'')+ks.map(k=>`<li class="nav ${S.page===k?'on':''}" draggable="true" data-id="${k}"><span>${ic(PAGES[k][0])}</span><span class="lbl">${PAGES[k][1]}</span></li>`).join('')).join('');
   document.querySelector('.navfoot .nav').classList.toggle('on',S.page==='settings');
   ['sholat','finance','motor'].forEach(id=>document.querySelector(`.nav[data-id=${id}]`).classList.toggle('on',S.page===id||(id==='motor'&&['fuel','car','veh'].includes(S.page))));
   const sec=['fuel','car','veh'].includes(S.page)?'motor':['sholat','finance','motor','settings'].includes(S.page)?S.page:'diary';
