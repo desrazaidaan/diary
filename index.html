@@ -698,6 +698,14 @@ function pHub(){
     if(mv){const g=groups().find(x=>x[1].includes(k))[1],n=g[g.indexOf(k)+ +mv.dataset.mv],i=S.order.indexOf(k),j=S.order.indexOf(n);[S.order[i],S.order[j]]=[S.order[j],S.order[i]];save();renderNav();pHub();return}
     if(!hubEdit)go(k)});
 }
+// hemat memori: cover yang jauh dari layar (lebih dari ~1,5 layar) dilepas src-nya biar gambarnya keluar dari RAM, dipasang lagi pas mendekat
+const IMG_SEL='.mgrid img,.plcard img,.dupi img';
+const imgIO=new IntersectionObserver(es=>es.forEach(e=>{const im=e.target;
+  if(e.isIntersecting){if(im.dataset.off!==undefined){im.src=im.dataset.off;delete im.dataset.off}}
+  else if(im.getAttribute('src')&&im.dataset.off===undefined){im.dataset.off=im.getAttribute('src');im.removeAttribute('src')}}),{rootMargin:'1500px 0px'});
+new MutationObserver(ms=>{for(const m of ms){
+  m.removedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches?.('img'))imgIO.unobserve(n);n.querySelectorAll?.('img').forEach(i=>imgIO.unobserve(i))});
+  m.addedNodes.forEach(n=>{if(n.nodeType!==1)return;if(n.matches?.(IMG_SEL))imgIO.observe(n);n.querySelectorAll?.(IMG_SEL).forEach(i=>imgIO.observe(i))})}}).observe(document.getElementById('main')||document.querySelector('main'),{childList:true,subtree:true});
 function render(){if(S.page==='sholat'&&!isMuslim())S.page=S.order[0];
   if(S.page==='hub'&&!isMobile())S.page=S.order[0];
   ({sholat:pSholat,motor:()=>pVehKind('motor'),car:()=>pVehKind('car'),veh:pMotor,fuel:pFuel,hub:pHub,quick:pQuick,notes:pNotes,courses:pCourses,settings:pSettings,finance:pFinance}[S.page]||pMedia)(S.page)}
@@ -1505,7 +1513,9 @@ function wbgOff(){document.querySelector('.wsbg')?.remove();const was=document.b
 // detail Movies/Series selalu mode gelap, apa pun tema user
 function wbgTone(){document.body.classList.add('wbg-dark')}
 function wbgOn(yt,cover){wbgOff();if(!yt&&!cover)return;const d=document.createElement('div');d.className='wsbg';
-  d.innerHTML='<div class="wmir">'+(cover?`<img loading="lazy" decoding="async" src="${cover}" alt="">`:'')+(yt?`<iframe src="https://www.youtube-nocookie.com/embed/${yt}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt}&playsinline=1&rel=0&iv_load_policy=3&disablekb=1" allow="autoplay" tabindex="-1" aria-hidden="true"></iframe>`:'')+'<b></b></div><i></i>';
+  // cuma poster blur, gak pakai player YouTube kedua biar hemat memori
+  const bg=cover||(yt?`https://i.ytimg.com/vi/${yt}/hqdefault.jpg`:'');
+  d.innerHTML='<div class="wmir">'+(bg?`<img decoding="async" src="${bg}" alt="">`:'')+'<b></b></div><i></i>';
   document.body.append(d);document.body.classList.add('wbg-on');wbgTone(cover);requestAnimationFrame(()=>{wbgFit();d.classList.add('on')})}
 // cermin: ukuran & posisi sama persis kayak banner, lalu di-flip dari pinggir kiri banner
 function wbgFit(){const d=document.querySelector('.wsbg'),b=M.querySelector('.wbanner');if(!d||!b)return;const r=b.getBoundingClientRect(),w=d.querySelector('.wmir');
